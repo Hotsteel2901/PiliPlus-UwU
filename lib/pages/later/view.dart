@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
@@ -69,6 +73,7 @@ class _LaterPageState extends State<LaterPage>
         return popScope(
           canPop: !enableMultiSelect,
           onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
             if (enableMultiSelect) {
               currCtr().handleSelect();
             }
@@ -113,7 +118,7 @@ class _LaterPageState extends State<LaterPage>
             body: ViewSafeArea(
               child: Column(
                 children: [
-                  TabBar(
+                  PiliTabs(
                     // isScrollable: true,
                     // tabAlignment: TabAlignment.start,
                     controller: _tabController,
@@ -162,7 +167,7 @@ class _LaterPageState extends State<LaterPage>
       visible: enableMultiSelect,
       ctr: currCtr(),
       actions: [
-        TextButton(
+        PiliButton.text(
           style: btnStyle,
           onPressed: () {
             final ctr = currCtr();
@@ -176,7 +181,7 @@ class _LaterPageState extends State<LaterPage>
           },
           child: Text('复制', style: textStyle),
         ),
-        TextButton(
+        PiliButton.text(
           style: btnStyle,
           onPressed: () {
             final ctr = currCtr();
@@ -191,10 +196,10 @@ class _LaterPageState extends State<LaterPage>
           child: Text('移动', style: textStyle),
         ),
       ],
-      child: AppBar(
+      child: PiliAppBar(
         title: const Text('稍后再看'),
         actions: [
-          IconButton(
+          PiliIconButton(
             tooltip: '搜索',
             onPressed: () {
               final mid = Accounts.main.mid;
@@ -215,7 +220,7 @@ class _LaterPageState extends State<LaterPage>
             key: _sortKey,
             builder: (context) {
               final value = currCtr().asc.value;
-              return PopupMenuButton(
+              return PiliMenuButton(
                 initialValue: value,
                 tooltip: '排序',
                 onSelected: (value) => currCtr()
@@ -248,11 +253,11 @@ class _LaterPageState extends State<LaterPage>
                   ),
                 ),
                 itemBuilder: (_) => [
-                  const PopupMenuItem(
+                  const PiliMenuItem(
                     value: false,
                     child: Text('最近添加'),
                   ),
-                  const PopupMenuItem(
+                  const PiliMenuItem(
                     value: true,
                     child: Text('最早添加'),
                   ),
@@ -260,7 +265,7 @@ class _LaterPageState extends State<LaterPage>
               );
             },
           ),
-          PopupMenuButton(
+          PiliMenuButton(
             tooltip: '清空',
             borderRadius: const .all(.circular(20)),
             child: Padding(
@@ -289,15 +294,15 @@ class _LaterPageState extends State<LaterPage>
               ),
             ),
             itemBuilder: (_) => [
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () => currCtr().toViewClear(context, 1),
                 child: const Text('清空失效'),
               ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () => currCtr().toViewClear(context, 2),
                 child: const Text('清空看完'),
               ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () => currCtr().toViewClear(context),
                 child: const Text('清空全部'),
               ),

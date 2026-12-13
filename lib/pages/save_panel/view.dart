@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -371,7 +372,7 @@ class _SavePanelState extends State<SavePanel> {
         if (first.parent == .ZERO) {
           children = [
             _handleReply(first, false),
-            Divider(
+            PiliDivider(
               height: 20,
               color: theme.dividerColor.withValues(alpha: 0.1),
               thickness: 3.5,

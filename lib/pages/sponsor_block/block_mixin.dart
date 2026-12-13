@@ -1,6 +1,9 @@
 import 'dart:async' show StreamSubscription, Timer;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -258,9 +261,9 @@ mixin BlockMixin on GetxController {
   }
 
   void _showVoteDialog(SegmentModel segment) {
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 10),
         children: [
@@ -296,14 +299,14 @@ mixin BlockMixin on GetxController {
   ).then((i) => SmartDialog.showToast(i.isSuccess ? '投票成功' : '投票失败: $i'));
 
   void _showCategoryDialog(SegmentModel segment) {
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 10),
         children: SegmentType.values
             .map(
-              (item) => ListTile(
+              (item) => PiliListTile(
                 dense: true,
                 onTap: () {
                   Get.back();
@@ -346,14 +349,14 @@ mixin BlockMixin on GetxController {
   }
 
   void showSBDetail() {
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 10),
         children: _segmentList
             .map(
-              (item) => ListTile(
+              (item) => PiliListTile(
                 onTap: () {
                   Get.back();
                   if (isBlock) {
@@ -399,7 +402,7 @@ mixin BlockMixin on GetxController {
                       SizedBox(
                         width: 36,
                         height: 36,
-                        child: IconButton(
+                        child: PiliIconButton(
                           tooltip: item.skipType == SkipType.showOnly
                               ? '跳至此片段'
                               : '跳过此片段',

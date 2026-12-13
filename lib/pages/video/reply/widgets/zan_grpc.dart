@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
 import 'package:PiliPlus/http/reply.dart';
@@ -125,7 +126,7 @@ class ZanButtonGrpc extends StatelessWidget {
       children: [
         SizedBox(
           height: 32,
-          child: TextButton(
+          child: PiliButton.text(
             style: const ButtonStyle(
               visualDensity: .compact,
               tapTargetSize: .shrinkWrap,
@@ -147,7 +148,7 @@ class ZanButtonGrpc extends StatelessWidget {
         ),
         SizedBox(
           height: 32,
-          child: TextButton(
+          child: PiliButton.text(
             style: style,
             onPressed: isLogin
                 ? () => wrapProcessing(onLikeReply)

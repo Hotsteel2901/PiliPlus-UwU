@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -166,6 +169,7 @@ class _DownloadPageState extends State<DownloadPage>
       return popScope(
         canPop: !enableMultiSelect,
         onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
           if (enableMultiSelect) {
             _controller.handleSelect();
           }
@@ -174,19 +178,19 @@ class _DownloadPageState extends State<DownloadPage>
           appBar: MultiSelectAppBarWidget(
             ctr: _controller,
             actions: [updateBtn()],
-            child: AppBar(
+            child: PiliAppBar(
               title: const Text('离线缓存'),
               actions: [
-                IconButton(
+                PiliIconButton(
                   tooltip: '搜索',
                   onPressed: () async {
                     await downloadService.waitForInitialization;
                     if (!mounted) return;
-                    Get.to(DownloadSearchPage(progress: _progress));
+                    PiliRoute.open(DownloadSearchPage(progress: _progress));
                   },
                   icon: const Icon(Icons.search),
                 ),
-                IconButton(
+                PiliIconButton(
                   tooltip: '多选',
                   onPressed: () {
                     if (enableMultiSelect) {

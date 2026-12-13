@@ -2,6 +2,7 @@ import 'package:PiliPlus/models/common/badge_type.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class PBadge extends StatelessWidget {
   final String? text;
@@ -87,27 +88,31 @@ class PBadge extends StatelessWidget {
         ? const .all(.circular(3))
         : const .all(.circular(4));
 
-    Widget content = Container(
-      padding: padding ?? defPaddingStyle,
-      decoration: BoxDecoration(
+    Widget content = prism.Surface(
+      color: bgColor,
+      shape: RoundedSuperellipseBorder(
         borderRadius: br,
-        color: bgColor,
-        border: .all(color: borderColor),
+        side: BorderSide(color: borderColor),
       ),
-      child: Text(
-        text!,
-        textScaler: textScaleFactor != null ? .linear(textScaleFactor!) : null,
-        style: TextStyle(
-          height: 1,
-          fontSize: fontSize,
-          color: color,
-          fontWeight: isBold ? FontWeight.bold : null,
-        ),
-        strutStyle: StrutStyle(
-          leading: 0,
-          height: 1,
-          fontSize: fontSize,
-          fontWeight: isBold ? FontWeight.bold : null,
+      child: Padding(
+        padding: padding ?? defPaddingStyle,
+        child: Text(
+          text!,
+          textScaler: textScaleFactor != null
+              ? .linear(textScaleFactor!)
+              : null,
+          style: TextStyle(
+            height: 1,
+            fontSize: fontSize,
+            color: color,
+            fontWeight: isBold ? FontWeight.bold : null,
+          ),
+          strutStyle: StrutStyle(
+            leading: 0,
+            height: 1,
+            fontSize: fontSize,
+            fontWeight: isBold ? FontWeight.bold : null,
+          ),
         ),
       ),
     );

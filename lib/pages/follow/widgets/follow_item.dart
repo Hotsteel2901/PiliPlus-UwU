@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/models_new/follow/list.dart';
 import 'package:PiliPlus/pages/share/view.dart' show UserModel;
@@ -26,7 +27,7 @@ class FollowItem extends StatelessWidget {
     Widget? followBtn;
     if (isOwner) {
       final isFollow = item.attribute != -1;
-      followBtn = FilledButton.tonal(
+      followBtn = PiliButton.tonal(
         onPressed: () => RequestUtils.actionRelationMod(
           context: context,
           mid: item.mid,
@@ -48,7 +49,7 @@ class FollowItem extends StatelessWidget {
     }
     return Material(
       type: .transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           if (onSelect != null) {
             onSelect!.call(

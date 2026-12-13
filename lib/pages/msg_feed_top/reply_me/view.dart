@@ -1,7 +1,9 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -33,11 +35,11 @@ class _ReplyMePageState extends State<ReplyMePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('回复我的'),
         actions: [
-          IconButton(
-            onPressed: () => Get.to(
+          PiliIconButton(
+            onPressed: () => PiliRoute.open(
               const WhisperSettingsPage(
                 imSettingType: IMSettingType.SETTING_TYPE_OLD_REPLY_ME,
               ),
@@ -85,7 +87,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
         );
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             indent: 72,
             endIndent: 20,
             height: 6,
@@ -106,7 +108,7 @@ class _ReplyMePageState extends State<ReplyMePage> {
                 onConfirm: () => _replyMeController.onRemove(item.id, index),
               );
 
-              return ListTile(
+              return PiliListTile(
                 safeArea: true,
                 onTap: () {
                   String? nativeUri = item.item?.nativeUri;

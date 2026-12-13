@@ -1,6 +1,8 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/extra_hittest_stack.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -101,21 +103,23 @@ class _FullScreenScState extends State<FullScreenSc> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Row(
           children: [
             const Text('全屏 SuperChat 设置'),
             Transform.scale(
               scale: 0.8,
               alignment: .centerRight,
-              child: Switch(
+              child: PiliSwitch(
                 value: _enable,
                 onChanged: _onEnableChanged,
               ),
             ),
           ],
         ),
-        actions: [TextButton(onPressed: _onReset, child: const Text('重置'))],
+        actions: [
+          PiliButton.text(onPressed: _onReset, child: const Text('重置')),
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -160,7 +164,7 @@ class _FullScreenScState extends State<FullScreenSc> {
                             ),
                             Expanded(
                               flex: 7,
-                              child: Slider(
+                              child: PiliSlider(
                                 min: 0.1,
                                 max: 1.0,
                                 padding: .zero,
@@ -179,7 +183,7 @@ class _FullScreenScState extends State<FullScreenSc> {
                             ),
                             Expanded(
                               flex: 7,
-                              child: Slider(
+                              child: PiliSlider(
                                 min: 0.1,
                                 max: 1.0,
                                 padding: .zero,

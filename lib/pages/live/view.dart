@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -176,7 +178,7 @@ class _LivePageState extends State<LivePage>
             context: context,
             tooltip: '全部标签',
             icon: const Icon(Icons.widgets),
-            onPressed: () => Get.to(const LiveAreaPage()),
+            onPressed: () => PiliRoute.open(const LiveAreaPage()),
           ),
         ],
       ),
@@ -305,7 +307,7 @@ class _LivePageState extends State<LivePage>
             ),
           ),
           moreTextButton(
-            onTap: () => Get.to(const LiveFollowPage()),
+            onTap: () => PiliRoute.open(const LiveFollowPage()),
             color: colorScheme.outline,
           ),
         ],
@@ -337,7 +339,7 @@ class _LivePageState extends State<LivePage>
                 return Align(
                   alignment: const Alignment(0, -0.3),
                   child: GestureDetector(
-                    onTap: () => Get.to(const LiveFollowPage()),
+                    onTap: () => PiliRoute.open(const LiveFollowPage()),
                     child: Container(
                       width: 40,
                       height: 40,
@@ -358,7 +360,8 @@ class _LivePageState extends State<LivePage>
                 padding: const .only(right: 5),
                 child: SizedBox(
                   width: 65,
-                  child: GestureDetector(
+                  child: VideoPress(
+                    identity: item,
                     behavior: HitTestBehavior.opaque,
                     onTap: () => PageUtils.toLiveRoom(item.roomid),
                     onLongPress: () {

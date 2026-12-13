@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -26,7 +27,7 @@ class MemberFavItem extends StatelessWidget {
     );
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () async {
           if (item.state == 1) {
             // invalid

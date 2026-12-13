@@ -1,5 +1,9 @@
 import 'dart:io' show Platform, Directory;
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
@@ -280,9 +284,9 @@ List<SettingsModel> get extraSettings => [
 ];
 
 void _showDownPathDialog(BuildContext context, VoidCallback setState) {
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => SimpleDialog(
+    builder: (context) => PiliChoices(
       clipBehavior: Clip.hardEdge,
       contentPadding: const EdgeInsets.symmetric(vertical: 12),
       children: [
@@ -335,11 +339,11 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
 
 void _showTouchSlopDialog(BuildContext context, VoidCallback setState) {
   String initialValue = Pref.touchSlopH.toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('横向滑动阈值'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: initialValue,
         keyboardType: const .numberWithOptions(decimal: true),
@@ -347,14 +351,14 @@ void _showTouchSlopDialog(BuildContext context, VoidCallback setState) {
         inputFormatters: FilteringText.decimal,
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               final val = double.parse(initialValue);
@@ -377,7 +381,7 @@ Future<void> _showRefreshDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('刷新指示器高度'),
@@ -416,9 +420,9 @@ Future<void> _showFavDialog(BuildContext context) async {
       }
       final quickFavId = Pref.quickFavId;
       if (!context.mounted) return;
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           clipBehavior: Clip.hardEdge,
           title: const Text('选择默认收藏夹'),
           contentPadding: const EdgeInsets.only(top: 5, bottom: 18),
@@ -433,7 +437,7 @@ Future<void> _showFavDialog(BuildContext context) async {
               child: Column(
                 children: list
                     .map(
-                      (item) => RadioListTile(
+                      (item) => PiliRadioTile(
                         toggleable: true,
                         dense: true,
                         title: Text(item.title),
@@ -456,7 +460,7 @@ Future<void> _showReplyCountDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('连接重试次数'),
@@ -478,7 +482,7 @@ Future<void> _showReplyDelayDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('连接重试间隔'),
@@ -501,15 +505,15 @@ void _showProxyDialog(BuildContext context) {
   String systemProxyHost = Pref.systemProxyHost;
   String systemProxyPort = Pref.systemProxyPort;
 
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('设置代理'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: 6),
-          TextFormField(
+          piliTextFormField(
             initialValue: systemProxyHost,
             decoration: const InputDecoration(
               isDense: true,
@@ -521,7 +525,7 @@ void _showProxyDialog(BuildContext context) {
             onChanged: (e) => systemProxyHost = e,
           ),
           const SizedBox(height: 10),
-          TextFormField(
+          piliTextFormField(
             initialValue: systemProxyPort,
             keyboardType: TextInputType.number,
             decoration: const InputDecoration(
@@ -535,14 +539,14 @@ void _showProxyDialog(BuildContext context) {
         ],
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             Get.back();
             GStorage.setting.put(
@@ -563,11 +567,11 @@ void _showProxyDialog(BuildContext context) {
 
 void _showCacheDialog(BuildContext context, VoidCallback setState) {
   String valueStr = '';
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('最大缓存大小'),
-      content: TextField(
+      content: PiliTextField(
         maxLength: 6,
         autofocus: true,
         onChanged: (value) => valueStr = value,
@@ -576,14 +580,14 @@ void _showCacheDialog(BuildContext context, VoidCallback setState) {
         decoration: const InputDecoration(suffixText: 'MB'),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               final val = num.parse(valueStr);

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -41,7 +44,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Obx(() => Text(_controller.title.value)),
       ),
       body: Obx(() => _buildBody(theme, _controller.loadingState.value)),
@@ -68,7 +71,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
     Setting item,
   ) {
     if (item.redirect.settingPage.hasParentSettingType()) {
-      Get.to(
+      PiliRoute.open(
         WhisperSettingsPage(
           imSettingType: item.redirect.settingPage.parentSettingType,
           onUpdate: (value) {
@@ -81,9 +84,9 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
       );
     } else if (item.redirect.hasWindowSelect()) {
       String? selected;
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (context) => SimpleDialog(
+        builder: (context) => PiliChoices(
           clipBehavior: Clip.hardEdge,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           children: item.redirect.windowSelect.item.map(
@@ -137,7 +140,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
       }
     } else if (item.redirect.settingPage.hasUrl()) {
       if (item.redirect.title == '消息屏蔽词') {
-        Get.to(const WhisperBlockPage());
+        PiliRoute.open(const WhisperBlockPage());
       } else if (item.redirect.settingPage.url.startsWith('http')) {
         Get.toNamed(
           '/webview',
@@ -157,7 +160,7 @@ class _WhisperSettingsPageState extends State<WhisperSettingsPage> {
       case Loading():
         return const SizedBox.shrink();
       case Success<PbMap<int, Setting>>(:final response):
-        final divider = Divider(
+        final divider = PiliDivider(
           height: 1,
           color: theme.colorScheme.outline.withValues(alpha: 0.1),
         );

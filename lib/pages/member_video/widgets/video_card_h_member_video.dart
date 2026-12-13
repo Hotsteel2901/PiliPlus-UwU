@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -42,7 +43,8 @@ class VideoCardHMemberVideo extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          InkWell(
+          VideoPress(
+            identity: videoItem,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             onTap:

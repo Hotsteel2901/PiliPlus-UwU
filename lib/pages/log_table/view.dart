@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -21,7 +22,7 @@ class _LogPageState<T> extends State<LogPage<T>> {
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: AppBar(title: Text(_controller.title)),
+      appBar: PiliAppBar(title: Text(_controller.title)),
       body: CustomScrollView(
         slivers: [
           SliverPadding(
@@ -46,7 +47,7 @@ class _LogPageState<T> extends State<LogPage<T>> {
                 builder: (context) {
                   final colorScheme = ColorScheme.of(context);
                   final outline = colorScheme.outline.withValues(alpha: 0.1);
-                  final divider = Divider(height: 1, color: outline);
+                  final divider = PiliDivider(height: 1, color: outline);
                   final sliverDivider = SliverToBoxAdapter(child: divider);
                   final dividerV = VerticalDivider(width: 1, color: outline);
                   return SliverMainAxisGroup(

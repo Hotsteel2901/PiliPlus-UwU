@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:PiliPlus/utils/global_data.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,7 +90,7 @@ class DynamicCardSkeleton extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: const ['转发', '评论', '点赞']
                   .map(
-                    (e) => TextButton.icon(
+                    (e) => PiliButton.textIcon(
                       onPressed: () {},
                       icon: const Icon(
                         Icons.radio_button_unchecked_outlined,

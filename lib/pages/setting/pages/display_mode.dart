@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
@@ -63,7 +65,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('屏幕帧率设置')),
+      appBar: const PiliAppBar(title: Text('屏幕帧率设置')),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -91,7 +93,7 @@ class _SetDisplayModeState extends State<SetDisplayMode> {
                 ),
                 itemBuilder: (context, index) {
                   final DisplayMode mode = modes[index];
-                  return RadioListTile<DisplayMode>(
+                  return PiliRadioTile<DisplayMode>(
                     value: mode,
                     title: mode == DisplayMode.auto
                         ? const Text('自动')

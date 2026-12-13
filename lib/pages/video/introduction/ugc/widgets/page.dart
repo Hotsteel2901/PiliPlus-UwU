@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
 import 'package:PiliPlus/models_new/video/video_detail/page.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
@@ -167,7 +168,7 @@ class _PagePanelState extends State<PagePanel> {
             const SizedBox(width: 10),
             SizedBox(
               height: 34,
-              child: TextButton(
+              child: PiliButton.text(
                 style: const ButtonStyle(
                   padding: WidgetStatePropertyAll(.zero),
                 ),
@@ -199,7 +200,7 @@ class _PagePanelState extends State<PagePanel> {
       child: Material(
         color: colorScheme.onInverseSurface,
         borderRadius: const .all(.circular(6)),
-        child: InkWell(
+        child: PiliPress(
           borderRadius: const .all(.circular(6)),
           onTap: () {
             if (widget.onDownload case final onDownload?) {

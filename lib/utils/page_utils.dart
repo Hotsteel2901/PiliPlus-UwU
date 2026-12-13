@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/fractionally_sized_box.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/gallery_viewer.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/hero_dialog_route.dart';
@@ -88,7 +91,7 @@ abstract final class PageUtils {
 
     if (userList.isEmpty && context.mounted) {
       final UserModel? userModel = await Navigator.of(context).push(
-        GetPageRoute(page: () => const ContactPage()),
+        PiliRoute(page: () => const ContactPage()),
       );
       if (userModel != null) {
         userList.add(userModel);
@@ -96,7 +99,7 @@ abstract final class PageUtils {
     }
 
     if (context.mounted) {
-      showModalBottomSheet(
+      showPiliSheet(
         context: context,
         builder: (context) => SharePanel(
           content: content,
@@ -154,7 +157,8 @@ abstract final class PageUtils {
     required BuildContext context,
     required FavMixin ctr,
   }) {
-    showModalBottomSheet(
+    showPiliSheet(
+      ownsDrag: true,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -507,7 +511,7 @@ abstract final class PageUtils {
     int? roomId, {
     bool off = false,
   }) {
-    if (roomId == null) {
+    if (roomId == null || VideoFlight.superseded) {
       return;
     }
     Get.offOrToNamed(
@@ -536,7 +540,9 @@ abstract final class PageUtils {
     int? rootRpId,
     int? secondRpId,
   }) {
+    if (VideoFlight.superseded) return null;
     final arguments = {
+      VideoFlight.argument: ?VideoFlight.take(replace: off),
       'aid': aid ?? IdUtils.bv2av(bvid!),
       'bvid': bvid ?? IdUtils.av2bv(aid!),
       'cid': cid,

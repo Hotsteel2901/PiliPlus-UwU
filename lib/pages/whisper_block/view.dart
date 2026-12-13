@@ -1,4 +1,8 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -29,7 +33,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('消息屏蔽词')),
+      appBar: const PiliAppBar(title: Text('消息屏蔽词')),
       body: Obx(() => _buildBody(theme, _controller.loadingState.value)),
     );
   }
@@ -100,7 +104,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       right: 25,
                       bottom: MediaQuery.viewPaddingOf(context).bottom + 10,
                     ),
-                    child: FilledButton.tonal(
+                    child: PiliButton.tonal(
                       onPressed: _onAdd,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -125,7 +129,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       ),
                     ),
                     const Text('添加后，将不再接受包含屏蔽词的消息'),
-                    FilledButton.tonal(
+                    PiliButton.tonal(
                       onPressed: _onAdd,
                       style: FilledButton.styleFrom(
                         visualDensity: VisualDensity.compact,
@@ -150,7 +154,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
 
   void _onAdd() {
     String keyword = '';
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       enableDrag: false,
       useSafeArea: true,
@@ -187,7 +191,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                TextFormField(
+                piliTextFormField(
                   autofocus: true,
                   maxLength: _controller.charLimit,
                   decoration: InputDecoration(
@@ -210,7 +214,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                   inputFormatters: [LengthLimitingTextInputFormatter(20)],
                 ),
                 const SizedBox(height: 12),
-                FilledButton.tonal(
+                PiliButton.tonal(
                   onPressed: () {
                     if (keyword.isNotEmpty) {
                       _controller.onAdd(keyword);

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/host.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/font_utils.dart';
@@ -32,6 +33,7 @@ abstract final class ThemeUtils {
     required bool isDynamic,
     bool isDark = false,
   }) {
+    colorScheme = harmonizePiliColors(colorScheme);
     final fontWeight = Pref.appFontWeight;
     final fontFamily = FontUtils.fontFamily;
 
@@ -57,7 +59,10 @@ abstract final class ThemeUtils {
       );
     }
 
+    final page = isDark ? colorScheme.surface : colorScheme.surfaceContainer;
     final theme = ThemeData(
+      scaffoldBackgroundColor: page,
+      canvasColor: page,
       useMaterial3: true,
       colorScheme: colorScheme,
       fontFamily: fontFamily,
@@ -67,7 +72,7 @@ abstract final class ThemeUtils {
         titleSpacing: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        backgroundColor: colorScheme.surface,
+        backgroundColor: page,
         titleTextStyle: TextStyle(
           fontSize: 16,
           fontWeight: fontWeight,
@@ -161,7 +166,7 @@ abstract final class ThemeUtils {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: ZoomPageTransitionsBuilder(),
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
         },
       ),
     );

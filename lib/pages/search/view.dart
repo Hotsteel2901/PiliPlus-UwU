@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
 import 'package:PiliPlus/common/widgets/disabled_icon.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -84,7 +87,7 @@ class _SearchPageState extends State<SearchPage> {
     );
   }
 
-  PreferredSizeWidget get _buildAppBar => AppBar(
+  PreferredSizeWidget get _buildAppBar => PiliAppBar(
     shape: Border(
       bottom: BorderSide(
         color: theme.dividerColor.withValues(alpha: 0.08),
@@ -94,7 +97,7 @@ class _SearchPageState extends State<SearchPage> {
     actions: [
       Obx(
         () => _searchController.showUidBtn.value
-            ? IconButton(
+            ? PiliIconButton(
                 tooltip: 'UID搜索用户',
                 icon: const Icon(Icons.person_outline, size: 22),
                 onPressed: () => Get.toNamed(
@@ -103,19 +106,19 @@ class _SearchPageState extends State<SearchPage> {
               )
             : const SizedBox.shrink(),
       ),
-      IconButton(
+      PiliIconButton(
         tooltip: '清空',
         icon: const Icon(Icons.clear, size: 22),
         onPressed: _searchController.onClear,
       ),
-      IconButton(
+      PiliIconButton(
         tooltip: '搜索',
         onPressed: _searchController.submit,
         icon: const Icon(Icons.search, size: 22),
       ),
       const SizedBox(width: 10),
     ],
-    title: TextField(
+    title: PiliTextField(
       autofocus: true,
       focusNode: _searchController.searchFocusNode,
       controller: _searchController.controller,
@@ -139,7 +142,7 @@ class _SearchPageState extends State<SearchPage> {
           ? SliverList.list(
               children: list
                   .map(
-                    (item) => InkWell(
+                    (item) => PiliPress(
                       borderRadius: const .all(.circular(4)),
                       onTap: () => _searchController.onClickKeyword(
                         item.term!,
@@ -214,7 +217,7 @@ class _SearchPageState extends State<SearchPage> {
                           children: [
                             text,
                             const SizedBox(width: 14),
-                            TextButton(
+                            PiliButton.text(
                               style: const ButtonStyle(
                                 visualDensity: .compact,
                                 tapTargetSize: .shrinkWrap,
@@ -244,7 +247,7 @@ class _SearchPageState extends State<SearchPage> {
                           ],
                         )
                       : text,
-                  TextButton.icon(
+                  PiliButton.textIcon(
                     style: const ButtonStyle(
                       visualDensity: .compact,
                       tapTargetSize: .shrinkWrap,
@@ -322,7 +325,7 @@ class _SearchPageState extends State<SearchPage> {
                       _recordBtn,
                       _exportBtn,
                       const Spacer(),
-                      TextButton.icon(
+                      PiliButton.textIcon(
                         style: const ButtonStyle(
                           visualDensity: .compact,
                           tapTargetSize: .shrinkWrap,
@@ -375,7 +378,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget get _recordBtn => Obx(
     () {
       bool enable = _searchController.recordSearchHistory.value;
-      return IconButton(
+      return PiliIconButton(
         iconSize: 22,
         tooltip: enable ? '记录搜索' : '无痕搜索',
         icon: DisabledIcon(
@@ -402,7 +405,7 @@ class _SearchPageState extends State<SearchPage> {
     },
   );
 
-  Widget get _exportBtn => IconButton(
+  Widget get _exportBtn => PiliIconButton(
     iconSize: 22,
     tooltip: '导入/导出历史记录',
     icon: Icon(

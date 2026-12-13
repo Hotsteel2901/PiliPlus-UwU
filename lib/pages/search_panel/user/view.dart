@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
@@ -72,7 +73,7 @@ class _SearchUserPanelState
             SizedBox(
               width: 32,
               height: 32,
-              child: IconButton(
+              child: PiliIconButton(
                 tooltip: '筛选',
                 style: const ButtonStyle(
                   padding: WidgetStatePropertyAll(EdgeInsets.zero),

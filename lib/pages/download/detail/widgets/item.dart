@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -52,14 +57,14 @@ class DetailItem extends StatelessWidget {
   final bool? checked;
   final ValueChanged<BiliDownloadEntryInfo>? onSelect;
 
-  void showSegmentsDetail(BuildContext context) => showDialog(
+  void showSegmentsDetail(BuildContext context) => showPiliDialog(
     context: context,
-    builder: (context) => SimpleDialog(
+    builder: (context) => PiliChoices(
       clipBehavior: .hardEdge,
       contentPadding: const .symmetric(vertical: 10),
       children: entry.segments!
           .map(
-            (item) => ListTile(
+            (item) => PiliListTile(
               dense: true,
               title: Text(SegmentType.values.byName(item.category).title),
               contentPadding: const .only(left: 16, right: 8),
@@ -91,9 +96,9 @@ class DetailItem extends StatelessWidget {
     final canDel = onDelete != null;
     final enableMultiSelect = controller.enableMultiSelect.value;
     void onLongPress() => canDel && !enableMultiSelect
-        ? showDialog(
+        ? showPiliDialog(
             context: context,
-            builder: (context) => SimpleDialog(
+            builder: (context) => PiliChoices(
               clipBehavior: Clip.hardEdge,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
@@ -169,10 +174,11 @@ class DetailItem extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: entry,
         onTap: () async {
           if (!canDel) {
-            Get.to(const DownloadingPage());
+            PiliRoute.open(const DownloadingPage());
             return;
           }
           if (enableMultiSelect) {
@@ -243,21 +249,24 @@ class DetailItem extends StatelessWidget {
                           cacheHeight = maxHeight.cacheSize(context);
                         }
                         return cover.existsSync()
-                            ? ClipRRect(
-                                borderRadius: Style.mdRadius,
-                                child: Image.file(
-                                  cover,
-                                  width: maxWidth,
-                                  height: maxHeight,
-                                  fit: BoxFit.cover,
-                                  cacheWidth: cacheWidth,
-                                  cacheHeight: cacheHeight,
-                                  colorBlendMode: NetworkImgLayer.reduce
-                                      ? BlendMode.modulate
-                                      : null,
-                                  color: NetworkImgLayer.reduce
-                                      ? NetworkImgLayer.reduceLuxColor
-                                      : null,
+                            ? VideoArtwork(
+                                identity: entry,
+                                child: ClipRSuperellipse(
+                                  borderRadius: Style.mdRadius,
+                                  child: Image.file(
+                                    cover,
+                                    width: maxWidth,
+                                    height: maxHeight,
+                                    fit: BoxFit.cover,
+                                    cacheWidth: cacheWidth,
+                                    cacheHeight: cacheHeight,
+                                    colorBlendMode: NetworkImgLayer.reduce
+                                        ? BlendMode.modulate
+                                        : null,
+                                    color: NetworkImgLayer.reduce
+                                        ? NetworkImgLayer.reduceLuxColor
+                                        : null,
+                                  ),
                                 ),
                               )
                             : NetworkImgLayer(
@@ -498,7 +507,7 @@ class DetailItem extends StatelessWidget {
             ),
           ],
         ),
-        LinearProgressIndicator(
+        PiliLinearProgress(
           // ignore: deprecated_member_use
           year2023: true,
           minHeight: 2.5,

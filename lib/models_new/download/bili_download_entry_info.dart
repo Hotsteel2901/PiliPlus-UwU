@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/models/common/video/video_type.dart';
@@ -100,7 +101,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
   Widget moreBtn(ColorScheme colorScheme) => SizedBox(
     width: 29,
     height: 29,
-    child: PopupMenuButton(
+    child: PiliMenuButton(
       padding: EdgeInsets.zero,
       position: PopupMenuPosition.under,
       icon: Icon(
@@ -109,7 +110,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
         size: 18,
       ),
       itemBuilder: (_) => [
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           child: const Text('查看详情页', style: TextStyle(fontSize: 13)),
           onTap: () {
@@ -139,19 +140,19 @@ class BiliDownloadEntryInfo with MultiSelectData {
           },
         ),
         if (PlatformUtils.isDesktop)
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             child: const Text('打开本地文件夹', style: TextStyle(fontSize: 13)),
             onTap: () => PathUtils.openDir(entryDirPath),
           )
         else
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             child: const Text('复制缓存路径', style: TextStyle(fontSize: 13)),
             onTap: () => Utils.copyText(entryDirPath),
           ),
         if (ownerId case final mid?)
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             child: Text(
               '访问${ownerName != null ? '：$ownerName' : '用户主页'}',

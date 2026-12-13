@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
 import 'package:PiliPlus/common/widgets/video_card/video_card_h.dart';
 import 'package:PiliPlus/models/common/search/video_search_type.dart';
@@ -90,7 +91,7 @@ mixin SearchVideoPanelMixin<S extends SearchVideoPanel>
             SizedBox(
               width: 32,
               height: 32,
-              child: IconButton(
+              child: PiliIconButton(
                 tooltip: '筛选',
                 style: const ButtonStyle(
                   padding: WidgetStatePropertyAll(EdgeInsets.zero),

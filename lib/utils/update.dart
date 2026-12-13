@@ -2,6 +2,9 @@ import 'dart:io' show Platform;
 
 import 'package:PiliPlus/build_config.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/overlay.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/api.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/init.dart';
@@ -44,13 +47,13 @@ abstract final class Update {
       } else {
         SmartDialog.show(
           animationType: SmartAnimationType.centerFade_otherSlide,
-          builder: (context) {
+          builder: PiliBackOverlay.track((context) {
             final colorScheme = ColorScheme.of(context);
-            Widget downloadBtn(String text, {String? ext}) => TextButton(
+            Widget downloadBtn(String text, {String? ext}) => PiliButton.text(
               onPressed: () => onDownload(data, ext: ext),
               child: Text(text),
             );
-            return AlertDialog(
+            return PiliAlert(
               title: const Text('🎉 发现新版本 '),
               content: SizedBox(
                 height: 280,
@@ -64,7 +67,7 @@ abstract final class Update {
                       ),
                       const SizedBox(height: 8),
                       Text('${data['body']}'),
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () => PageUtils.launchURL(
                           '${Constants.sourceCodeUrl}/commits/main',
                         ),
@@ -79,7 +82,7 @@ abstract final class Update {
               ),
               actions: [
                 if (isAuto)
-                  TextButton(
+                  PiliButton.text(
                     onPressed: () {
                       SmartDialog.dismiss();
                       GStorage.setting.put(SettingBoxKey.autoUpdate, false);
@@ -89,7 +92,7 @@ abstract final class Update {
                       style: TextStyle(color: colorScheme.outline),
                     ),
                   ),
-                TextButton(
+                PiliButton.text(
                   onPressed: SmartDialog.dismiss,
                   child: Text(
                     '取消',
@@ -107,7 +110,7 @@ abstract final class Update {
                   downloadBtn('Github'),
               ],
             );
-          },
+          }),
         );
       }
     } catch (e) {

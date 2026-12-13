@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/self_sized_horizontal_list.dart';
@@ -178,7 +181,7 @@ class _SharePanelState extends State<SharePanel> {
                     _focusNode.unfocus();
                     final UserModel? userModel = await Navigator.of(context)
                         .push(
-                          GetPageRoute(page: () => const ContactPage()),
+                          PiliRoute(page: () => const ContactPage()),
                         );
                     if (userModel != null) {
                       _userList
@@ -222,7 +225,7 @@ class _SharePanelState extends State<SharePanel> {
             Row(
               children: [
                 Expanded(
-                  child: TextField(
+                  child: PiliTextField(
                     controller: _controller,
                     focusNode: _focusNode,
                     minLines: 1,
@@ -248,7 +251,7 @@ class _SharePanelState extends State<SharePanel> {
                   ),
                 ),
                 const SizedBox(width: 12),
-                FilledButton.tonal(
+                PiliButton.tonal(
                   onPressed: _onSend,
                   style: FilledButton.styleFrom(
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,

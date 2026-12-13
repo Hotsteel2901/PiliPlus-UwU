@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show VoteCard;
 import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
@@ -9,7 +10,7 @@ Widget buildVoteCard(
   ColorScheme colorScheme,
   VoteCard voteCard,
 ) {
-  return InkWell(
+  return PiliPress(
     onTap: () => showVoteDialog(context, voteCard.voteId.toInt()),
     child: Padding(
       padding: const .symmetric(horizontal: 12, vertical: 6),

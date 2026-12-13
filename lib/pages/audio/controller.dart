@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/grpc/audio.dart';
 import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pb.dart'
@@ -618,9 +619,9 @@ class AudioController extends GetxController
     final audioUrl = isUgc
         ? '${HttpString.baseUrl}/video/${IdUtils.av2bv(oid.toInt())}'
         : '${HttpString.baseUrl}/audio/au$oid';
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (_) => SimpleDialog(
+      builder: (_) => PiliChoices(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -664,7 +665,7 @@ class AudioController extends GetxController
                   :final arc,
                   :final owner,
                 )) {
-                  showModalBottomSheet(
+                  showPiliSheet(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,

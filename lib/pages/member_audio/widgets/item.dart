@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -23,7 +24,7 @@ class MemberAudioItem extends StatelessWidget {
     void onLongPress() => imageSaveDialog(title: item.title, cover: item.cover);
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () => AudioPage.toAudioPage(
           itemType: 3,
           id: item.uid!,

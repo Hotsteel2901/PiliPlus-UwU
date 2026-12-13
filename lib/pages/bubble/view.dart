@@ -1,4 +1,6 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -91,15 +93,15 @@ class _BubblePageState extends State<BubblePage>
               if (item != null) {
                 return FloatingActionButton.extended(
                   tooltip: '排序',
-                  onPressed: () => showDialog(
+                  onPressed: () => showPiliDialog(
                     context: context,
-                    builder: (context) => SimpleDialog(
+                    builder: (context) => PiliChoices(
                       clipBehavior: .hardEdge,
                       contentPadding: const .symmetric(vertical: 12),
                       children: sortInfo.sortItems!.map(
                         (e) {
                           final isSelected = item.sortType == e.sortType;
-                          return ListTile(
+                          return PiliListTile(
                             dense: true,
                             enabled: !isSelected,
                             onTap: () {
@@ -131,7 +133,7 @@ class _BubblePageState extends State<BubblePage>
       );
     }
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Obx(() {
           final tribeName = _controller.tribeName.value;
           if (tribeName == null) {
@@ -150,7 +152,7 @@ class _BubblePageState extends State<BubblePage>
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TabBar(
+              PiliTabs(
                 isScrollable: true,
                 tabAlignment: .start,
                 controller: _controller.tabController,
@@ -199,7 +201,7 @@ class _BubblePageState extends State<BubblePage>
               final item = response[index];
               return Material(
                 type: .transparency,
-                child: ListTile(
+                child: PiliListTile(
                   safeArea: false,
                   visualDensity: .standard,
                   // PageUtils.pushDynFromId(id: item.dynId);

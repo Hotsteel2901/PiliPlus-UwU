@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BackwardSeekIndicator extends StatefulWidget {
@@ -50,7 +51,7 @@ class BackwardSeekIndicatorState extends State<BackwardSeekIndicator> {
   Widget build(BuildContext context) {
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         splashColor: const Color(0x44767676),
         onTap: increment,
         child: Container(

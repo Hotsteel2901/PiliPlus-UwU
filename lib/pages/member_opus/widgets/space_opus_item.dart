@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -17,9 +19,9 @@ class SpaceOpusItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasPic = item.cover?.url?.isNotEmpty == true;
-    return Card(
+    return PiliCard(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
-      child: InkWell(
+      child: PiliPress(
         onTap: () => PageUtils.pushDynFromId(id: item.opusId!),
         borderRadius: const .all(.circular(6)),
         child: Column(

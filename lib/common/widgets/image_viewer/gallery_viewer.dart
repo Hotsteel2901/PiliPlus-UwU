@@ -18,6 +18,7 @@
 import 'dart:async';
 import 'dart:io' show File, Platform;
 
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/colored_box_transition.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/gesture/image_double_tap_gesture_recognizer.dart';
@@ -542,9 +543,9 @@ class _GalleryViewerState extends State<GalleryViewer>
     final item = widget.sources[_currIndex.value];
     if (item.sourceType == .fileImage) return;
     HapticFeedback.mediumImpact();
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -612,27 +613,27 @@ class _GalleryViewerState extends State<GalleryViewer>
   void _showDesktopMenu(TapUpDetails details) {
     final item = widget.sources[_currIndex.value];
     if (item.sourceType == .fileImage) return;
-    showMenu(
+    showPiliMenu(
       context: context,
       position: PageUtils.menuPosition(details.globalPosition),
       items: [
-        PopupMenuItem(
+        PiliMenuItem(
           height: 42,
           onTap: () => ImageUtils.downloadImg([item.url]),
           child: const Text('保存图片', style: TextStyle(fontSize: 14)),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 42,
           onTap: () => Utils.copyText(item.url),
           child: const Text('复制链接', style: TextStyle(fontSize: 14)),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 42,
           onTap: () => PageUtils.launchURL(item.url),
           child: const Text('网页打开', style: TextStyle(fontSize: 14)),
         ),
         if (widget.sources.length > 1)
-          PopupMenuItem(
+          PiliMenuItem(
             height: 42,
             onTap: () => ImageUtils.downloadImg(
               widget.sources.map((item) => item.url).toList(),
@@ -640,7 +641,7 @@ class _GalleryViewerState extends State<GalleryViewer>
             child: const Text('保存全部图片', style: TextStyle(fontSize: 14)),
           ),
         if (item.sourceType == SourceType.livePhoto)
-          PopupMenuItem(
+          PiliMenuItem(
             height: 42,
             onTap: () => ImageUtils.downloadLivePhoto(
               url: item.url,

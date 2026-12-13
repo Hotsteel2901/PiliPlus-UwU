@@ -1,3 +1,9 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -88,7 +94,7 @@ class _FollowPageState extends State<FollowPage>
     );
   }
 
-  PreferredSizeWidget get _buildAppBar => AppBar(
+  PreferredSizeWidget get _buildAppBar => PiliAppBar(
     title: _followController.isOwner
         ? const Text('我的关注')
         : Obx(() {
@@ -98,7 +104,7 @@ class _FollowPageState extends State<FollowPage>
           }),
     actions: _followController.isOwner
         ? [
-            IconButton(
+            PiliIconButton(
               onPressed: () => RequestUtils.createFavTag(
                 context,
                 _followController.onCreateFavTag,
@@ -106,17 +112,19 @@ class _FollowPageState extends State<FollowPage>
               icon: const Icon(Icons.add),
               tooltip: '新建分组',
             ),
-            IconButton(
+            PiliIconButton(
               onPressed: () {
                 if (_followController.followState.value is! Success) {
                   return;
                 }
-                Get.to(FollowTagSortPage(controller: _followController));
+                PiliRoute.open(
+                  FollowTagSortPage(controller: _followController),
+                );
               },
               icon: const Icon(Icons.sort),
               tooltip: '分组排序',
             ),
-            IconButton(
+            PiliIconButton(
               onPressed: () => Get.toNamed(
                 '/followSearch',
                 arguments: {
@@ -126,10 +134,10 @@ class _FollowPageState extends State<FollowPage>
               icon: const Icon(Icons.search_outlined),
               tooltip: '搜索',
             ),
-            PopupMenuButton(
+            PiliMenuButton(
               icon: const Icon(Icons.more_vert),
               itemBuilder: (context) => [
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () => Get.toNamed('/blackListPage'),
                   child: const Row(
                     spacing: 10,
@@ -161,7 +169,7 @@ class _FollowPageState extends State<FollowPage>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ViewSafeArea(
-            child: TabBar(
+            child: PiliTabs(
               isScrollable: true,
               tabAlignment: TabAlignment.start,
               controller: _followController.tabController,
@@ -224,9 +232,9 @@ class _FollowPageState extends State<FollowPage>
   }
 
   void _onHandleTag(int index, MemberTagItemModel item) {
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -237,7 +245,7 @@ class _FollowPageState extends State<FollowPage>
               showConfirmDialog(
                 context: context,
                 title: const Text('编辑分组名称'),
-                content: TextFormField(
+                content: piliTextFormField(
                   autofocus: true,
                   initialValue: tagName,
                   onChanged: (value) => tagName = value,

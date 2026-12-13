@@ -1,6 +1,9 @@
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/color_palette.dart';
 import 'package:PiliPlus/common/widgets/custom_toast.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -441,7 +444,7 @@ void _showQualityDialog({
   required int initValue,
   required ValueChanged<int> onChanged,
 }) {
-  showDialog<double>(
+  showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       value: initValue.toDouble(),
@@ -472,9 +475,9 @@ void _showUiScaleDialog(
     text: uiScale.toStringAsFixed(2),
   );
 
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('界面缩放'),
       contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
       content: StatefulBuilder(
@@ -483,7 +486,7 @@ void _showUiScaleDialog(
           spacing: 20,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Slider(
+            PiliSlider(
               padding: .zero,
               value: uiScale,
               min: minUiScale,
@@ -496,7 +499,7 @@ void _showUiScaleDialog(
                 textController.text = uiScale.toStringAsFixed(2);
               }),
             ),
-            TextFormField(
+            piliTextFormField(
               controller: textController,
               keyboardType: const .numberWithOptions(decimal: true),
               inputFormatters: [
@@ -523,7 +526,7 @@ void _showUiScaleDialog(
         ),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             Navigator.pop(context);
             GStorage.setting.delete(SettingBoxKey.uiScale).whenComplete(() {
@@ -534,14 +537,14 @@ void _showUiScaleDialog(
           },
           child: const Text('重置'),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () => Navigator.pop(context),
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             Navigator.pop(context);
             GStorage.setting.put(SettingBoxKey.uiScale, uiScale).whenComplete(
@@ -594,14 +597,14 @@ void _showSpringDialog(BuildContext context, _) {
     springDescription[2] = damping.toString();
   }
 
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: Row(
         mainAxisAlignment: .spaceBetween,
         children: [
           const Text('弹簧参数'),
-          TextButton(
+          PiliButton.text(
             style: TextButton.styleFrom(
               visualDensity: .compact,
               tapTargetSize: .shrinkWrap,
@@ -628,7 +631,7 @@ void _showSpringDialog(BuildContext context, _) {
         mainAxisSize: .min,
         children: List.generate(
           physicalMode ? 3 : 2,
-          (index) => TextFormField(
+          (index) => piliTextFormField(
             autofocus: index == 0,
             initialValue: springDescription[index],
             keyboardType: .numberWithOptions(
@@ -651,7 +654,7 @@ void _showSpringDialog(BuildContext context, _) {
         ),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             Get.back();
             GStorage.setting.delete(SettingBoxKey.springDescription);
@@ -659,14 +662,14 @@ void _showSpringDialog(BuildContext context, _) {
           },
           child: const Text('重置'),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             try {
               if (!physicalMode) {
@@ -696,7 +699,7 @@ Future<void> _showTransitionDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<Transition>(
+  final res = await showPiliDialog<Transition>(
     context: context,
     builder: (context) => SelectDialog<Transition>(
       title: '页面过渡动画',
@@ -763,7 +766,7 @@ Future<void> _showMsgUnReadDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<Set<MsgUnReadType>>(
+  final res = await showPiliDialog<Set<MsgUnReadType>>(
     context: context,
     builder: (context) => MultiSelectDialog<MsgUnReadType>(
       title: '消息未读类型',
@@ -790,9 +793,9 @@ void _showReduceColorDialog(
   VoidCallback setState,
 ) {
   final reduceLuxColor = Pref.reduceLuxColor;
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       clipBehavior: Clip.hardEdge,
       contentPadding: const EdgeInsets.symmetric(vertical: 16),
       title: const Text('Color Picker'),
@@ -840,7 +843,7 @@ Future<void> _showToastDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('Toast不透明度'),
@@ -881,7 +884,7 @@ NormalModel _useSSDModel() {
       builder: (context) => Transform.scale(
         scale: 0.8,
         alignment: .centerRight,
-        child: Switch(
+        child: PiliSwitch(
           value: file.existsSync(),
           onChanged: (_) =>
               onChanged(context, (context as Element).markNeedsBuild),
@@ -923,7 +926,7 @@ Future<void> _showMineTabsDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<List<MineTabType>>(
+  final res = await showPiliDialog<List<MineTabType>>(
     context: context,
     builder: (context) => OrderedMultiSelectDialog<MineTabType>(
       title: const Text('我的页卡片'),
@@ -945,7 +948,7 @@ Future<void> _showMemberTabDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<MemberTabType>(
+  final res = await showPiliDialog<MemberTabType>(
     context: context,
     builder: (context) => SelectDialog<MemberTabType>(
       title: '用户页默认展示TAB',

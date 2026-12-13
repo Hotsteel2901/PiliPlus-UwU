@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -51,7 +52,12 @@ class NetworkImgLayer extends StatelessWidget {
       } else if (isAvatar) {
         return ClipOval(child: child);
       } else {
-        return ClipRRect(borderRadius: borderRadius, child: child);
+        return VideoArtwork.wrap(
+          context,
+          identity: src,
+          radius: borderRadius,
+          child: ClipRSuperellipse(borderRadius: borderRadius, child: child),
+        );
       }
     } else {
       return getPlaceHolder?.call() ??

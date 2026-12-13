@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -146,6 +148,7 @@ class _DownloadPagePageState extends State<DownloadPagePage>
       return popScope(
         canPop: !enableMultiSelect,
         onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
           if (enableMultiSelect) {
             handleSelect();
           }
@@ -154,10 +157,10 @@ class _DownloadPagePageState extends State<DownloadPagePage>
           appBar: MultiSelectAppBarWidget(
             ctr: this,
             actions: [updateBtn()],
-            child: AppBar(
+            child: PiliAppBar(
               title: Text(widget.seasonInfo.title),
               actions: [
-                IconButton(
+                PiliIconButton(
                   tooltip: '多选',
                   onPressed: () {
                     if (enableMultiSelect) {

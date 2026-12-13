@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -90,7 +91,7 @@ class _FavTopicPageState extends State<FavTopicPage>
                   return Material(
                     color: theme.colorScheme.onInverseSurface,
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    child: InkWell(
+                    child: PiliPress(
                       onTap: () => Get.toNamed(
                         '/dynTopic',
                         parameters: {

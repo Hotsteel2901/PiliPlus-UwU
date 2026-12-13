@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -195,7 +196,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
   }
 
   Widget _buildSortBtn() {
-    return TextButton.icon(
+    return PiliButton.textIcon(
       style: Style.buttonStyle,
       onPressed: () => _controller
         ..lastAid = widget.videoDetailController.aid.toString()
@@ -341,7 +342,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
         spacing: 8,
         children: [
           Expanded(
-            child: FilledButton.tonal(
+            child: PiliButton.tonal(
               style: FilledButton.styleFrom(
                 backgroundColor: memberInfoModel.isFollowed == true
                     ? colorScheme.onInverseSurface
@@ -385,7 +386,7 @@ class _HorizontalMemberPageState extends State<HorizontalMemberPage> {
             ),
           ),
           Expanded(
-            child: OutlinedButton(
+            child: PiliButton.outlined(
               style: OutlinedButton.styleFrom(
                 padding: EdgeInsets.zero,
                 tapTargetSize: .shrinkWrap,

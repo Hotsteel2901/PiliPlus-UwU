@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -35,7 +38,8 @@ class DynMentionPanel extends StatefulWidget {
     ValueChanged<double>? onCachePos,
     MentionItem? top,
   }) {
-    return showModalBottomSheet(
+    return showPiliSheet(
+      ownsDrag: true,
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
@@ -107,7 +111,7 @@ class _DynMentionPanelState
         ),
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 5),
-          child: TextField(
+          child: PiliTextField(
             focusNode: _controller.focusNode,
             controller: _controller.controller,
             onChanged: ctr!.add,
@@ -204,7 +208,7 @@ class _DynMentionPanelState
                         ? .zero
                         : const Offset(0, 3),
                     duration: const Duration(milliseconds: 120),
-                    child: FloatingActionButton(
+                    child: PiliFab(
                       onPressed: () {
                         if (_controller.mentionList.isNullOrEmpty) {
                           _controller.showBtn.value = false;

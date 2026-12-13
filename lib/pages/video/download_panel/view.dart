@@ -1,4 +1,8 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -105,7 +109,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
       children: [
         _buildHeader(),
         _buildBody(),
-        Divider(height: 1, color: dividerColor),
+        PiliDivider(height: 1, color: dividerColor),
         _buildFooter(dividerColor),
       ],
     );
@@ -123,7 +127,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
               children: [
                 Text('画质', style: textStyle),
                 Builder(
-                  builder: (context) => PopupMenuButton<VideoQuality>(
+                  builder: (context) => PiliMenuButton<VideoQuality>(
                     initialValue: _quality,
                     onSelected: (value) {
                       _quality = value;
@@ -131,7 +135,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                     },
                     itemBuilder: (context) => VideoQuality.values
                         .map(
-                          (e) => PopupMenuItem(
+                          (e) => PiliMenuItem(
                             value: e,
                             child: Text(e.desc),
                           ),
@@ -142,7 +146,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                 ),
                 Text('音质', style: textStyle),
                 Builder(
-                  builder: (context) => PopupMenuButton<AudioQuality>(
+                  builder: (context) => PiliMenuButton<AudioQuality>(
                     initialValue: _audioQuality,
                     onSelected: (value) {
                       _audioQuality = value;
@@ -150,7 +154,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                     },
                     itemBuilder: (context) => AudioQuality.values
                         .map(
-                          (e) => PopupMenuItem(
+                          (e) => PiliMenuItem(
                             value: e,
                             child: Text(e.desc),
                           ),
@@ -445,7 +449,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           builder: (context) {
             return Material(
               type: MaterialType.transparency,
-              child: InkWell(
+              child: PiliPress(
                 onTap: () {
                   if (_onDownload(
                     indexInSeason: index,
@@ -620,7 +624,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           _buildBottomBtn(
             text: '查看缓存',
             onTap: () => Navigator.of(context).push(
-              GetPageRoute(page: () => const DownloadPage()),
+              PiliRoute(page: () => const DownloadPage()),
             ),
           ),
         ],
@@ -633,7 +637,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
     required VoidCallback onTap,
   }) {
     return Expanded(
-      child: InkWell(
+      child: PiliPress(
         onTap: onTap,
         child: SizedBox(
           height: 40,

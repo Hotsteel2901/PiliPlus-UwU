@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -29,7 +31,8 @@ Widget? addWidget(
       // 转发的投稿
       case 'ADDITIONAL_TYPE_UGC' when (additional.ugc != null):
         final ugc = additional.ugc!;
-        child = InkWell(
+        child = VideoPress(
+          identity: ugc,
           borderRadius: borderRadius,
           onTap: ugc.jumpUrl == null
               ? null
@@ -75,7 +78,7 @@ Widget? addWidget(
       case 'ADDITIONAL_TYPE_RESERVE' when (additional.reserve != null):
         final reserve = additional.reserve!;
         if (reserve.state != -1 && reserve.title != null) {
-          child = InkWell(
+          child = PiliPress(
             onTap: () {},
             borderRadius: borderRadius,
             child: Padding(
@@ -148,7 +151,7 @@ Widget? addWidget(
                         final btn = reserve.button!;
                         final isReserved = btn.status == btn.type;
                         final bool canJump = btn.jumpUrl?.isNotEmpty == true;
-                        return FilledButton.tonal(
+                        return PiliButton.tonal(
                           style: FilledButton.styleFrom(
                             foregroundColor: canJump
                                 ? null
@@ -216,7 +219,7 @@ Widget? addWidget(
       case 'ADDITIONAL_TYPE_UPOWER_LOTTERY'
           when (additional.upowerLottery != null):
         final content = additional.upowerLottery!;
-        child = InkWell(
+        child = PiliPress(
           borderRadius: borderRadius,
           onTap: content.jumpUrl == null
               ? null
@@ -279,7 +282,7 @@ Widget? addWidget(
                 ),
                 if (content.button != null) ...[
                   const SizedBox(width: 10),
-                  FilledButton.tonal(
+                  PiliButton.tonal(
                     onPressed: content.button!.jumpUrl == null
                         ? null
                         : () => PiliScheme.routePushFromUrl(
@@ -315,7 +318,7 @@ Widget? addWidget(
           child = Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: content.items!.map((e) {
-              return InkWell(
+              return PiliPress(
                 borderRadius: borderRadius,
                 onTap: () => PiliScheme.routePushFromUrl(e.jumpUrl!),
                 child: Padding(
@@ -367,7 +370,7 @@ Widget? addWidget(
                       ),
                       if (e.jumpDesc?.isNotEmpty == true) ...[
                         const SizedBox(width: 10),
-                        FilledButton.tonal(
+                        PiliButton.tonal(
                           onPressed: () =>
                               PiliScheme.routePushFromUrl(e.jumpUrl!),
                           style: FilledButton.styleFrom(
@@ -398,7 +401,7 @@ Widget? addWidget(
 
       case 'ADDITIONAL_TYPE_VOTE' when (additional.vote != null):
         final vote = additional.vote!;
-        child = InkWell(
+        child = PiliPress(
           borderRadius: borderRadius,
           onTap: () => showVoteDialog(
             context,
@@ -456,7 +459,7 @@ Widget? addWidget(
                   ),
                 ),
                 const SizedBox(width: 10),
-                FilledButton.tonal(
+                PiliButton.tonal(
                   onPressed: () => showVoteDialog(
                     context,
                     vote.voteId!,
@@ -486,7 +489,7 @@ Widget? addWidget(
 
       case 'ADDITIONAL_TYPE_COMMON' when (additional.common != null):
         final content = additional.common!;
-        child = InkWell(
+        child = PiliPress(
           borderRadius: borderRadius,
           onTap: content.jumpUrl == null
               ? null
@@ -535,7 +538,7 @@ Widget? addWidget(
                 ),
                 if (content.button?.jumpUrl?.isNotEmpty == true) ...[
                   const SizedBox(width: 10),
-                  FilledButton.tonal(
+                  PiliButton.tonal(
                     onPressed: () => PiliScheme.routePushFromUrl(
                       content.button!.jumpUrl!,
                     ),
@@ -610,7 +613,7 @@ Widget? addWidget(
             ],
           );
         }
-        child = InkWell(
+        child = PiliPress(
           borderRadius: borderRadius,
           onTap: content.jumpUrl == null
               ? null
@@ -657,7 +660,7 @@ Widget? addWidget(
                     const .only(left: 16),
                   ),
                 if (content.button case final button?)
-                  FilledButton.tonal(
+                  PiliButton.tonal(
                     onPressed: () =>
                         PiliScheme.routePushFromUrl(button.jumpUrl!),
                     style: FilledButton.styleFrom(

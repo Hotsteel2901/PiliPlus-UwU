@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/stateful_builder.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
@@ -24,9 +27,9 @@ List<SettingsModel> get privacySettings => [
   ),
   NormalModel(
     onTap: (context, setState) {
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           title: const Text('账号模式详情'),
           content: SelectionArea(
             child: SingleChildScrollView(
@@ -34,7 +37,7 @@ List<SettingsModel> get privacySettings => [
             ),
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: const Text('确认'),
             ),
@@ -82,7 +85,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
       (i) => (i, TextEditingController(text: i.buvid)),
     ),
   ];
-  showDialog<bool>(
+  showPiliDialog<bool>(
     context: context,
     builder: (context) {
       final theme = Theme.of(context);
@@ -93,7 +96,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
           }
           controllers.clear();
         },
-        builder: (context, _) => AlertDialog(
+        builder: (context, _) => PiliAlert(
           title: const Text('buvid'),
           content: SingleChildScrollView(
             child: Column(
@@ -101,13 +104,13 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
               mainAxisSize: .min,
               children: controllers
                   .map(
-                    (i) => TextField(
+                    (i) => PiliTextField(
                       controller: i.$2,
                       decoration: InputDecoration(
                         isDense: true,
                         labelText: 'mid: ${i.$1.mid}',
                         labelStyle: theme.textTheme.titleMedium,
-                        suffixIcon: IconButton(
+                        suffixIcon: PiliIconButton(
                           onPressed: () =>
                               i.$2.text = LoginUtils.generateBuvid(),
                           iconSize: 24,
@@ -122,14 +125,14 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
             ),
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '取消',
                 style: TextStyle(color: theme.colorScheme.outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 Get.back();
                 for (var (account, ctr) in controllers) {

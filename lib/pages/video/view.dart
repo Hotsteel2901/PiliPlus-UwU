@@ -2,6 +2,12 @@ import 'dart:io' show Platform;
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -87,6 +93,8 @@ class VideoDetailPageV extends StatefulWidget {
 class _VideoDetailPageVState extends State<VideoDetailPageV>
     with RouteAware, RouteAwareMixin, WidgetsBindingObserver {
   final heroTag = Get.arguments['heroTag'];
+  final VideoFlight? _flight =
+      Get.arguments[VideoFlight.argument] as VideoFlight?;
 
   late final VideoDetailController videoDetailController;
   late final VideoReplyController _videoReplyController;
@@ -654,7 +662,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     SizedBox(
                       width: 42,
                       height: 34,
-                      child: IconButton(
+                      child: PiliIconButton(
                         tooltip: '返回',
                         icon: Icon(
                           FontAwesomeIcons.arrowLeft,
@@ -667,7 +675,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     SizedBox(
                       width: 42,
                       height: 34,
-                      child: IconButton(
+                      child: PiliIconButton(
                         tooltip: '返回主页',
                         icon: Icon(
                           FontAwesomeIcons.house,
@@ -689,7 +697,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     : SizedBox(
                         width: 42,
                         height: 34,
-                        child: IconButton(
+                        child: PiliIconButton(
                           tooltip: "更多设置",
                           style: const ButtonStyle(
                             padding: WidgetStatePropertyAll(EdgeInsets.zero),
@@ -1094,7 +1102,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 SizedBox(
                   width: 42,
                   height: 34,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: '返回',
                     icon: const Icon(
                       FontAwesomeIcons.arrowLeft,
@@ -1113,7 +1121,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 SizedBox(
                   width: 42,
                   height: 34,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: '返回主页',
                     icon: const Icon(
                       FontAwesomeIcons.house,
@@ -1154,7 +1162,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     return const SizedBox.shrink();
   });
 
-  Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PopupMenuButton(
+  Widget _moreBtn(Color color, {List<Shadow>? shadows}) => PiliMenuButton(
     icon: Icon(
       size: 22,
       Icons.more_vert,
@@ -1162,32 +1170,32 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       shadows: shadows,
     ),
     itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-      PopupMenuItem(
+      PiliMenuItem(
         onTap: introController.viewLater,
         child: const Text('稍后再看'),
       ),
       if (videoDetailController.epId == null)
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: () => videoDetailController.showNoteList(context),
           child: const Text('查看笔记'),
         ),
       if (!videoDetailController.isFileSource)
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: () => videoDetailController.onDownload(this.context),
           child: const Text('缓存视频'),
         ),
       if (videoDetailController.cover.value.isNotEmpty)
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: () =>
               ImageUtils.downloadImg([videoDetailController.cover.value]),
           child: const Text('保存封面'),
         ),
       if (!videoDetailController.isFileSource && videoDetailController.isUgc)
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: videoDetailController.toAudioPage,
           child: const Text('听音频'),
         ),
-      PopupMenuItem(
+      PiliMenuItem(
         onTap: () {
           if (!Accounts.main.isLogin) {
             SmartDialog.showToast('账号未登录');
@@ -1204,49 +1212,52 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     required double width,
     required double height,
     bool isPipMode = false,
-  }) => popScope(
-    key: videoDetailController.videoPlayerKey,
-    canPop:
-        !isFullScreen &&
-        !videoDetailController.plPlayerController.isDesktopPip &&
-        (videoDetailController.horizontalScreen || isPortrait),
-    onPopInvokedWithResult:
-        videoDetailController.plPlayerController.onPopInvokedWithResult,
-    child: Obx(
-      () =>
-          !videoDetailController.videoState.value ||
-              !videoDetailController.autoPlay ||
-              plPlayerController?.videoController == null
-          ? const SizedBox.shrink()
-          : PLVideoPlayer(
-              maxWidth: width,
-              maxHeight: height,
-              plPlayerController: plPlayerController!,
-              videoDetailController: videoDetailController,
-              introController: introController,
-              headerControl: HeaderControl(
-                key: videoDetailController.headerCtrKey,
-                isPortrait: isPortrait,
-                controller: videoDetailController.plPlayerController,
-                videoDetailCtr: videoDetailController,
-                heroTag: heroTag,
-              ),
-              danmuWidget: isPipMode && pipNoDanmaku
-                  ? null
-                  : Obx(
-                      () => PlDanmaku(
-                        key: ValueKey(videoDetailController.cid.value),
-                        isPipMode: isPipMode,
-                        cid: videoDetailController.cid.value,
-                        playerController: plPlayerController!,
-                        isFullScreen: plPlayerController!.isFullScreen.value,
-                        isFileSource: videoDetailController.isFileSource,
-                        size: Size(width, height),
+  }) => Obx(
+    () => popScope(
+      key: videoDetailController.videoPlayerKey,
+      canPop:
+          !videoDetailController.plPlayerController.controlsLock.value &&
+          !isFullScreen &&
+          !videoDetailController.plPlayerController.isDesktopPip,
+      onPopInvokedWithResult:
+          videoDetailController.plPlayerController.onPopInvokedWithResult,
+      child: Obx(
+        () =>
+            !videoDetailController.videoState.value ||
+                !videoDetailController.autoPlay ||
+                plPlayerController?.videoController == null
+            ? const SizedBox.shrink()
+            : PLVideoPlayer(
+                openingFlight: isPipMode ? null : _flight,
+                maxWidth: width,
+                maxHeight: height,
+                plPlayerController: plPlayerController!,
+                videoDetailController: videoDetailController,
+                introController: introController,
+                headerControl: HeaderControl(
+                  key: videoDetailController.headerCtrKey,
+                  isPortrait: isPortrait,
+                  controller: videoDetailController.plPlayerController,
+                  videoDetailCtr: videoDetailController,
+                  heroTag: heroTag,
+                ),
+                danmuWidget: isPipMode && pipNoDanmaku
+                    ? null
+                    : Obx(
+                        () => PlDanmaku(
+                          key: ValueKey(videoDetailController.cid.value),
+                          isPipMode: isPipMode,
+                          cid: videoDetailController.cid.value,
+                          playerController: plPlayerController!,
+                          isFullScreen: plPlayerController!.isFullScreen.value,
+                          isFileSource: videoDetailController.isFileSource,
+                          size: Size(width, height),
+                        ),
                       ),
-                    ),
-              showEpisodes: showEpisodes,
-              showViewPoints: showViewPoints,
-            ),
+                showEpisodes: showEpisodes,
+                showViewPoints: showViewPoints,
+              ),
+      ),
     ),
   );
 
@@ -1289,7 +1300,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       );
     }
     return videoDetailController.plPlayerController.darkVideoPage
-        ? Theme(data: theme, child: child)
+        ? PiliLocalTheme(data: theme, child: child)
         : child;
   }
 
@@ -1318,7 +1329,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
 
     Widget tabBar() {
       final flag = !needIndicator || tabs.length == 1;
-      return TabBar(
+      return PiliTabs(
         padding: .zero,
         dividerHeight: 0,
         labelPadding: .zero,
@@ -1398,7 +1409,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
               ),
             SizedBox(
               height: 32,
-              child: TextButton(
+              child: PiliButton.text(
                 style: const ButtonStyle(
                   padding: WidgetStatePropertyAll(.zero),
                 ),
@@ -1418,7 +1429,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 () {
                   final ctr = videoDetailController.plPlayerController;
                   final enableShowDanmaku = ctr.enableShowDanmaku.value;
-                  return IconButton(
+                  return PiliIconButton(
                     onPressed: () {
                       final newVal = !enableShowDanmaku;
                       ctr.enableShowDanmaku.value = newVal;
@@ -1452,6 +1463,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget videoPlayer({required double width, required double height}) {
     final isFullScreen = this.isFullScreen;
     return Stack(
+      key: _flight?.target,
       clipBehavior: Clip.none,
       children: [
         const Positioned.fill(
@@ -1461,6 +1473,16 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           ),
         ),
 
+        if (_flight case final flight?)
+          Positioned.fill(
+            child: Obx(() {
+              final active = videoDetailController.videoState.value;
+              if (active || !videoDetailController.autoPlay) {
+                return const SizedBox.shrink();
+              }
+              return PlayerPoster(flight: flight, firstFrame: null);
+            }),
+          ),
         plPlayer(width: width, height: height),
 
         Obx(() {
@@ -1477,9 +1499,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     width: width,
                     height: height,
                     cacheWidth: true,
-                    getPlaceHolder: () => Center(
-                      child: Image.asset(Assets.loading),
-                    ),
+                    getPlaceHolder: () => _flight != null
+                        ? RawImage(image: _flight.image, fit: BoxFit.cover)
+                        : Center(child: Image.asset(Assets.loading)),
                   ),
                 ),
               ),
@@ -1565,7 +1587,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                           .first
                           .choices!
                           .map((item) {
-                            return FilledButton.tonal(
+                            return PiliButton.tonal(
                               style: FilledButton.styleFrom(
                                 shape: const RoundedRectangleBorder(
                                   borderRadius: .all(.circular(6)),
@@ -1662,7 +1684,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                 padding: const EdgeInsets.only(
                   top: Style.safeSpace,
                 ),
-                child: Divider(
+                child: PiliDivider(
                   height: 1,
                   indent: 12,
                   endIndent: 12,
@@ -1700,7 +1722,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           padding: .only(left: 12, right: 12, bottom: 12 + padding.bottom),
           child: Material(
             type: .transparency,
-            child: InkWell(
+            child: PiliPress(
               onTap: () => videoDetailController.showMediaListPanel(context),
               borderRadius: const .all(.circular(14)),
               child: Container(
@@ -1803,7 +1825,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           if (videoDetail.ugcSeason != null) ...[
             if (videoDetail.hasParts) ...[
               const SizedBox(height: 8),
-              Divider(
+              PiliDivider(
                 height: 1,
                 color: colorScheme.outline.withValues(alpha: 0.1),
               ),
@@ -1947,7 +1969,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       PageUtils.showVideoBottomSheet(
         context,
         child: videoDetailController.plPlayerController.darkVideoPage
-            ? Theme(data: theme, child: child)
+            ? PiliLocalTheme(data: theme, child: child)
             : child,
       );
     } else {

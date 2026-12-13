@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -22,7 +24,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('空间设置')),
+      appBar: const PiliAppBar(title: Text('空间设置')),
       body: Obx(() => _buildBody(theme, _controller.loadingState.value)),
     );
   }
@@ -42,13 +44,13 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
             : Builder(
                 builder: (context) {
                   final padding = MediaQuery.viewPaddingOf(context);
-                  final divider = Divider(
+                  final divider = PiliDivider(
                     height: 1,
                     indent: max(16, padding.left),
                     color: theme.colorScheme.outline.withValues(alpha: 0.1),
                   );
                   final dividerL = SliverToBoxAdapter(
-                    child: Divider(
+                    child: PiliDivider(
                       height: 12,
                       thickness: 12,
                       color: theme.colorScheme.outline.withValues(alpha: 0.1),
@@ -112,7 +114,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           (context as Element).markNeedsBuild();
         }
 
-        return ListTile(
+        return PiliListTile(
           dense: true,
           onTap: onChanged,
           title: Text(
@@ -122,7 +124,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
           trailing: Transform.scale(
             alignment: Alignment.centerRight,
             scale: 0.8,
-            child: Switch(
+            child: PiliSwitch(
               value: item.boolVal,
               onChanged: onChanged,
             ),

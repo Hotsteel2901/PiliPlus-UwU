@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/models/common/video/cdn_type.dart';
 import 'package:PiliPlus/models/common/video/video_decode_type.dart';
@@ -43,7 +46,7 @@ List<SettingsModel> get videoSettings => [
       child: Transform.scale(
         scale: 0.8,
         alignment: Alignment.centerRight,
-        child: Switch(
+        child: PiliSwitch(
           value: true,
           onChanged: (_) {},
           thumbIcon: WidgetStateProperty.all(
@@ -192,7 +195,7 @@ List<SettingsModel> get videoSettings => [
 ];
 
 Future<void> _showCDNDialog(BuildContext context, VoidCallback setState) async {
-  final res = await showDialog<CDNService>(
+  final res = await showPiliDialog<CDNService>(
     context: context,
     builder: (context) => const CdnSelectDialog(),
   );
@@ -208,24 +211,24 @@ Future<void> _showLiveCDNDialog(
   VoidCallback setState,
 ) async {
   String host = Pref.liveCdnUrl ?? '';
-  String? res = await showDialog<String>(
+  String? res = await showPiliDialog<String>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('输入CDN host'),
-      content: TextFormField(
+      content: piliTextFormField(
         initialValue: host,
         autofocus: true,
         onChanged: (value) => host = value,
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () => Get.back(result: host),
           child: const Text('确定'),
         ),
@@ -251,7 +254,7 @@ Future<void> _showVideoQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '默认画质',
@@ -269,7 +272,7 @@ Future<void> _showVideoCellularQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '蜂窝网络画质',
@@ -290,7 +293,7 @@ Future<void> _showAudioQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '默认音质',
@@ -308,7 +311,7 @@ Future<void> _showAudioCellularQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '蜂窝网络音质',
@@ -329,7 +332,7 @@ Future<void> _showLiveQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '直播默认画质',
@@ -347,7 +350,7 @@ Future<void> _showLiveCellularQaDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<int>(
+  final res = await showPiliDialog<int>(
     context: context,
     builder: (context) => SelectDialog<int>(
       title: '蜂窝网络直播默认画质',
@@ -365,7 +368,7 @@ Future<void> _showCodecsDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<List<VideoDecodeFormatType>>(
+  final res = await showPiliDialog<List<VideoDecodeFormatType>>(
     context: context,
     builder: (context) => OrderedMultiSelectDialog<VideoDecodeFormatType>(
       title: const Text('首选解码格式'),
@@ -386,7 +389,7 @@ Future<void> _showCellularCodecsDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<List<VideoDecodeFormatType>>(
+  final res = await showPiliDialog<List<VideoDecodeFormatType>>(
     context: context,
     builder: (context) => OrderedMultiSelectDialog<VideoDecodeFormatType>(
       title: const Text('蜂窝网络首选解码格式'),
@@ -407,7 +410,7 @@ Future<void> _showAudioOutputDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<List<String>>(
+  final res = await showPiliDialog<List<String>>(
     context: context,
     builder: (context) => OrderedMultiSelectDialog<String>(
       title: const Text('音频输出设备'),
@@ -430,7 +433,7 @@ Future<void> _showVideoSyncDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<String>(
+  final res = await showPiliDialog<String>(
     context: context,
     builder: (context) => SelectDialog<String>(
       title: '视频同步',
@@ -458,7 +461,7 @@ Future<void> _showHwDecDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<List<String>>(
+  final res = await showPiliDialog<List<String>>(
     context: context,
     builder: (context) => OrderedMultiSelectDialog<String>(
       title: const Text('硬解模式'),
@@ -479,11 +482,11 @@ Future<void> _showHwDecDialog(
 
 void _showAutoSyncDialog(BuildContext context, VoidCallback setState) {
   String autosync = Pref.autosync.toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('自动同步'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: autosync,
         keyboardType: TextInputType.number,
@@ -491,14 +494,14 @@ void _showAutoSyncDialog(BuildContext context, VoidCallback setState) {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               // validate
@@ -526,11 +529,11 @@ void _showDecimalDialog(
   required String? suffix,
 }) {
   String value = (GStorage.setting.get(key) ?? defVal).toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: Text(title),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: value,
         keyboardType: const .numberWithOptions(decimal: true),
@@ -539,14 +542,14 @@ void _showDecimalDialog(
         decoration: suffix == null ? null : InputDecoration(suffixText: suffix),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               final val = double.parse(value);

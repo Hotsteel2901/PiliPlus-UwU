@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/models_new/live/live_search/user_item.dart';
@@ -24,7 +25,8 @@ class LiveSearchUserItem extends StatelessWidget {
     );
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         onTap: () => PageUtils.toLiveRoom(item.roomid),
         child: Row(
           children: [

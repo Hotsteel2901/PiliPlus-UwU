@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/flutter/live_list_view.dart';
 import 'package:PiliPlus/common/widgets/flutter/popup_menu.dart';
@@ -155,7 +157,7 @@ class LiveRoomChatPanel extends StatelessWidget {
           Positioned(
             top: 50,
             right: 0,
-            child: TextButton(
+            child: PiliButton.text(
               onPressed: () {
                 final item = SuperChatItem.random;
                 liveRoomController
@@ -168,7 +170,7 @@ class LiveRoomChatPanel extends StatelessWidget {
           Positioned(
             right: 0,
             top: 90,
-            child: TextButton(
+            child: PiliButton.text(
               onPressed: () {
                 if (liveRoomController.superChatMsg.isNotEmpty) {
                   liveRoomController.superChatMsg.removeLast();
@@ -232,7 +234,7 @@ class LiveRoomChatPanel extends StatelessWidget {
               ? Positioned(
                   right: 12,
                   bottom: 0,
-                  child: ElevatedButton.icon(
+                  child: PiliButton.elevatedIcon(
                     style: const ButtonStyle(visualDensity: .comfortable),
                     icon: const Icon(Icons.arrow_downward_rounded, size: 20),
                     label: const Text('回到底部'),
@@ -330,7 +332,7 @@ class LiveRoomChatPanel extends StatelessWidget {
     if (autoScroll) {
       liveRoomController.autoScroll = false;
     }
-    showMenu(
+    showPiliMenu(
       context: context,
       position: RelativeRect.fromLTRB(dx, dy, dx, 0),
       items: <PopupMenuEntry<Never>>[
@@ -339,23 +341,23 @@ class LiveRoomChatPanel extends StatelessWidget {
           child: Text(item.name, style: const TextStyle(fontSize: 13)),
         ),
         const CustomPopupMenuDivider(height: 1),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
           child: const Text('复制弹幕信息', style: TextStyle(fontSize: 13)),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: () => Get.toNamed('/member?mid=${item.extra.mid}'),
           child: const Text('去TA的个人空间', style: TextStyle(fontSize: 13)),
         ),
         if (liveRoomController.isMainLogin) ...[
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             onTap: () => liveRoomController.onAtUser(item),
             child: const Text('@TA', style: TextStyle(fontSize: 13)),
           ),
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             onTap: () async {
               final res = await LiveHttp.liveShieldUser(
@@ -371,7 +373,7 @@ class LiveRoomChatPanel extends StatelessWidget {
             },
             child: const Text('屏蔽发送者', style: TextStyle(fontSize: 13)),
           ),
-          PopupMenuItem(
+          PiliMenuItem(
             height: 38,
             onTap: () => HeaderControl.reportLiveDanmaku(
               context,

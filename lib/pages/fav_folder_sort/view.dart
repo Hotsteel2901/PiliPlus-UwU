@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/fav.dart';
@@ -29,10 +31,10 @@ class _FavFolderSortPageState extends State<FavFolderSortPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('收藏夹排序'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               final res = await FavHttp.sortFavFolder(
                 sort: sortList.map((item) => item.id).join(','),

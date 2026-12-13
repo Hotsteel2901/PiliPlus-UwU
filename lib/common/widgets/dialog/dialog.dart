@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,20 +11,20 @@ Future<bool> showConfirmDialog({
   // @Deprecated('use `bool result = await showConfirmDialog()` instead')
   VoidCallback? onConfirm,
 }) async {
-  return await showDialog<bool>(
+  return await showPiliDialog<bool>(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           title: title,
           content: content,
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '取消',
                 style: TextStyle(color: ColorScheme.of(context).outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 Get.back(result: true);
                 onConfirm?.call();
@@ -39,7 +42,7 @@ Widget _statusItem({
   required String text,
   required VoidCallback onTap,
 }) {
-  return ListTile(
+  return PiliListTile(
     dense: true,
     enabled: enabled,
     title: Padding(
@@ -60,9 +63,9 @@ void showPgcFollowDialog({
   required int followStatus,
   required ValueChanged<int> onUpdateStatus,
 }) {
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => SimpleDialog(
+    builder: (context) => PiliChoices(
       clipBehavior: Clip.hardEdge,
       contentPadding: const EdgeInsets.symmetric(vertical: 12),
       children: [
@@ -80,7 +83,7 @@ void showPgcFollowDialog({
             },
           ),
         ),
-        ListTile(
+        PiliListTile(
           dense: true,
           title: Padding(
             padding: const EdgeInsets.only(left: 10),

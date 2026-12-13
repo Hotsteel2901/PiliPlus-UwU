@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/pages/fav/note/child_view.dart';
 import 'package:PiliPlus/pages/fav/note/controller.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
@@ -43,7 +44,7 @@ class _FavNotePageState extends State<FavNotePage>
         Row(
           children: [
             Expanded(
-              child: TabBar(
+              child: PiliTabs(
                 overlayColor: const WidgetStatePropertyAll(Colors.transparent),
                 splashFactory: NoSplash.splashFactory,
                 isScrollable: true,

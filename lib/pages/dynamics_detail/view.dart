@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/dyn_tab_bar.dart';
@@ -259,7 +262,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
     );
   }
 
-  PreferredSizeWidget _buildAppBar() => AppBar(
+  PreferredSizeWidget _buildAppBar() => PiliAppBar(
     title: Padding(
       padding: const EdgeInsets.only(right: 12),
       child: Obx(
@@ -517,7 +520,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
       }
       final color = status ? primary : outline;
       final child = Icon(status ? activatedIcon : icon, size: 16, color: color);
-      return TextButton.icon(
+      return PiliButton.textIcon(
         icon: child,
         style: btnStyle,
         onPressed: () => onPressed(child.color!),
@@ -560,7 +563,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
                         icon: FontAwesomeIcons.shareFromSquare,
                         text: '转发',
                         stat: forward,
-                        onPressed: (_) => showModalBottomSheet(
+                        onPressed: (_) => showPiliSheet(
                           context: context,
                           isScrollControlled: true,
                           useSafeArea: true,
@@ -646,7 +649,7 @@ class _DynamicDetailPageState extends CommonDynPageMultiState<DynamicDetailPage>
             mainAxisAlignment: .spaceBetween,
             children: [
               Text(sortType.desc),
-              TextButton.icon(
+              PiliButton.textIcon(
                 style: Style.buttonStyle,
                 onPressed: controller.queryBySort,
                 icon: Icon(Icons.sort, size: 16, color: secondary),

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -42,19 +45,19 @@ abstract class BaseVideoWebState<
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text(name),
         actions: [
           Obx(
             () {
               final order = controller.order.value;
-              return PopupMenuButton<V>(
+              return PiliMenuButton<V>(
                 tooltip: '排序',
                 icon: const Icon(Icons.sort),
                 initialValue: order,
                 onSelected: controller.queryBySort,
                 itemBuilder: (_) => values
-                    .map((e) => PopupMenuItem(value: e, child: Text(e.label)))
+                    .map((e) => PiliMenuItem(value: e, child: Text(e.label)))
                     .toList(),
               );
             },
@@ -203,7 +206,7 @@ abstract class BaseVideoWebState<
     showConfirmDialog(
       context: context,
       title: const Text('跳至: '),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: pageStr,
         onChanged: (value) => pageStr = value,

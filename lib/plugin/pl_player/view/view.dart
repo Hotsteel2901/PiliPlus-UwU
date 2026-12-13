@@ -5,6 +5,10 @@ import 'dart:ui' as ui;
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/overlay.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/cropped_image.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -91,6 +95,7 @@ class PLVideoPlayer extends StatefulWidget {
     required this.maxHeight,
     required this.plPlayerController,
     this.videoDetailController,
+    this.openingFlight,
     this.introController,
     required this.headerControl,
     this.bottomControl,
@@ -106,6 +111,7 @@ class PLVideoPlayer extends StatefulWidget {
   final double maxHeight;
   final PlPlayerController plPlayerController;
   final VideoDetailController? videoDetailController;
+  final VideoFlight? openingFlight;
   final CommonIntroController? introController;
   final Widget headerControl;
   final Widget? bottomControl;
@@ -492,7 +498,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       BottomControlType.superResolution => Obx(
         () {
           final type = plPlayerController.superResolutionType.value;
-          return PopupMenuButton<SuperResolutionType>(
+          return PiliMenuButton<SuperResolutionType>(
             tooltip: '超分辨率',
             requestFocus: false,
             initialValue: type,
@@ -500,7 +506,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             itemBuilder: (context) {
               return SuperResolutionType.values
                   .map(
-                    (type) => PopupMenuItem<SuperResolutionType>(
+                    (type) => PiliMenuItem<SuperResolutionType>(
                       height: 35,
                       padding: const EdgeInsets.only(left: 30),
                       value: type,
@@ -591,7 +597,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       BottomControlType.fit => Obx(
         () {
           final fit = plPlayerController.videoFit.value;
-          return PopupMenuButton<VideoFitType>(
+          return PiliMenuButton<VideoFitType>(
             tooltip: '画面比例',
             requestFocus: false,
             initialValue: fit,
@@ -599,7 +605,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             itemBuilder: (context) {
               return VideoFitType.values
                   .map(
-                    (boxFit) => PopupMenuItem<VideoFitType>(
+                    (boxFit) => PiliMenuItem<VideoFitType>(
                       height: 35,
                       padding: const EdgeInsets.only(left: 30),
                       value: boxFit,
@@ -630,14 +636,14 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         () {
           final list = videoDetailController.languages.value;
           if (list != null && list.isNotEmpty) {
-            return PopupMenuButton<String>(
+            return PiliMenuButton<String>(
               tooltip: '翻译',
               requestFocus: false,
               initialValue: videoDetailController.currLang.value,
               onSelected: videoDetailController.setLanguage,
               color: Colors.black.withValues(alpha: 0.8),
               itemBuilder: (context) => [
-                const PopupMenuItem<String>(
+                const PiliMenuItem<String>(
                   height: 35,
                   value: '',
                   child: Text(
@@ -646,7 +652,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   ),
                 ),
                 ...list.map(
-                  (e) => PopupMenuItem<String>(
+                  (e) => PiliMenuItem<String>(
                     height: 35,
                     value: e.lang,
                     child: Text(
@@ -676,14 +682,14 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
         () {
           if (videoDetailController.subtitles.isNotEmpty) {
             final val = videoDetailController.vttSubtitlesIndex.value;
-            return PopupMenuButton<int>(
+            return PiliMenuButton<int>(
               tooltip: '字幕',
               requestFocus: false,
               initialValue: val,
               color: Colors.black.withValues(alpha: 0.8),
               itemBuilder: (context) {
                 return [
-                  PopupMenuItem<int>(
+                  PiliMenuItem<int>(
                     value: 0,
                     height: 35,
                     onTap: () => videoDetailController.setSubtitle(0),
@@ -696,7 +702,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     ),
                   ),
                   ...videoDetailController.subtitles.mapIndexed((i, e) {
-                    return PopupMenuItem<int>(
+                    return PiliMenuItem<int>(
                       value: i + 1,
                       height: 35,
                       onTap: () => videoDetailController.setSubtitle(i + 1),
@@ -733,7 +739,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
 
       /// 播放速度
       BottomControlType.speed => Obx(
-        () => PopupMenuButton<double>(
+        () => PiliMenuButton<double>(
           tooltip: '倍速',
           requestFocus: false,
           initialValue: plPlayerController.playbackSpeed,
@@ -741,7 +747,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           itemBuilder: (context) {
             return plPlayerController.speedList
                 .map(
-                  (double speed) => PopupMenuItem<double>(
+                  (double speed) => PiliMenuItem<double>(
                     height: 35,
                     padding: const EdgeInsets.only(left: 30),
                     value: speed,
@@ -779,7 +785,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
           }
           final videoFormat = videoInfo.supportFormats!;
           final availableQa = videoInfo.dash!.video!.availableVideoQualities;
-          return PopupMenuButton<int>(
+          return PiliMenuButton<int>(
             tooltip: '画质',
             requestFocus: false,
             initialValue: currentVideoQa.code,
@@ -790,7 +796,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                 (index) {
                   final item = videoFormat[index];
                   final enabled = availableQa.contains(item.quality);
-                  return PopupMenuItem<int>(
+                  return PiliMenuItem<int>(
                     enabled: enabled,
                     height: 35,
                     padding: const EdgeInsets.only(left: 15, right: 10),
@@ -1031,15 +1037,17 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
             maskColor: Colors.transparent,
             displayTime: const Duration(milliseconds: 1500),
             animationTime: const Duration(milliseconds: 200),
-            builder: (context) => Container(
-              padding: const .symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                borderRadius: const .all(.circular(6)),
-                color: colorScheme.secondaryContainer,
-              ),
-              child: Text(
-                '松开手指，取消进退',
-                style: TextStyle(color: colorScheme.onSecondaryContainer),
+            builder: PiliBackOverlay.track(
+              (context) => Container(
+                padding: const .symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  borderRadius: const .all(.circular(6)),
+                  color: colorScheme.secondaryContainer,
+                ),
+                child: Text(
+                  '松开手指，取消进退',
+                  style: TextStyle(color: colorScheme.onSecondaryContainer),
+                ),
               ),
             ),
           );
@@ -1337,6 +1345,22 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
       key: _playerKey,
       children: <Widget>[
         _videoWidget,
+        // Keep controls, captions, danmaku and failure/retry actions above the
+        // loading artwork. Do not wait on the texture before exposing back.
+        if (widget.openingFlight case final flight?)
+          Positioned.fill(
+            child: PlayerPoster(
+              flight: flight,
+              firstFrame: videoController.waitUntilFirstFrameRendered,
+              outputChanges: videoController.player.stream.videoParams,
+              hasVideoOutput: () {
+                if (plPlayerController.onlyPlayAudio.value) return true;
+                final params = videoController.player.state.videoParams;
+                return (params.dw ?? params.w ?? 0) > 0 &&
+                    (params.dh ?? params.h ?? 0) > 0;
+              },
+            ),
+          ),
 
         if (widget.danmuWidget case final danmaku?)
           Positioned.fill(top: 4, child: danmaku),
@@ -1637,7 +1661,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   alignment: Alignment.bottomCenter,
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 95),
-                    child: FilledButton.tonal(
+                    child: PiliButton.tonal(
                       style: FilledButton.styleFrom(
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         backgroundColor: colorScheme.secondaryContainer
@@ -2070,9 +2094,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
     WebpPreset preset = WebpPreset.def;
 
     final success =
-        await showDialog<bool>(
+        await showPiliDialog<bool>(
           context: context,
-          builder: (context) => AlertDialog(
+          builder: (context) => PiliAlert(
             title: const Text('动态截图'),
             content: Column(
               spacing: 12,
@@ -2095,7 +2119,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   },
                   itemBuilder: (context) => videoInfo.supportFormats!
                       .map(
-                        (i) => PopupMenuItem(
+                        (i) => PiliMenuItem(
                           enabled: ids.contains(i.quality),
                           value: i.quality,
                           child: Text(i.newDesc ?? ''),
@@ -2112,7 +2136,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                     return false;
                   },
                   itemBuilder: (context) => WebpPreset.values
-                      .map((i) => PopupMenuItem(value: i, child: Text(i.name)))
+                      .map((i) => PiliMenuItem(value: i, child: Text(i.name)))
                       .toList(),
                   getSelectTitle: (i) => '${i.name}(${i.desc})',
                 ),
@@ -2123,7 +2147,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
               ],
             ),
             actions: [
-              TextButton(
+              PiliButton.text(
                 onPressed: Get.back,
                 child: Text(
                   '取消',
@@ -2132,7 +2156,7 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
                   ),
                 ),
               ),
-              TextButton(
+              PiliButton.text(
                 onPressed: () {
                   if (segment.first < segment.second) {
                     Get.back(result: true);
@@ -2165,7 +2189,9 @@ class _PLVideoPlayerState extends State<PLVideoPlayer>
 
     SmartDialog.showLoading(
       backType: SmartBackType.normal,
-      builder: (_) => LoadingWidget(progress: progress, msg: '正在保存，可能需要较长时间'),
+      builder: PiliBackOverlay.track(
+        (_) => LoadingWidget(progress: progress, msg: '正在保存，可能需要较长时间'),
+      ),
       onDismiss: () async {
         if (progress.value < 1.0) {
           mpv.dispose();

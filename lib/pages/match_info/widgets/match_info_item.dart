@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/match/match_info/contest.dart';
 import 'package:PiliPlus/models_new/match/match_info/team.dart';
@@ -65,7 +66,7 @@ Widget buildTeamInfo(MatchTeam team) {
 Widget? buildMatchBtn(ColorScheme colorScheme, MatchContest contest) {
   Widget? btn;
   if (contest.contestStatus == 2) {
-    btn = FilledButton.tonal(
+    btn = PiliButton.tonal(
       style: const ButtonStyle(
         visualDensity: .compact,
         tapTargetSize: .shrinkWrap,
@@ -92,7 +93,7 @@ Widget? buildMatchBtn(ColorScheme colorScheme, MatchContest contest) {
     );
 
     if (contest.liveRoom != null) {
-      btn = OutlinedButton(
+      btn = PiliButton.outlined(
         style: outlinedStyle,
         onPressed: () => PageUtils.toLiveRoom(contest.liveRoom),
         child: const Text('直播间'),
@@ -100,7 +101,7 @@ Widget? buildMatchBtn(ColorScheme colorScheme, MatchContest contest) {
     }
 
     if (contest.playback?.isNotEmpty ?? false) {
-      final playbackBtn = OutlinedButton(
+      final playbackBtn = PiliButton.outlined(
         style: outlinedStyle,
         onPressed: () => PiliScheme.routePushFromUrl(contest.playback!),
         child: const Text('回放'),

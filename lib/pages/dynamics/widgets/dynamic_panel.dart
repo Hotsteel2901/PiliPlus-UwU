@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -62,7 +65,8 @@ class DynamicPanel extends StatelessWidget {
 
     final child = Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         onTap:
             isDetail &&
                 !const {
@@ -109,7 +113,7 @@ class DynamicPanel extends StatelessWidget {
                   ),
               ActionPanel(item: item),
               if (item.modules.moduleFold case final moduleFold?) ...[
-                Divider(
+                PiliDivider(
                   height: 1,
                   color: theme.dividerColor.withValues(alpha: 0.1),
                 ),
@@ -243,7 +247,7 @@ class DynamicPanel extends StatelessWidget {
         ],
       );
     }
-    return InkWell(
+    return PiliPress(
       onTap: onUnfold,
       child: Container(
         alignment: Alignment.center,

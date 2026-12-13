@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
     show SelectItem, Setting, SettingSwitch;
 import 'package:material_ui/material_ui.dart';
@@ -39,7 +41,7 @@ class ImSettingsItem extends StatelessWidget {
         }
       }
 
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: onChanged,
         title: Text(
@@ -52,7 +54,7 @@ class ImSettingsItem extends StatelessWidget {
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: Switch(
+          child: PiliSwitch(
             value: item.switch_1.switchOn,
             onChanged: (value) => onChanged(),
           ),
@@ -80,7 +82,7 @@ class ImSettingsItem extends StatelessWidget {
           }
         }
       }
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: onRedirect,
         title: Text(
@@ -116,7 +118,7 @@ class ImSettingsItem extends StatelessWidget {
 
     if (item.hasSelect()) {
       String? selected;
-      late final divider = Divider(
+      late final divider = PiliDivider(
         height: 1,
         indent: 16,
         color: outline.withValues(alpha: 0.1),
@@ -134,7 +136,7 @@ class ImSettingsItem extends StatelessWidget {
             if (e.selected) {
               selected ??= e.text;
             }
-            return ListTile(
+            return PiliListTile(
               dense: true,
               onTap: () async {
                 if (!e.selected) {

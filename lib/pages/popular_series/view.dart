@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -31,7 +33,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Obx(() {
           final config = _controller.config.value;
           if (config != null) {
@@ -127,9 +129,9 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
         final controller = ScrollController(
           initialScrollOffset: max(0, currIndex * 44 + 34 - width / 2),
         );
-        showDialog(
+        showPiliDialog(
           context: context,
-          builder: (context) => Dialog(
+          builder: (context) => PiliDialog(
             clipBehavior: Clip.hardEdge,
             child: SizedBox(
               width: width,
@@ -142,7 +144,7 @@ class _PopularSeriesPageState extends State<PopularSeriesPage> with GridMixin {
                 itemBuilder: (context, index) {
                   final item = seriesList[index];
                   final isCurr = index == currIndex;
-                  return ListTile(
+                  return PiliListTile(
                     dense: true,
                     minTileHeight: 44,
                     enabled: !isCurr,

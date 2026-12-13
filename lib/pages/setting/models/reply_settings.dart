@@ -1,5 +1,8 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/grpc/reply.dart';
 import 'package:PiliPlus/models/common/reply/reply_sort_type.dart';
@@ -139,11 +142,11 @@ List<SettingsModel> get replySettings => [
 
 void _showReplyLengthDialog(BuildContext context, VoidCallback setState) {
   String replyLengthLimit = ReplyItemGrpc.replyLengthLimit.toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('评论折叠行数'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: replyLengthLimit,
         keyboardType: TextInputType.number,
@@ -152,14 +155,14 @@ void _showReplyLengthDialog(BuildContext context, VoidCallback setState) {
         decoration: const InputDecoration(suffixText: '行'),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               final val = int.parse(replyLengthLimit);
@@ -199,11 +202,11 @@ Future<void> _showReplyAtBlockDialog(
   }
 
   var countStr = Pref.blockReplyAtCount?.toString();
-  await showDialog<String>(
+  await showPiliDialog<String>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('屏蔽@的数量'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         keyboardType: .number,
         initialValue: countStr,
@@ -211,18 +214,18 @@ Future<void> _showReplyAtBlockDialog(
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: onChanged,
           child: const Text('禁用'),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             try {
               final count = int.parse(countStr!);
@@ -245,7 +248,7 @@ Future<void> _showReplyDepthDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('线程式评论折叠阈值'),

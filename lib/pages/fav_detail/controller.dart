@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -223,7 +224,7 @@ class FavDetailController
           SmartDialog.showToast('内容太多啦！超过1000不支持排序');
           return;
         }
-        Get.to(FavSortPage(favDetailController: this));
+        PiliRoute.open(FavSortPage(favDetailController: this));
       }
     }
   }

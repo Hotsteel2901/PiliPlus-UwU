@@ -1,5 +1,9 @@
 import 'dart:io' show File;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -49,13 +53,13 @@ class _CreateVotePageState extends State<CreateVotePage> {
       color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
     );
     final padding = MediaQuery.viewPaddingOf(context);
-    final divider = Divider(
+    final divider = PiliDivider(
       height: 20,
       thickness: 1,
       color: theme.colorScheme.outline.withValues(alpha: 0.1),
     );
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text('${_controller.voteId != null ? '' : '发起'}投票'),
       ),
       body: ListView(
@@ -139,7 +143,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 children: [
                   ...children,
                   if (_controller.options.length < 20)
-                    FilledButton(
+                    PiliButton.filled(
                       onPressed: () => _controller
                         ..options.add(Option(optDesc: '', imgUrl: ''))
                         ..updateCanCreate(),
@@ -188,14 +192,14 @@ class _CreateVotePageState extends State<CreateVotePage> {
                 return Listener(
                   onPointerDown: (_) =>
                       FocusManager.instance.primaryFocus?.unfocus(),
-                  child: PopupMenuButton<int>(
+                  child: PiliMenuButton<int>(
                     initialValue: choiceCnt,
                     requestFocus: false,
                     onSelected: _controller.choiceCnt.call,
                     itemBuilder: (context) {
                       return choices
                           .map(
-                            (e) => PopupMenuItem(
+                            (e) => PiliMenuItem(
                               value: e,
                               child: Text(e == 1 ? '单选' : '最多选$e项'),
                             ),
@@ -270,7 +274,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
           const SizedBox(height: 40),
           Obx(() {
             final canCreate = _controller.canCreate.value;
-            return FilledButton.tonal(
+            return PiliButton.tonal(
               onPressed: canCreate ? _controller.onCreate : null,
               child: const Text('发起投票'),
             );
@@ -305,7 +309,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
           ),
         ),
         Expanded(
-          child: TextFormField(
+          child: piliTextFormField(
             key: key,
             initialValue: initialValue,
             onChanged: onChanged,
@@ -374,7 +378,7 @@ class _CreateVotePageState extends State<CreateVotePage> {
                   ? theme.colorScheme.onSecondaryContainer
                   : theme.colorScheme.onSurfaceVariant,
             );
-            Widget child = TextButton(
+            Widget child = PiliButton.text(
               style: style,
               onPressed: () => _controller
                 ..type.value = index

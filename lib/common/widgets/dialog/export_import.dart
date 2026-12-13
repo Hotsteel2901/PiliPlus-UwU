@@ -3,6 +3,10 @@ import 'dart:convert' show utf8, jsonDecode;
 import 'dart:io';
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/utils/config_archive.dart';
@@ -71,7 +75,7 @@ Future<void> importFromClipBoard<T>(
       );
       late TextSpanRenderer renderer;
       bool? isDarkMode;
-      executeImport = await showDialog<bool>(
+      executeImport = await showPiliDialog<bool>(
         context: context,
         builder: (context) {
           final colorScheme = ColorScheme.of(context);
@@ -84,17 +88,17 @@ Future<void> importFromClipBoard<T>(
             );
             result.render(renderer);
           }
-          return AlertDialog(
+          return PiliAlert(
             title: Text('是否导入如下$title？'),
             content: SingleChildScrollView(
               child: Text.rich(renderer.span!),
             ),
             actions: [
-              TextButton(
+              PiliButton.text(
                 onPressed: Get.back,
                 child: Text('取消', style: TextStyle(color: colorScheme.outline)),
               ),
-              TextButton(
+              PiliButton.text(
                 onPressed: () => Get.back(result: true),
                 child: const Text('确定'),
               ),
@@ -153,12 +157,12 @@ void importFromInput<T>(
   late T json;
   String? forceErrorText;
 
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: Text('输入$title'),
       constraints: Style.dialogFixedConstraints,
-      content: TextFormField(
+      content: piliTextFormField(
         key: key,
         minLines: 4,
         maxLines: 12,
@@ -178,7 +182,7 @@ void importFromInput<T>(
         },
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
@@ -187,7 +191,7 @@ void importFromInput<T>(
             ),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             if (key.currentState?.validate() == true) {
               try {
@@ -269,22 +273,22 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
   if (!context.mounted) return;
 
   final actions = [
-    TextButton(
+    PiliButton.text(
       onPressed: Get.back,
       child: Text(
         '取消',
         style: TextStyle(color: ColorScheme.of(context).outline),
       ),
     ),
-    TextButton(
+    PiliButton.text(
       onPressed: () => Get.back(result: true),
       child: const Text('继续'),
     ),
   ];
 
-  final res = await showDialog<bool>(
+  final res = await showPiliDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('导入所有数据？'),
       content: const Text('将用压缩包内的设置、账号信息、历史评论、搜索记录、黑名单、自定义字体覆盖当前数据，此操作不可撤销。'),
       actions: actions,
@@ -298,9 +302,9 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
       bytes,
       onWarning: (warning) async {
         if (!context.mounted) return false;
-        return await showDialog<bool>(
+        return await showPiliDialog<bool>(
               context: context,
-              builder: (context) => AlertDialog(
+              builder: (context) => PiliAlert(
                 title: const Text('注意'),
                 content: Text(warning),
                 actions: actions,
@@ -319,11 +323,11 @@ Future<void> _importAllDataFromArchive(BuildContext context) async {
 
 Future<void> showDataImportExportDialog(BuildContext context) {
   final pageContext = context;
-  return showDialog(
+  return showPiliDialog(
     context: context,
     builder: (context) {
       const style = TextStyle(fontSize: 15);
-      return SimpleDialog(
+      return PiliChoices(
         clipBehavior: .hardEdge,
         title: const Text('导入/导出所有数据'),
         children: [
@@ -353,11 +357,11 @@ Future<void> showImportExportDialog<T>(
   required ValueGetter<String> onExport,
   required FutureOr<void> Function(T json) onImport,
   required ValueGetter<String> localFileName,
-}) => showDialog(
+}) => showPiliDialog(
   context: context,
   builder: (context) {
     const style = TextStyle(fontSize: 15);
-    return SimpleDialog(
+    return PiliChoices(
       clipBehavior: .hardEdge,
       title: Text('导入/导出$title'),
       children: [
@@ -375,7 +379,7 @@ Future<void> showImportExportDialog<T>(
             exportToLocalFile(onExport: onExport, localFileName: localFileName);
           },
         ),
-        Divider(
+        PiliDivider(
           height: 1,
           color: ColorScheme.of(context).outline.withValues(alpha: 0.1),
         ),

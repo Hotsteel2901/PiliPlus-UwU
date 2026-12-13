@@ -1,6 +1,10 @@
 import 'dart:math' show min;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -99,12 +103,12 @@ class _AudioPageState extends State<AudioPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         actions: [
           if (_controller.isUgc && _controller.enableSponsorBlock)
             Obx(() {
               if (_controller.segmentProgressList.isNotEmpty) {
-                return IconButton(
+                return PiliIconButton(
                   tooltip: '片段信息',
                   onPressed: _controller.showSBDetail,
                   icon: const Icon(MdiIcons.advertisements, size: 22),
@@ -114,7 +118,7 @@ class _AudioPageState extends State<AudioPage> {
             }),
           Builder(
             builder: (context) {
-              return PopupMenuButton<ListOrder>(
+              return PiliMenuButton<ListOrder>(
                 tooltip: '排序',
                 icon: const Icon(Icons.sort, size: 22),
                 initialValue: _controller.order,
@@ -123,12 +127,12 @@ class _AudioPageState extends State<AudioPage> {
                   (context as Element).markNeedsBuild();
                 },
                 itemBuilder: (context) => ListOrder.values
-                    .map((e) => PopupMenuItem(value: e, child: Text(e.title)))
+                    .map((e) => PiliMenuItem(value: e, child: Text(e.title)))
                     .toList(),
               );
             },
           ),
-          IconButton(
+          PiliIconButton(
             tooltip: '定时关闭',
             onPressed: () => shutdownTimerService
               ..onPause ??= _controller.onPause
@@ -140,7 +144,7 @@ class _AudioPageState extends State<AudioPage> {
             icon: const Icon(Icons.schedule, size: 22),
           ),
           if (_controller.isUgc)
-            IconButton(
+            PiliIconButton(
               tooltip: '更多',
               onPressed: _showMore,
               icon: const Icon(Icons.more_vert, size: 22),
@@ -202,7 +206,7 @@ class _AudioPageState extends State<AudioPage> {
       final scrollController = ScrollController(
         initialScrollOffset: initialScrollOffset,
       );
-      showModalBottomSheet(
+      showPiliSheet(
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -231,7 +235,7 @@ class _AudioPageState extends State<AudioPage> {
                     final item = playlist[index];
                     if (item.parts.length > 1) {
                       final subId = _controller.subId.firstOrNull;
-                      return ExpansionTile(
+                      return PiliExpansion(
                         dense: true,
                         minTileHeight: 45,
                         initiallyExpanded: isCurr,
@@ -266,7 +270,7 @@ class _AudioPageState extends State<AudioPage> {
                               ),
                         children: item.parts.map((e) {
                           final isCurr = e.subId == subId;
-                          return ListTile(
+                          return PiliListTile(
                             dense: true,
                             minTileHeight: 45,
                             contentPadding: const EdgeInsetsDirectional.only(
@@ -320,7 +324,7 @@ class _AudioPageState extends State<AudioPage> {
                         }).toList(),
                       );
                     }
-                    return ListTile(
+                    return PiliListTile(
                       dense: true,
                       minTileHeight: 45,
                       onTap: () {
@@ -398,7 +402,7 @@ class _AudioPageState extends State<AudioPage> {
             alignment: Alignment.bottomCenter,
             child: Column(
               children: [
-                InkWell(
+                PiliPress(
                   onTap: Get.back,
                   borderRadius: Style.bottomSheetRadius,
                   child: SizedBox(
@@ -421,7 +425,7 @@ class _AudioPageState extends State<AudioPage> {
                     child: child,
                   ),
                 ),
-                Divider(
+                PiliDivider(
                   height: 1,
                   color: colorScheme.outline.withValues(alpha: 0.1),
                 ),
@@ -429,7 +433,7 @@ class _AudioPageState extends State<AudioPage> {
                   padding: EdgeInsets.only(
                     bottom: MediaQuery.viewPaddingOf(context).bottom,
                   ),
-                  child: InkWell(
+                  child: PiliPress(
                     onTap: Get.back,
                     child: SizedBox(
                       height: 45,
@@ -451,7 +455,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showPlaySettings() {
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -464,7 +468,7 @@ class _AudioPageState extends State<AudioPage> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            InkWell(
+            PiliPress(
               onTap: Get.back,
               borderRadius: Style.bottomSheetRadius,
               child: SizedBox(
@@ -500,7 +504,7 @@ class _AudioPageState extends State<AudioPage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('播放倍速(${_controller.speed})'),
-                        Slider(
+                        PiliSlider(
                           padding: EdgeInsets.zero,
                           min: 0.5,
                           max: 2.0,
@@ -583,7 +587,7 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   void _showMore() {
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -599,7 +603,7 @@ class _AudioPageState extends State<AudioPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              InkWell(
+              PiliPress(
                 onTap: Get.back,
                 borderRadius: Style.bottomSheetRadius,
                 child: SizedBox(
@@ -618,7 +622,7 @@ class _AudioPageState extends State<AudioPage> {
                   ),
                 ),
               ),
-              ListTile(
+              PiliListTile(
                 dense: true,
                 leading: const Icon(Icons.warning_amber_rounded, size: 20),
                 title: const Text('举报', style: TextStyle(fontSize: 14)),
@@ -628,7 +632,7 @@ class _AudioPageState extends State<AudioPage> {
                 },
               ),
               if (_controller.player case final player?) ...[
-                ListTile(
+                PiliListTile(
                   dense: true,
                   leading: const Icon(Icons.info_outline, size: 20),
                   title: const Text('播放信息', style: TextStyle(fontSize: 14)),
@@ -638,7 +642,7 @@ class _AudioPageState extends State<AudioPage> {
                   },
                 ),
                 if (PlatformUtils.isMobile)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     leading: const Icon(Icons.volume_up, size: 20),
                     title: Text(
@@ -863,7 +867,7 @@ class _AudioPageState extends State<AudioPage> {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         Obx(
-          () => IconButton(
+          () => PiliIconButton(
             onPressed: _showPlaySettings,
             icon: Icon(
               size: 26,
@@ -871,14 +875,14 @@ class _AudioPageState extends State<AudioPage> {
             ),
           ),
         ),
-        IconButton(
+        PiliIconButton(
           onPressed: _controller.playPrev,
           icon: const Icon(
             size: 40,
             Icons.skip_previous_rounded,
           ),
         ),
-        IconButton(
+        PiliIconButton(
           onPressed: _controller.playOrPause,
           icon: AnimatedIcon(
             size: 40,
@@ -886,14 +890,14 @@ class _AudioPageState extends State<AudioPage> {
             progress: _controller.animController,
           ),
         ),
-        IconButton(
+        PiliIconButton(
           onPressed: _controller.playNext,
           icon: const Icon(
             size: 40,
             Icons.skip_next_rounded,
           ),
         ),
-        IconButton(
+        PiliIconButton(
           onPressed: _showPlaylist,
           icon: const Icon(
             size: 26,

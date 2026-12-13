@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/player_bar.dart';
@@ -118,7 +120,7 @@ class _MediaPageState extends CommonPageState<MinePage>
       children: controller.list
           .map(
             (e) => Flexible(
-              child: InkWell(
+              child: PiliPress(
                 onTap: e.onTap,
                 borderRadius: Style.mdRadius,
                 child: ConstrainedBox(
@@ -162,7 +164,7 @@ class _MediaPageState extends CommonPageState<MinePage>
         mainAxisSize: .min,
         children: [
           if (!_mainController.hasHome) ...[
-            IconButton(
+            PiliIconButton(
               iconSize: iconSize,
               padding: padding,
               style: style,
@@ -173,7 +175,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             msgBadge(_mainController),
           ],
           if (GStorage.reply != null)
-            IconButton(
+            PiliIconButton(
               iconSize: iconSize,
               padding: padding,
               style: style,
@@ -184,7 +186,7 @@ class _MediaPageState extends CommonPageState<MinePage>
           Obx(
             () {
               final anonymity = MineController.anonymity.value;
-              return IconButton(
+              return PiliIconButton(
                 iconSize: iconSize,
                 padding: padding,
                 style: style,
@@ -196,7 +198,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               );
             },
           ),
-          IconButton(
+          PiliIconButton(
             iconSize: iconSize,
             padding: padding,
             style: style,
@@ -205,7 +207,7 @@ class _MediaPageState extends CommonPageState<MinePage>
             icon: const Icon(Icons.switch_account_outlined),
           ),
           Obx(
-            () => IconButton(
+            () => PiliIconButton(
               iconSize: iconSize,
               padding: padding,
               style: style,
@@ -214,7 +216,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               icon: controller.themeType.value.icon,
             ),
           ),
-          IconButton(
+          PiliIconButton(
             iconSize: iconSize,
             padding: padding,
             style: style,
@@ -359,7 +361,7 @@ class _MediaPageState extends CommonPageState<MinePage>
                       const SizedBox(height: 4),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 225),
-                        child: LinearProgressIndicator(
+                        child: PiliLinearProgress(
                           minHeight: 2.25,
                           value: hasLevel
                               ? levelInfo.currentExp! / levelInfo.nextExp!
@@ -418,7 +420,7 @@ class _MediaPageState extends CommonPageState<MinePage>
     required VoidCallback onTap,
   }) {
     return Flexible(
-      child: InkWell(
+      child: PiliPress(
         onTap: onTap,
         borderRadius: Style.mdRadius,
         child: ConstrainedBox(
@@ -548,11 +550,11 @@ class _MediaPageState extends CommonPageState<MinePage>
     final secondary = theme.colorScheme.secondary;
     return Column(
       children: [
-        Divider(
+        PiliDivider(
           height: 20,
           color: theme.colorScheme.outline.withValues(alpha: 0.1),
         ),
-        ListTile(
+        PiliListTile(
           dense: true,
           onTap: onPushDetail,
           title: Padding(
@@ -580,7 +582,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               ),
             ),
           ),
-          trailing: IconButton(
+          trailing: PiliIconButton(
             tooltip: '刷新',
             onPressed: tabCtr.onRefresh,
             icon: const Icon(Icons.refresh, size: 20),

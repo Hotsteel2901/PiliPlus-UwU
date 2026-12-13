@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/models/common/fav_order_type.dart';
 import 'package:PiliPlus/models_new/fav/fav_detail/data.dart';
 import 'package:PiliPlus/models_new/fav/fav_detail/media.dart';
@@ -35,7 +37,7 @@ class _FavSearchPageState
       color: ColorScheme.of(context).onSurfaceVariant,
     );
     return [
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<FavDetailItemModel>(
           context: context,
@@ -46,7 +48,7 @@ class _FavSearchPageState
         ),
         child: Text('复制', style: textStyle),
       ),
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<FavDetailItemModel>(
           context: context,
@@ -64,7 +66,7 @@ class _FavSearchPageState
   List<Widget>? get extraActions => [
     Obx(
       () {
-        return PopupMenuButton<FavOrderType>(
+        return PiliMenuButton<FavOrderType>(
           icon: const Icon(Icons.sort),
           requestFocus: false,
           initialValue: controller.order.value,
@@ -74,7 +76,7 @@ class _FavSearchPageState
             ..onReload(),
           itemBuilder: (context) => FavOrderType.values
               .map(
-                (e) => PopupMenuItem(
+                (e) => PiliMenuItem(
                   value: e,
                   child: Text(e.label),
                 ),

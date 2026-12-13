@@ -1,3 +1,8 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -51,10 +56,10 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('弹幕屏蔽')),
+      appBar: const PiliAppBar(title: Text('弹幕屏蔽')),
       body: Column(
         children: [
-          TabBar(
+          PiliTabs(
             controller: _controller.tabController,
             tabs: DmBlockType.values
                 .map(
@@ -88,7 +93,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
           right: kFloatingActionButtonMargin + padding.right,
           bottom: kFloatingActionButtonMargin + padding.bottom,
         ),
-        child: FloatingActionButton(
+        child: PiliFab(
           tooltip: '添加',
           onPressed: () => _showAddDialog(
             DmBlockType.values[_controller.tabController.index],
@@ -122,7 +127,7 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
             ),
           ),
         );
-        return ListTile(
+        return PiliListTile(
           title: Text(
             item.filter,
             style: Theme.of(context).textTheme.bodyMedium,
@@ -165,16 +170,16 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
       DmBlockType.uid => '输入用户UID',
     };
     final isUid = type == DmBlockType.uid;
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: Text('${itemId != null ? "编辑" : "添加新的"}${type.label}规则'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(hintText),
-            TextFormField(
+            piliTextFormField(
               autofocus: true,
               initialValue: filter,
               onChanged: (value) => filter = value,
@@ -186,14 +191,14 @@ class _DanmakuBlockPageState extends State<DanmakuBlockPage> {
           ],
         ),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             child: const Text('确定'),
             onPressed: () async {
               if (filter != initFilter) {

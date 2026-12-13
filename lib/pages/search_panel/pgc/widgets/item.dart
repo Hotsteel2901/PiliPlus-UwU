@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -27,7 +28,8 @@ class SearchPgcItem extends StatelessWidget {
     const TextStyle style = TextStyle(fontSize: 13);
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         onTap: () => PageUtils.viewPgc(seasonId: item.seasonId),
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,

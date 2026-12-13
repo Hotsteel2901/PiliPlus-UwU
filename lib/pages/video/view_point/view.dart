@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -90,7 +91,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
               () => Transform.scale(
                 alignment: .centerLeft,
                 scale: 0.8,
-                child: Switch(
+                child: PiliSwitch(
                   value: videoDetailController.showVP.value,
                   onChanged: videoDetailController.showVP.call,
                 ),
@@ -141,7 +142,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
   Widget _buildItem(ViewPointSegment segment, bool isCurr) {
     return Material(
       type: .transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: segment.from != null
             ? () {
                 Get.back();

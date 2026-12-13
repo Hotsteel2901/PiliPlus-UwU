@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -23,7 +24,7 @@ class MemberArticleItem extends StatelessWidget {
     );
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           if (item.uri?.isNotEmpty == true) {
             PiliScheme.routePushFromUrl(item.uri!);

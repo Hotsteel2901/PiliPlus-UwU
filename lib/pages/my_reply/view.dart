@@ -1,5 +1,8 @@
 import 'dart:typed_data';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -55,11 +58,11 @@ class _MyReplyState extends State<MyReply> with DynMixin {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('我的评论'),
         actions: [
           if (kDebugMode) ...[
-            IconButton(
+            PiliIconButton(
               tooltip: 'Clear',
               onPressed: () => showConfirmDialog(
                 context: context,
@@ -72,18 +75,18 @@ class _MyReplyState extends State<MyReply> with DynMixin {
               ),
               icon: const Icon(Icons.clear_all),
             ),
-            IconButton(
+            PiliIconButton(
               tooltip: 'Refresh',
               onPressed: () => setState(_initReply),
               icon: const Icon(Icons.refresh),
             ),
           ],
-          IconButton(
+          PiliIconButton(
             tooltip: '导出',
             onPressed: _showExportDialog,
             icon: const Icon(Icons.file_upload_outlined),
           ),
-          IconButton(
+          PiliIconButton(
             tooltip: '导入',
             onPressed: _showImportDialog,
             icon: const Icon(Icons.file_download_outlined),
@@ -189,13 +192,13 @@ class _MyReplyState extends State<MyReply> with DynMixin {
 
   void _showExportDialog() {
     const style = TextStyle(fontSize: 14);
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 12),
         children: [
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text('导出至剪贴板', style: style),
             onTap: () {
@@ -203,7 +206,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
               exportToClipBoard(onExport: _onExport);
             },
           ),
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text('导出文件至本地', style: style),
             onTap: () {
@@ -229,13 +232,13 @@ class _MyReplyState extends State<MyReply> with DynMixin {
 
   void _showImportDialog() {
     const style = TextStyle(fontSize: 14);
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: .hardEdge,
         contentPadding: const .symmetric(vertical: 12),
         children: [
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text('从剪贴板导入', style: style),
             onTap: () {
@@ -249,7 +252,7 @@ class _MyReplyState extends State<MyReply> with DynMixin {
               );
             },
           ),
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text('从本地文件导入', style: style),
             onTap: () {

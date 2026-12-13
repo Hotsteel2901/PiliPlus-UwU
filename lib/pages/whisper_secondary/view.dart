@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -40,17 +42,17 @@ class _WhisperSecPageState extends State<WhisperSecPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text(widget.name),
         actions: [
           Obx(() {
             final threeDotItems = _controller.threeDotItems.value;
             if (threeDotItems != null && threeDotItems.isNotEmpty) {
-              return PopupMenuButton(
+              return PiliMenuButton(
                 itemBuilder: (context) {
                   return threeDotItems
                       .map(
-                        (e) => PopupMenuItem(
+                        (e) => PiliMenuItem(
                           onTap: () => e.type.action(
                             context: context,
                             controller: _controller,
@@ -101,7 +103,7 @@ class _WhisperSecPageState extends State<WhisperSecPage> {
         );
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             indent: 72,
             endIndent: 20,
             height: 0,

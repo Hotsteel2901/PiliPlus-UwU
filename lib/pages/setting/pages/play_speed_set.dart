@@ -1,6 +1,9 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/pages/setting/widgets/switch_item.dart';
@@ -57,15 +60,15 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
   // 添加自定义倍速
   void onAddSpeed() {
     String initialValue = '';
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: const Text('添加倍速'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const SizedBox(height: 12),
-            TextFormField(
+            piliTextFormField(
               autofocus: true,
               initialValue: initialValue,
               keyboardType: const .numberWithOptions(decimal: true),
@@ -79,14 +82,14 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
           ],
         ),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               try {
                 final val = double.parse(initialValue);
@@ -113,7 +116,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
 
   // 设定倍速弹窗
   void showBottomSheet(ThemeData theme, int index) {
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -127,7 +130,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
           children: [
             const SizedBox(height: 10),
             ...sheetMenu.map(
-              (item) => ListTile(
+              (item) => PiliListTile(
                 enabled: enableAutoLongPressSpeed && item.id == 2
                     ? false
                     : true,
@@ -182,10 +185,10 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('倍速设置'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               await video.delete(VideoBoxKey.speedsList);
               speedList = Pref.speedList;
@@ -214,7 +217,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 style: TextStyle(color: theme.colorScheme.outline),
               ),
             ),
-            ListTile(
+            PiliListTile(
               title: const Text('默认倍速'),
               subtitle: Text(playSpeedDefault.toString()),
             ),
@@ -227,7 +230,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                   setState(() => enableAutoLongPressSpeed = val),
             ),
             if (!enableAutoLongPressSpeed)
-              ListTile(
+              PiliListTile(
                 title: const Text('默认长按倍速'),
                 subtitle: Text(longPressSpeedDefault.toString()),
               ),
@@ -245,7 +248,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(width: 12),
-                  TextButton(
+                  PiliButton.text(
                     onPressed: onAddSpeed,
                     child: const Text('添加'),
                   ),
@@ -264,7 +267,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
                 runSpacing: 2,
                 children: List.generate(
                   speedList.length,
-                  (index) => FilledButton.tonal(
+                  (index) => PiliButton.tonal(
                     style: FilledButton.styleFrom(tapTargetSize: .padded),
                     onPressed: () => showBottomSheet(theme, index),
                     child: Text(speedList[index].toString()),

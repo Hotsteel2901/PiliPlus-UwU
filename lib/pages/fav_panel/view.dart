@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
@@ -78,7 +80,7 @@ class _FavPanelState extends State<FavPanel> {
                     textStyle = TextStyle(color: colorScheme.outline);
                   }
 
-                  return ListTile(
+                  return PiliListTile(
                     onTap: isFull ? null : onTap,
                     dense: true,
                     leading: BiliUtils.isPublicFav(item.attr)
@@ -112,7 +114,7 @@ class _FavPanelState extends State<FavPanel> {
                         : Transform.scale(
                             scale: 0.9,
                             alignment: .centerRight,
-                            child: Checkbox(
+                            child: PiliCheckbox(
                               value: isChecked,
                               materialTapTargetSize: .shrinkWrap,
                               onChanged: (bool? checkValue) => onTap(),
@@ -137,16 +139,16 @@ class _FavPanelState extends State<FavPanel> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AppBar(
+        PiliAppBar(
           backgroundColor: Colors.transparent,
-          leading: IconButton(
+          leading: PiliIconButton(
             tooltip: '关闭',
             onPressed: Get.back,
             icon: const Icon(Icons.close_outlined),
           ),
           title: const Text('添加到收藏夹'),
           actions: [
-            TextButton.icon(
+            PiliButton.textIcon(
               onPressed: () => Get.toNamed('/createFav')?.then((data) {
                 if (data is FavFolderInfo && mounted) {
                   widget.ctr.favFolderData.value.list?.insert(
@@ -171,7 +173,7 @@ class _FavPanelState extends State<FavPanel> {
           ],
         ),
         Expanded(child: _buildBody),
-        Divider(
+        PiliDivider(
           height: 1,
           color: colorScheme.outline.withValues(alpha: 0.1),
         ),
@@ -186,7 +188,7 @@ class _FavPanelState extends State<FavPanel> {
             spacing: 25,
             mainAxisAlignment: .end,
             children: [
-              FilledButton.tonal(
+              PiliButton.tonal(
                 onPressed: Get.back,
                 style: FilledButton.styleFrom(
                   visualDensity: .compact,
@@ -195,7 +197,7 @@ class _FavPanelState extends State<FavPanel> {
                 ),
                 child: const Text('取消'),
               ),
-              FilledButton.tonal(
+              PiliButton.tonal(
                 onPressed: () {
                   feedBack();
                   widget.ctr.actionFavVideo();

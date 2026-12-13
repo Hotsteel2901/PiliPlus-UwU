@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:material_ui/material_ui.dart';
 
 Widget iconButton({
@@ -20,7 +21,7 @@ Widget iconButton({
   return SizedBox(
     width: size,
     height: size,
-    child: IconButton(
+    child: PiliIconButton(
       icon: icon,
       tooltip: tooltip,
       onPressed: onPressed,

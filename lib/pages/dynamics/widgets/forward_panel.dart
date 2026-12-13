@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/dyn_content.dart';
@@ -94,7 +95,8 @@ Widget forwardPanel(
     }
   }
 
-  return InkWell(
+  return VideoPress(
+    identity: orig,
     onTap: () => PageUtils.pushDynDetail(orig),
     onLongPress: showMore,
     onSecondaryTap: PlatformUtils.isMobile ? null : showMore,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -198,7 +200,7 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
         ),
       ),
       actions: [
-        PopupMenuButton<bool>(
+        PiliMenuButton<bool>(
           icon: _reverse
               ? const Icon(MdiIcons.sortNumericDescending)
               : const Icon(MdiIcons.sortNumericAscending),
@@ -206,11 +208,11 @@ class _ArticleListPageState extends State<ArticleListPage> with GridMixin {
           tooltip: '排序方式',
           onSelected: (value) => setState(() => _reverse = value),
           itemBuilder: (context) => const [
-            PopupMenuItem(value: false, child: Text('正序')),
-            PopupMenuItem(value: true, child: Text('倒序')),
+            PiliMenuItem(value: false, child: Text('正序')),
+            PiliMenuItem(value: true, child: Text('倒序')),
           ],
         ),
-        IconButton(
+        PiliIconButton(
           tooltip: '浏览器打开',
           onPressed: () => PageUtils.inAppWebview(
             '${HttpString.baseUrl}/read/mobile-readlist/rl${_controller.id}',

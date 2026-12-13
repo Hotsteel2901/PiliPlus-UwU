@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -85,10 +87,10 @@ class _HotPageState extends State<HotPage>
                           if (index != -1) {
                             homeController.tabController.animateTo(index);
                           } else {
-                            Get.to(
-                              SimpleScaffold(
-                                appBar: AppBar(title: const Text('排行榜')),
-                                body: const ViewSafeArea(child: RankPage()),
+                            PiliRoute.open(
+                              const SimpleScaffold(
+                                appBar: PiliAppBar(title: Text('排行榜')),
+                                body: ViewSafeArea(child: RankPage()),
                               ),
                             );
                           }

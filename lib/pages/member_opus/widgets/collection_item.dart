@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/grpc/bilibili/app/dynamic/v2.pb.dart'
@@ -75,7 +77,7 @@ class CollectionSection extends StatelessWidget {
         } else {
           footer = LayoutId(
             id: kFooterId,
-            child: Divider(
+            child: PiliDivider(
               height: 24,
               thickness: 1,
               color: outline.withValues(alpha: 0.1),
@@ -104,9 +106,9 @@ class OpusCollectionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return PiliCard(
       shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
-      child: InkWell(
+      child: PiliPress(
         borderRadius: Style.borderRadius6,
         onTap: () => Get.toNamed(
           '/articleList',

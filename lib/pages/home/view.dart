@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -47,7 +49,7 @@ class _HomePageState extends CommonPageState<HomePage>
         child: SizedBox(
           height: 42,
           width: double.infinity,
-          child: TabBar(
+          child: PiliTabs(
             controller: _homeController.tabController,
             tabs: _homeController.tabs.map((e) => Tab(text: e.label)).toList(),
             isScrollable: true,
@@ -150,7 +152,7 @@ class _HomePageState extends CommonPageState<HomePage>
         child: Material(
           borderRadius: borderRadius,
           color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-          child: InkWell(
+          child: PiliPress(
             borderRadius: borderRadius,
             splashColor: _colorScheme.primaryContainer.withValues(
               alpha: 0.3,
@@ -211,7 +213,7 @@ Widget userAvatar({
               Positioned.fill(
                 child: Material(
                   type: .transparency,
-                  child: InkWell(
+                  child: PiliPress(
                     onTap: mainController.toMinePage,
                     splashColor: colorScheme.primaryContainer.withValues(
                       alpha: 0.3,
@@ -248,7 +250,7 @@ Widget userAvatar({
         return SizedBox(
           width: 38,
           height: 38,
-          child: IconButton(
+          child: PiliIconButton(
             tooltip: '点击登录',
             style: IconButton.styleFrom(
               padding: .zero,
@@ -273,7 +275,7 @@ Widget msgBadge(MainController mainController) {
       if (mainController.accountService.isLogin.value) {
         final count = mainController.msgUnReadCount.value;
         final isNumBadge = mainController.msgBadgeMode == .number;
-        return IconButton(
+        return PiliIconButton(
           tooltip: '消息',
           onPressed: () {
             mainController

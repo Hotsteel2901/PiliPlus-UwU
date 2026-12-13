@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart'
     show routeObserver;
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -71,9 +75,14 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
       _inApp = map['inApp'] ?? false;
       _off = map['off'] ?? false;
     }
+  }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     if (Platform.isAndroid) {
-      routeObserver.subscribe(this, Get.routing.route as GetPageRoute);
+      final route = ModalRoute.of(context);
+      if (route is GetPageRoute) routeObserver.subscribe(this, route);
     }
   }
 
@@ -86,6 +95,47 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
   }
 
   bool _isPop = false;
+  bool _webCanGoBack = false;
+  bool _historyPending = false;
+  int _historyRevision = 0;
+
+  // Android needs canPop before the gesture, not an asynchronous decision on
+  // release. Ignore a late history reply from a previous page or controller.
+  Future<void> _readHistory(InAppWebViewController web) async {
+    if (!Platform.isAndroid) return;
+    final version = ++_historyRevision;
+    var canBack = false;
+    try {
+      canBack = await web.canGoBack();
+    } on PlatformException {
+      // A native WebView can disappear before the Flutter route does.
+    }
+    if (!mounted ||
+        _isPop ||
+        version != _historyRevision ||
+        _webViewController != web) {
+      return;
+    }
+    if (_webCanGoBack != canBack) setState(() => _webCanGoBack = canBack);
+  }
+
+  Future<void> _backInWebView(bool didPop, Object? result) async {
+    if (didPop || !_webCanGoBack || _historyPending) return;
+    final web = _webViewController;
+    if (web == null) return;
+    _historyPending = true;
+    try {
+      await web.goBack();
+    } on PlatformException {
+      // Re-evaluate history rather than popping the Flutter page twice.
+    } finally {
+      _historyPending = false;
+      if (mounted && !_isPop && _webViewController == web) {
+        await _readHistory(web);
+      }
+    }
+  }
+
   @override
   void didPop() {
     setState(() {
@@ -97,19 +147,19 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
 
   List<Widget> get _actions {
     return [
-      PopupMenuButton<WebviewMenuItem>(
+      PiliMenuButton<WebviewMenuItem>(
         onSelected: _handleMenuItem,
         itemBuilder: (context) => <PopupMenuEntry<WebviewMenuItem>>[
           ...WebviewMenuItem.values
               .take(WebviewMenuItem.values.length - 1)
               .map(
-                (item) => PopupMenuItem(
+                (item) => PiliMenuItem(
                   value: item,
                   child: Text(item.title),
                 ),
               ),
           const PopupMenuDivider(),
-          PopupMenuItem(
+          PiliMenuItem(
             value: WebviewMenuItem.goBack,
             child: Text(
               WebviewMenuItem.goBack.title,
@@ -165,6 +215,7 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
           } else {
             await InAppWebViewController.clearAllCache();
             await _webViewController?.clearHistory();
+            if (_webViewController case final web?) await _readHistory(web);
             SmartDialog.showToast('已清理');
           }
         } catch (e) {
@@ -255,7 +306,7 @@ document.addEventListener('click', function(e) {
     return Scaffold(
       appBar: widget.url != null
           ? null
-          : AppBar(
+          : PiliAppBar(
               title: Obx(
                 () => Text(
                   _title.value.isNotEmpty ? _title.value : _currentUrl,
@@ -267,7 +318,7 @@ document.addEventListener('click', function(e) {
                 preferredSize: Size.zero,
                 child: Obx(
                   () => _progress.value < 1
-                      ? LinearProgressIndicator(value: _progress.value)
+                      ? PiliLinearProgress(value: _progress.value)
                       : const SizedBox.shrink(),
                 ),
               ),
@@ -340,211 +391,224 @@ document.addEventListener('click', function(e) {
     if (Platform.isLinux) {
       return _buildLinuxView(context);
     }
-    return Scaffold(
-      appBar: widget.url != null
-          ? null
-          : AppBar(
-              title: Obx(
-                () => Text(
-                  _title.value.isNotEmpty ? _title.value : _currentUrl,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+    return PopScope<Object?>(
+      canPop: !_webCanGoBack,
+      onPopInvokedWithResult: _backInWebView,
+      child: Scaffold(
+        appBar: widget.url != null
+            ? null
+            : PiliAppBar(
+                title: Obx(
+                  () => Text(
+                    _title.value.isNotEmpty ? _title.value : _currentUrl,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
+                bottom: PreferredSize(
+                  preferredSize: Size.zero,
+                  child: Obx(
+                    () => _progress.value < 1
+                        ? PiliLinearProgress(value: _progress.value)
+                        : const SizedBox.shrink(),
+                  ),
+                ),
+                actions: _isPop ? null : _actions,
               ),
-              bottom: PreferredSize(
-                preferredSize: Size.zero,
-                child: Obx(
-                  () => _progress.value < 1
-                      ? LinearProgressIndicator(value: _progress.value)
-                      : const SizedBox.shrink(),
-                ),
-              ),
-              actions: _isPop ? null : _actions,
-            ),
-      body: _isPop
-          ? null
-          : SafeArea(
-              child: InAppWebView(
-                webViewEnvironment: webViewEnvironment,
-                initialSettings: InAppWebViewSettings(
-                  clearCache: true,
-                  javaScriptEnabled: true,
-                  forceDark: ForceDark.AUTO,
-                  useHybridComposition: true,
-                  algorithmicDarkeningAllowed: true,
-                  useShouldOverrideUrlLoading: true,
-                  userAgent: userAgent,
-                  mixedContentMode: MixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
-                ),
-                initialUrlRequest: URLRequest(
-                  url: WebUri.uri(Uri.tryParse(_currentUrl) ?? Uri()),
-                ),
-                onWebViewCreated: (InAppWebViewController controller) {
-                  _webViewController = controller
-                    ..addJavaScriptHandler(
-                      handlerName: 'finishButtonClicked',
-                      callback: (args) {
-                        Get.back();
-                      },
-                    )
-                    ..addJavaScriptHandler(
-                      handlerName: 'infoBarClicked',
-                      callback: (args) async {
-                        WebUri? uri = await controller.getUrl();
-                        if (uri != null) {
-                          String? oid = uri.queryParameters['oid'];
-                          if (oid != null) {
-                            PiliScheme.videoPush(int.parse(oid), null);
+        body: _isPop
+            ? null
+            : SafeArea(
+                child: InAppWebView(
+                  webViewEnvironment: webViewEnvironment,
+                  initialSettings: InAppWebViewSettings(
+                    clearCache: true,
+                    javaScriptEnabled: true,
+                    forceDark: ForceDark.AUTO,
+                    useHybridComposition: true,
+                    algorithmicDarkeningAllowed: true,
+                    useShouldOverrideUrlLoading: true,
+                    userAgent: userAgent,
+                    mixedContentMode:
+                        MixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
+                  ),
+                  initialUrlRequest: URLRequest(
+                    url: WebUri.uri(Uri.tryParse(_currentUrl) ?? Uri()),
+                  ),
+                  onWebViewCreated: (InAppWebViewController controller) {
+                    _webViewController = controller
+                      ..addJavaScriptHandler(
+                        handlerName: 'finishButtonClicked',
+                        callback: (args) {
+                          Get.back();
+                        },
+                      )
+                      ..addJavaScriptHandler(
+                        handlerName: 'infoBarClicked',
+                        callback: (args) async {
+                          WebUri? uri = await controller.getUrl();
+                          if (uri != null) {
+                            String? oid = uri.queryParameters['oid'];
+                            if (oid != null) {
+                              PiliScheme.videoPush(int.parse(oid), null);
+                            }
                           }
-                        }
-                      },
-                    );
-                },
-                onProgressChanged: (controller, progress) {
-                  _progress.value = progress / 100;
-                },
-                onTitleChanged: (controller, title) {
-                  _title.value = title ?? '';
-                },
-                onCloseWindow: (controller) => Get.back(),
-                onLoadStop: (controller, uri) {
-                  final url = uri.toString();
-                  if (url.startsWith('https://www.bilibili.com/h5/note-app')) {
-                    controller
-                      ..evaluateJavascript(
-                        source: """
+                        },
+                      );
+                  },
+                  onProgressChanged: (controller, progress) {
+                    _progress.value = progress / 100;
+                  },
+                  onTitleChanged: (controller, title) {
+                    _title.value = title ?? '';
+                  },
+                  onCloseWindow: (controller) => Get.back(),
+                  onUpdateVisitedHistory: (controller, _, _) =>
+                      _readHistory(controller),
+                  onLoadStop: (controller, uri) {
+                    unawaited(_readHistory(controller));
+                    final url = uri.toString();
+                    if (url.startsWith(
+                      'https://www.bilibili.com/h5/note-app',
+                    )) {
+                      controller
+                        ..evaluateJavascript(
+                          source: """
 document.querySelector('.finish-btn').addEventListener('click', function() {
     window.flutter_inappwebview.callHandler('finishButtonClicked');
 });
 """,
-                      )
-                      ..evaluateJavascript(
-                        source: """
+                        )
+                        ..evaluateJavascript(
+                          source: """
 document.querySelector('.info-bar').addEventListener('click', function() {
     window.flutter_inappwebview.callHandler('infoBarClicked');
 });
 """,
-                      );
-                  } else if (url.startsWith('https://live.bilibili.com')) {
-                    controller.evaluateJavascript(
-                      source: '''
+                        );
+                    } else if (url.startsWith('https://live.bilibili.com')) {
+                      controller.evaluateJavascript(
+                        source: '''
 document.styleSheets[0].insertRule('div.open-app-btn.bili-btn-warp {display:none;}', 0);
 document.styleSheets[0].insertRule('#app__display-area > div.control-panel {display:none;}', 0);
                   ''',
-                    );
-                  }
-                  // _webViewController?.evaluateJavascript(
-                  //   source: '''
-                  //     document.querySelector('#internationalHeader').remove();
-                  //     document.querySelector('#message-navbar').remove();
-                  //   ''',
-                  // );
-                },
-                onDownloadStartRequest: Platform.isAndroid
-                    ? (controller, request) {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            String suggestedFilename = request.suggestedFilename
-                                .toString();
-                            final fileSize = request.contentLength.formatSize;
-                            try {
-                              suggestedFilename = Uri.decodeComponent(
-                                suggestedFilename,
-                              );
-                            } catch (e) {
-                              if (kDebugMode) debugPrint(e.toString());
-                            }
-                            final url = request.url.toString();
-                            return AlertDialog(
-                              title: Text(
-                                '下载文件: $suggestedFilename ?',
-                                style: const TextStyle(fontSize: 18),
-                              ),
-                              content: SelectionText(url),
-                              actions: [
-                                TextButton(
-                                  onPressed: Get.back,
-                                  child: Text(
-                                    '取消',
-                                    style: TextStyle(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .outline,
+                      );
+                    }
+                    // _webViewController?.evaluateJavascript(
+                    //   source: '''
+                    //     document.querySelector('#internationalHeader').remove();
+                    //     document.querySelector('#message-navbar').remove();
+                    //   ''',
+                    // );
+                  },
+                  onDownloadStartRequest: Platform.isAndroid
+                      ? (controller, request) {
+                          showPiliDialog(
+                            context: context,
+                            builder: (context) {
+                              String suggestedFilename = request
+                                  .suggestedFilename
+                                  .toString();
+                              final fileSize = request.contentLength.formatSize;
+                              try {
+                                suggestedFilename = Uri.decodeComponent(
+                                  suggestedFilename,
+                                );
+                              } catch (e) {
+                                if (kDebugMode) debugPrint(e.toString());
+                              }
+                              final url = request.url.toString();
+                              return PiliAlert(
+                                title: Text(
+                                  '下载文件: $suggestedFilename ?',
+                                  style: const TextStyle(fontSize: 18),
+                                ),
+                                content: SelectionText(url),
+                                actions: [
+                                  PiliButton.text(
+                                    onPressed: Get.back,
+                                    child: Text(
+                                      '取消',
+                                      style: TextStyle(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .outline,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                TextButton(
-                                  onPressed: () {
-                                    Get.back();
-                                    PageUtils.launchURL(url);
-                                  },
-                                  child: Text('确定 ($fileSize)'),
-                                ),
-                              ],
-                            );
-                          },
+                                  PiliButton.text(
+                                    onPressed: () {
+                                      Get.back();
+                                      PageUtils.launchURL(url);
+                                    },
+                                    child: Text('确定 ($fileSize)'),
+                                  ),
+                                ],
+                              );
+                            },
+                          );
+                          _progress.value = 1;
+                        }
+                      : null,
+                  shouldInterceptAjaxRequest: (controller, ajaxRequest) async {
+                    String url = ajaxRequest.url.toString();
+                    if (url.startsWith('//api.bilibili.com/x/note/add') &&
+                        widget.title != null) {
+                      return ajaxRequest
+                        ..data = ajaxRequest.data.toString().replaceFirst(
+                          '&title=--&',
+                          '&title=${widget.title}&',
                         );
-                        _progress.value = 1;
-                      }
-                    : null,
-                shouldInterceptAjaxRequest: (controller, ajaxRequest) async {
-                  String url = ajaxRequest.url.toString();
-                  if (url.startsWith('//api.bilibili.com/x/note/add') &&
-                      widget.title != null) {
-                    return ajaxRequest
-                      ..data = ajaxRequest.data.toString().replaceFirst(
-                        '&title=--&',
-                        '&title=${widget.title}&',
-                      );
-                  }
-                  return null;
-                },
-                shouldInterceptRequest: (controller, request) async {
-                  String url = request.url.toString();
-                  if (url.startsWith(
-                    'https://passport.bilibili.com/x/passport-login/web',
-                  )) {
-                    _progress.value = 1;
-                    return WebResourceResponse();
-                  }
-                  return null;
-                },
-                shouldOverrideUrlLoading: (controller, navigationAction) async {
-                  if (!_inApp) {
-                    final hasMatch = await PiliScheme.routePush(
-                      navigationAction.request.url?.uriValue ?? Uri(),
-                      selfHandle: true,
-                      off: _off,
-                    );
-                    // if (kDebugMode) debugPrint('webview: [$url], [$hasMatch]');
-                    if (hasMatch) {
+                    }
+                    return null;
+                  },
+                  shouldInterceptRequest: (controller, request) async {
+                    String url = request.url.toString();
+                    if (url.startsWith(
+                      'https://passport.bilibili.com/x/passport-login/web',
+                    )) {
                       _progress.value = 1;
-                      return .CANCEL;
+                      return WebResourceResponse();
                     }
-                  }
-                  final url = navigationAction.request.url.toString();
-                  if (_prefixRegex.hasMatch(url)) {
-                    if (context.mounted) {
-                      final snackBar = SnackBar(
-                        persist: false,
-                        showCloseIcon: true,
-                        content: const Text('当前网页将要打开外部链接，是否打开'),
-                        action: SnackBarAction(
-                          label: '打开',
-                          onPressed: () => PageUtils.launchURL(url),
-                        ),
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(snackBar);
-                    }
-                    _progress.value = 1;
-                    return .CANCEL;
-                  }
+                    return null;
+                  },
+                  shouldOverrideUrlLoading:
+                      (controller, navigationAction) async {
+                        if (!_inApp) {
+                          final hasMatch = await PiliScheme.routePush(
+                            navigationAction.request.url?.uriValue ?? Uri(),
+                            selfHandle: true,
+                            off: _off,
+                          );
+                          // if (kDebugMode) debugPrint('webview: [$url], [$hasMatch]');
+                          if (hasMatch) {
+                            _progress.value = 1;
+                            return .CANCEL;
+                          }
+                        }
+                        final url = navigationAction.request.url.toString();
+                        if (_prefixRegex.hasMatch(url)) {
+                          if (context.mounted) {
+                            final snackBar = SnackBar(
+                              persist: false,
+                              showCloseIcon: true,
+                              content: const Text('当前网页将要打开外部链接，是否打开'),
+                              action: SnackBarAction(
+                                label: '打开',
+                                onPressed: () => PageUtils.launchURL(url),
+                              ),
+                            );
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(snackBar);
+                          }
+                          _progress.value = 1;
+                          return .CANCEL;
+                        }
 
-                  return .ALLOW;
-                },
+                        return .ALLOW;
+                      },
+                ),
               ),
-            ),
+      ),
     );
   }
 }
@@ -632,7 +696,7 @@ class _LinuxContextMenuButtonState extends State<_LinuxContextMenuButton> {
   }
 
   @override
-  Widget build(BuildContext context) => IconButton(
+  Widget build(BuildContext context) => PiliIconButton(
     icon: const Icon(Icons.more_vert),
     tooltip: MaterialLocalizations.of(context).showMenuTooltip,
     onPressed: _show,

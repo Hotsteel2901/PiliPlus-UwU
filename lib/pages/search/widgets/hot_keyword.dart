@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/models_new/search/search_trending/list.dart';
 import 'package:PiliPlus/utils/extension/string_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
@@ -40,12 +42,12 @@ class SliverHotKeyword extends StatelessWidget {
               (i) => Material(
                 type: .transparency,
                 borderRadius: const .all(.circular(3)),
-                child: InkWell(
+                child: PiliPress(
                   borderRadius: const .all(.circular(3)),
                   onTap: () => onClick?.call(i.keyword),
                   child: Padding(
                     padding: const .only(left: 2, right: 10),
-                    child: Tooltip(
+                    child: PiliHint(
                       message: i.showName,
                       child: Row(
                         children: [

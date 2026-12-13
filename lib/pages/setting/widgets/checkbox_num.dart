@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OrderedCheckbox extends StatelessWidget {
@@ -48,7 +49,7 @@ class OrderedCheckbox extends StatelessWidget {
           : const SizedBox.square(dimension: 16.5),
     );
     if (onChanged != null) {
-      return InkWell(
+      return PiliPress(
         onTap: () => onChanged!(value),
         child: child,
       );

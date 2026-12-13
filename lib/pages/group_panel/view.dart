@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/member.dart';
@@ -92,7 +94,7 @@ class _GroupPanelState extends State<GroupPanel> {
                   showDefaultBtn.value = tags.isEmpty;
                 }
 
-                return ListTile(
+                return PiliListTile(
                   onTap: onTap,
                   dense: true,
                   leading: const Icon(Icons.group_outlined),
@@ -104,7 +106,7 @@ class _GroupPanelState extends State<GroupPanel> {
                   trailing: Transform.scale(
                     scale: 0.9,
                     alignment: .centerRight,
-                    child: Checkbox(
+                    child: PiliCheckbox(
                       value: tags.contains(item.tagid),
                       onChanged: (_) => onTap(),
                     ),
@@ -129,16 +131,16 @@ class _GroupPanelState extends State<GroupPanel> {
     return Column(
       crossAxisAlignment: .end,
       children: [
-        AppBar(
+        PiliAppBar(
           backgroundColor: Colors.transparent,
-          leading: IconButton(
+          leading: PiliIconButton(
             tooltip: '关闭',
             onPressed: Get.back,
             icon: const Icon(Icons.close_outlined),
           ),
           title: const Text('设置关注分组'),
           actions: [
-            TextButton.icon(
+            PiliButton.textIcon(
               onPressed: () =>
                   RequestUtils.createFavTag(context, _onCreateFavTag),
               icon: Icon(Icons.add, color: theme.colorScheme.primary),
@@ -154,7 +156,7 @@ class _GroupPanelState extends State<GroupPanel> {
           ],
         ),
         Expanded(child: _buildBody),
-        Divider(
+        PiliDivider(
           height: 1,
           color: theme.disabledColor.withValues(alpha: 0.08),
         ),
@@ -164,7 +166,7 @@ class _GroupPanelState extends State<GroupPanel> {
             top: 12,
             bottom: MediaQuery.viewPaddingOf(context).bottom + 12,
           ),
-          child: FilledButton.tonal(
+          child: PiliButton.tonal(
             onPressed: onSave,
             style: const ButtonStyle(visualDensity: .compact),
             child: Obx(() => Text(showDefaultBtn.value ? '保存至默认分组' : '保存')),

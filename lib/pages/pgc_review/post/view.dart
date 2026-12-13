@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
 import 'package:PiliPlus/http/pgc.dart';
@@ -61,14 +64,14 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
       children: [
         SizedBox(
           height: 45,
-          child: AppBar(
+          child: PiliAppBar(
             backgroundColor: Colors.transparent,
             automaticallyImplyLeading: false,
             titleSpacing: 16,
             toolbarHeight: 45,
             title: Text(widget.name),
             actions: [
-              IconButton(
+              PiliIconButton(
                 icon: const Icon(Icons.clear, size: 20),
                 onPressed: Get.back,
               ),
@@ -139,7 +142,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
         Flexible(
           child: Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
+            child: PiliTextField(
               maxLength: 100,
               minLines: 5,
               maxLines: 5,
@@ -199,7 +202,7 @@ class _PgcReviewPostPanelState extends State<PgcReviewPostPanel> {
               ),
             ),
             child: Obx(
-              () => FilledButton.tonal(
+              () => PiliButton.tonal(
                 style: FilledButton.styleFrom(
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   padding: EdgeInsets.zero,

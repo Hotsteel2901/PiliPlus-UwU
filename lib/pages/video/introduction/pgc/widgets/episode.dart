@@ -1,6 +1,7 @@
 import 'dart:async' show StreamSubscription;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/models_new/pgc/pgc_info_model/episode.dart';
 import 'package:PiliPlus/models_new/pgc/pgc_info_model/new_ep.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart'
@@ -143,7 +144,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
               const SizedBox(width: 10),
               SizedBox(
                 height: 34,
-                child: TextButton(
+                child: PiliButton.text(
                   style: const ButtonStyle(
                     padding: WidgetStatePropertyAll(.zero),
                   ),
@@ -188,7 +189,7 @@ class _EpisodePanelState extends State<EpisodePanel> {
       child: Material(
         color: colorScheme.onInverseSurface,
         borderRadius: const .all(.circular(6)),
-        child: InkWell(
+        child: PiliPress(
           borderRadius: const .all(.circular(6)),
           onTap: () {
             if (isCurr) return;

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
@@ -57,7 +59,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
           Row(
             children: [
               Expanded(
-                child: TabBar(
+                child: PiliTabs(
                   controller: _tabController,
                   dividerHeight: 0,
                   isScrollable: true,
@@ -76,7 +78,7 @@ class _IntroDetailState extends State<PgcIntroPanel>
                   },
                 ),
               ),
-              IconButton(
+              PiliIconButton(
                 tooltip: '关闭',
                 icon: const Icon(Icons.close, size: 20),
                 onPressed: Get.back,

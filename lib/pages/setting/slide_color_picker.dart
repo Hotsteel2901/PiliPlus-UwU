@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
 import 'package:PiliPlus/utils/danmaku_utils.dart';
 import 'package:flutter/services.dart'
     show LengthLimitingTextInputFormatter, FilteringTextInputFormatter;
@@ -58,7 +60,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
               trackHeight: 10,
               thumbSize: const WidgetStatePropertyAll(Size(4, 25)),
             ),
-            child: Slider(
+            child: PiliSlider(
               padding: EdgeInsets.zero,
               min: 0,
               max: 255,
@@ -92,7 +94,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
           ),
           const SizedBox(height: 10),
           IntrinsicWidth(
-            child: TextField(
+            child: PiliTextField(
               inputFormatters: [
                 LengthLimitingTextInputFormatter(6),
                 FilteringTextInputFormatter.allow(RegExp('[0-9a-fA-F]')),
@@ -147,7 +149,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
             children: [
               if (widget.showResetBtn) ...[
                 const SizedBox(width: 16),
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     Get.back();
                     widget.onChanged(null);
@@ -156,7 +158,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
                 ),
               ],
               const Spacer(),
-              TextButton(
+              PiliButton.text(
                 onPressed: Get.back,
                 child: Text(
                   '取消',
@@ -165,7 +167,7 @@ class _SlideColorPickerState extends State<SlideColorPicker> {
                   ),
                 ),
               ),
-              TextButton(
+              PiliButton.text(
                 onPressed: () {
                   Get.back();
                   widget.onChanged(DmUtils.decimalToColor(_rgb));

@@ -1,3 +1,8 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -45,11 +50,11 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
     final ThemeData theme = Theme.of(context);
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text(widget.parentName),
         actions: [
-          IconButton(
-            onPressed: () => Get.to(const LiveSearchPage()),
+          PiliIconButton(
+            onPressed: () => PiliRoute.open(const LiveSearchPage()),
             icon: const Icon(Icons.search),
           ),
           const SizedBox(width: 16),
@@ -80,7 +85,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                   Row(
                     children: [
                       Expanded(
-                        child: TabBar(
+                        child: PiliTabs(
                           dividerHeight: 0,
                           isScrollable: true,
                           tabAlignment: TabAlignment.start,
@@ -123,7 +128,7 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
                       ),
                     ],
                   ),
-                  const Divider(height: 1),
+                  const PiliDivider(height: 1),
                   Expanded(
                     child: tabBarView(
                       controller: _controller.tabController,
@@ -188,7 +193,8 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
     double bottom,
     List<AreaItem> list,
   ) {
-    showModalBottomSheet(
+    showPiliSheet(
+      ownsDrag: true,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -203,13 +209,13 @@ class _LiveAreaDetailPageState extends State<LiveAreaDetailPage> {
           builder: (_, scrollController) {
             return Column(
               children: [
-                AppBar(
+                PiliAppBar(
                   centerTitle: true,
                   backgroundColor: Colors.transparent,
                   automaticallyImplyLeading: false,
                   title: Text(widget.parentName),
                   actions: [
-                    IconButton(
+                    PiliIconButton(
                       onPressed: Get.back,
                       icon: const Icon(Icons.clear),
                     ),

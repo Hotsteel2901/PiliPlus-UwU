@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -82,7 +84,7 @@ class _NoteListPageState extends State<NoteListPage>
                       );
                     }),
                   ),
-                  IconButton(
+                  PiliIconButton(
                     tooltip: '关闭',
                     icon: const Icon(Icons.close, size: 20),
                     onPressed: Get.back,
@@ -148,7 +150,7 @@ class _NoteListPageState extends State<NoteListPage>
             ),
           ),
           child: Builder(
-            builder: (context) => FilledButton.tonal(
+            builder: (context) => PiliButton.tonal(
               style: FilledButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 padding: EdgeInsets.zero,
@@ -179,7 +181,7 @@ class _NoteListPageState extends State<NoteListPage>
         );
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             height: 1,
             color: theme.colorScheme.outline.withValues(alpha: 0.1),
           );
@@ -206,7 +208,7 @@ class _NoteListPageState extends State<NoteListPage>
   Widget _itemWidget(VideoNoteItemModel item) {
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () => ArticlePage.toArticlePage(
           id: item.cvid!.toString(),
           type: .read,

@@ -5,6 +5,7 @@ import 'dart:math' show max, min;
 import 'dart:ui' as ui;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/constants.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -205,7 +206,9 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
   bool get isPipMode =>
       (Platform.isAndroid && AndroidHelper.isPipMode) ||
       (PlatformUtils.isDesktop && isDesktopPip);
-  late bool isDesktopPip = false;
+  final _desktopPip = false.obs;
+  bool get isDesktopPip => _desktopPip.value;
+  set isDesktopPip(bool value) => _desktopPip.value = value;
   late nativeapi.Rectangle _lastWindowBounds;
   static nativeapi.Rectangle? _lastPipBounds;
 
@@ -1779,7 +1782,7 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
     final image = await videoPlayerController?.screenshot();
     if (image != null) {
       SmartDialog.showToast('点击弹窗或按 Enter 保存截图');
-      await showDialog(
+      await showPiliDialog(
         context: Get.context!,
         requestFocus: true,
         builder: (context) {

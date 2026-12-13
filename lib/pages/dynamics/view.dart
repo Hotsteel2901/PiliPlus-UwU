@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
@@ -34,7 +36,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
         width: 34,
         height: 34,
         margin: isRight ? const .only(right: 16) : const .only(left: 16),
-        child: IconButton(
+        child: PiliIconButton(
           tooltip: '发布动态',
           style: ButtonStyle(
             padding: const WidgetStatePropertyAll(EdgeInsets.zero),
@@ -84,7 +86,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
         dynamicsController: _dynamicsController,
       ),
       Error() => Center(
-        child: IconButton(
+        child: PiliIconButton(
           icon: const Icon(Icons.refresh),
           onPressed: _dynamicsController.onReload,
         ),
@@ -175,7 +177,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           children: [
             ?leading,
             Expanded(
-              child: TabBar(
+              child: PiliTabs(
                 dividerHeight: 0,
                 isScrollable: true,
                 tabAlignment: .start,

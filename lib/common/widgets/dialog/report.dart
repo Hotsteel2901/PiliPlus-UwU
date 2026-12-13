@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/radio_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -63,9 +66,9 @@ Future<void> autoWrapReportDialog(
     );
   }
 
-  return showDialog(
+  return showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: title,
       titlePadding: const .only(left: 22, top: 16, right: 22),
       contentPadding: const .symmetric(vertical: 5),
@@ -105,7 +108,7 @@ Future<void> autoWrapReportDialog(
                       if (isWithContent)
                         Padding(
                           padding: const .only(left: 22, top: 5, right: 22),
-                          child: TextFormField(
+                          child: piliTextFormField(
                             key: key,
                             minLines: 2,
                             maxLines: 4,
@@ -143,7 +146,7 @@ Future<void> autoWrapReportDialog(
       ),
       actions: [
         if (mid != null)
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               Get.back();
               Pref.setBlackMid(mid());
@@ -151,14 +154,14 @@ Future<void> autoWrapReportDialog(
             },
             child: const Text('本地屏蔽'),
           ),
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             if (reasonType == null ||
                 (isContentRequired && key.currentState?.validate() != true)) {
@@ -219,7 +222,7 @@ class _CheckBoxTextState extends State<CheckBoxText> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return InkWell(
+    return PiliPress(
       onTap: () {
         setState(() {
           _selected = !_selected;

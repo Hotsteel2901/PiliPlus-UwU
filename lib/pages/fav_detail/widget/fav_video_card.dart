@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -83,7 +86,8 @@ class FavVideoCardH extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         onTap: isSort
             ? null
             : enableMultiSelect
@@ -218,20 +222,20 @@ class FavVideoCardH extends StatelessWidget {
                 icon: const Icon(Icons.clear),
                 tooltip: '取消收藏',
                 iconColor: colorScheme.outline,
-                onPressed: () => showDialog(
+                onPressed: () => showPiliDialog(
                   context: context,
-                  builder: (context) => AlertDialog(
+                  builder: (context) => PiliAlert(
                     title: const Text('提示'),
                     content: const Text('要取消收藏吗?'),
                     actions: [
-                      TextButton(
+                      PiliButton.text(
                         onPressed: Get.back,
                         child: Text(
                           '取消',
                           style: TextStyle(color: colorScheme.outline),
                         ),
                       ),
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () {
                           Get.back();
                           ctr!.onCancelFav(index!, item.id!, item.type!);

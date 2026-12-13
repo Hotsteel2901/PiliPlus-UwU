@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -47,20 +49,20 @@ mixin BaseLaterController
 
   // single
   void toViewDel(BuildContext context, int index, int aid) {
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: const Text('提示'),
         content: const Text('即将移除该视频，确定是否移除'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               Get.back();
               final res = await UserHttp.toViewDel(aids: aid);

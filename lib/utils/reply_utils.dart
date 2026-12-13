@@ -1,5 +1,7 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
@@ -98,7 +100,7 @@ abstract final class ReplyUtils {
       await Future.pause(const Duration(seconds: 8));
     }
     void showReplyCheckResult(String message, {bool isBan = false}) {
-      showDialog(
+      showPiliDialog(
         context: Get.context!,
         barrierDismissible: isManual,
         builder: (context) {
@@ -106,7 +108,7 @@ abstract final class ReplyUtils {
           final color = isBan ? colorScheme.error : colorScheme.primary;
           final actions = [
             if (isBan)
-              TextButton(
+              PiliButton.text(
                 onPressed: () {
                   Get.back();
                   String? uri;
@@ -130,7 +132,7 @@ abstract final class ReplyUtils {
                 child: const Text('申诉'),
               ),
             if (!isManual)
-              TextButton(
+              PiliButton.text(
                 onPressed: Get.back,
                 child: Text(
                   '关闭',
@@ -138,7 +140,7 @@ abstract final class ReplyUtils {
                 ),
               ),
           ];
-          return AlertDialog(
+          return PiliAlert(
             title: Text.rich(
               TextSpan(
                 children: [

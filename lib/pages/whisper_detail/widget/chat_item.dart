@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
@@ -122,7 +124,7 @@ class ChatItem extends StatelessWidget {
                     ),
                   ),
                 if (item.msgSource >= 8 && item.msgSource <= 11) ...[
-                  Divider(
+                  PiliDivider(
                     height: 10,
                     thickness: 1,
                     color: theme.colorScheme.outline.withValues(alpha: 0.2),
@@ -200,7 +202,8 @@ class ChatItem extends StatelessWidget {
 
   Widget msgTypeCommonShareCard_14(dynamic content, Color textColor) {
     if (content['source'] == '直播') {
-      return GestureDetector(
+      return VideoPress(
+        identity: item,
         behavior: .opaque,
         onTap: () {
           dynamic roomId = content['sourceID'];
@@ -322,7 +325,8 @@ class ChatItem extends StatelessWidget {
               ),
             ),
             for (final i in content['sub_cards'])
-              GestureDetector(
+              VideoPress(
+                identity: item,
                 onTap: () async {
                   String? bvid = IdUtils.bvRegex
                       .firstMatch(i['jump_url'])
@@ -420,7 +424,8 @@ class ChatItem extends StatelessWidget {
         ),
         child: LayoutBuilder(
           builder: (_, constrains) {
-            return GestureDetector(
+            return VideoPress(
+              identity: item,
               behavior: HitTestBehavior.opaque,
               onTap: () async {
                 try {
@@ -570,7 +575,8 @@ class ChatItem extends StatelessWidget {
           'unsupported source type: ${content['source']}',
         );
     }
-    return GestureDetector(
+    return VideoPress(
+      identity: item,
       onTap: onTap,
       behavior: .opaque,
       child: Column(
@@ -734,7 +740,7 @@ class ChatItem extends StatelessWidget {
       if (uri != null && uri.isNotEmpty) {
         final String? text = content['jump_text$index'];
         return [
-          Divider(color: theme.colorScheme.primary.withValues(alpha: 0.05)),
+          PiliDivider(color: theme.colorScheme.primary.withValues(alpha: 0.05)),
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => PiliScheme.routePushFromUrl(uri),
@@ -764,7 +770,9 @@ class ChatItem extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            Divider(color: theme.colorScheme.primary.withValues(alpha: 0.05)),
+            PiliDivider(
+              color: theme.colorScheme.primary.withValues(alpha: 0.05),
+            ),
             if ((content['text'] as String?)?.isNotEmpty == true)
               Text(content['text']),
             if (modules != null && modules.isNotEmpty) ...[

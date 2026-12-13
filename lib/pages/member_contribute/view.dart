@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/common/widgets/hit_test.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/models/common/member/contribute_type.dart';
@@ -57,7 +58,7 @@ class _MemberContributeState extends State<MemberContribute>
             crossAxisAlignment: .stretch,
             children: [
               HitTestWidget(
-                child: TabBar(
+                child: PiliTabs(
                   overlayColor: const WidgetStatePropertyAll(
                     Colors.transparent,
                   ),

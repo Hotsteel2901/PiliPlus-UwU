@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
 import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
@@ -44,7 +45,7 @@ class AiConclusionPanel extends CommonSlidePage {
             ),
             if (hasOutline)
               SliverToBoxAdapter(
-                child: Divider(
+                child: PiliDivider(
                   height: 20,
                   color: theme.dividerColor.withValues(alpha: 0.1),
                   thickness: 6,

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/overlay.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -174,7 +176,7 @@ class MineController extends GetxController with AccountMixin {
         usePenetrate: true,
         displayTime: const Duration(seconds: 2),
         alignment: Alignment.bottomCenter,
-        builder: (context) {
+        builder: PiliBackOverlay.track((context) {
           final theme = Theme.of(context);
           final style = TextStyle(
             color: theme.colorScheme.onSecondaryContainer,
@@ -212,7 +214,7 @@ class MineController extends GetxController with AccountMixin {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () {
                           SmartDialog.dismiss(result: true);
                           SmartDialog.showToast('已设为永久无痕模式');
@@ -220,7 +222,7 @@ class MineController extends GetxController with AccountMixin {
                         child: Text('保存为永久', style: style),
                       ),
                       const SizedBox(width: 10),
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () {
                           SmartDialog.dismiss();
                           SmartDialog.showToast('已设为临时无痕模式');
@@ -233,7 +235,7 @@ class MineController extends GetxController with AccountMixin {
               ),
             ),
           );
-        },
+        }),
       ).then((res) {
         if (res == false) {
           return;
@@ -251,7 +253,7 @@ class MineController extends GetxController with AccountMixin {
         usePenetrate: true,
         displayTime: const Duration(seconds: 1),
         alignment: Alignment.bottomCenter,
-        builder: (context) {
+        builder: PiliBackOverlay.track((context) {
           final theme = Theme.of(context);
           return ColoredBox(
             color: theme.colorScheme.secondaryContainer,
@@ -271,7 +273,7 @@ class MineController extends GetxController with AccountMixin {
               ),
             ),
           );
-        },
+        }),
       );
     }
   }

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -49,9 +52,9 @@ class SeasonInfoItem extends StatelessWidget {
 
     void onLongPress() => enableMultiSelect
         ? null
-        : showDialog(
+        : showPiliDialog(
             context: context,
-            builder: (context) => SimpleDialog(
+            builder: (context) => PiliChoices(
               clipBehavior: Clip.hardEdge,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
@@ -116,13 +119,14 @@ class SeasonInfoItem extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: seasonInfo,
         onTap: () {
           if (controller.enableMultiSelect.value) {
             controller.onSelect(season);
             return;
           }
-          Get.to(
+          PiliRoute.open(
             DownloadPagePage(
               seasonInfo: seasonInfo,
               progress: progress,

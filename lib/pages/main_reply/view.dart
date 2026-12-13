@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -66,7 +70,7 @@ class _MainReplyPageState extends State<MainReplyPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('查看评论')),
+      appBar: const PiliAppBar(title: Text('查看评论')),
       body: fabAnimWrapper(
         child: refreshIndicator(
           onRefresh: controller.onRefresh,
@@ -92,7 +96,7 @@ class _MainReplyPageState extends State<MainReplyPage>
             right: kFloatingActionButtonMargin + padding.right,
             bottom: kFloatingActionButtonMargin + padding.bottom,
           ),
-          child: FloatingActionButton(
+          child: PiliFab(
             heroTag: null,
             onPressed: () {
               try {
@@ -173,7 +177,7 @@ class _MainReplyPageState extends State<MainReplyPage>
                 );
               },
             ),
-            TextButton.icon(
+            PiliButton.textIcon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
               icon: Icon(Icons.sort, size: 16, color: secondary),
@@ -199,9 +203,9 @@ class _MainReplyPageState extends State<MainReplyPage>
   }
 
   void replyReply(ReplyInfo replyItem, int? id) {
-    Get.to(
+    PiliRoute.open(
       SimpleScaffold(
-        appBar: AppBar(
+        appBar: PiliAppBar(
           title: const Text('评论详情'),
           shape: Border(
             bottom: BorderSide(

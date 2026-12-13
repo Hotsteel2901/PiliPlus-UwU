@@ -1,4 +1,6 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -88,10 +90,10 @@ class _UpowerRankPageState extends State<UpowerRankPage>
     );
     if (widget.privilegeType == null) {
       return SimpleScaffold(
-        appBar: AppBar(
+        appBar: PiliAppBar(
           title: Text('$_name的充电排行榜${_count == null ? '' : '($_count)'}'),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: () => Get.toNamed(
                 '/webview',
                 parameters: {
@@ -117,7 +119,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                         builder: (context) {
                           return Column(
                             children: [
-                              TabBar(
+                              PiliTabs(
                                 isScrollable: true,
                                 tabAlignment: TabAlignment.start,
                                 tabs: tabs
@@ -192,7 +194,7 @@ class _UpowerRankPageState extends State<UpowerRankPage>
                   final item = response[index];
                   return Material(
                     type: MaterialType.transparency,
-                    child: ListTile(
+                    child: PiliListTile(
                       onTap: () => Get.toNamed('/member?mid=${item.mid}'),
                       leading: SizedBox(
                         width: width,

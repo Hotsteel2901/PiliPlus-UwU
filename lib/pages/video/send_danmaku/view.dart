@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart'
     show platformClampingPhysics;
@@ -353,7 +355,7 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: TextField(
+            child: PiliTextField(
               controller: editController,
               autofocus: false,
               inputFormatters: [
@@ -405,9 +407,9 @@ class _SendDanmakuPanelState extends CommonTextPubPageState<SendDanmakuPanel> {
   }
 
   void _showColorPicker() {
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 16),
         title: const Text('Color Picker'),

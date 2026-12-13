@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/image_viewer/hero.dart';
@@ -464,7 +466,7 @@ class UserInfoCard extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           if (!isOwner)
-            IconButton.outlined(
+            PiliIconButton.outlined(
               onPressed: () {
                 if (Accounts.main.isLogin) {
                   int mid = int.parse(card.mid!);
@@ -494,7 +496,7 @@ class UserInfoCard extends StatelessWidget {
               ),
             ),
           Expanded(
-            child: FilledButton.tonal(
+            child: PiliButton.tonal(
               onPressed: !isOwner && relation == -1 ? null : onFollow,
               style: ButtonStyle(
                 padding: const WidgetStatePropertyAll(.zero),
@@ -1042,7 +1044,7 @@ class _HeaderIndicatorState extends State<HeaderIndicator> {
 
   @override
   Widget build(BuildContext context) {
-    return LinearProgressIndicator(
+    return PiliLinearProgress(
       // ignore: deprecated_member_use
       year2023: true,
       minHeight: 3.5,

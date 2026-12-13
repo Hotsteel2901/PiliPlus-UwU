@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/space_opus.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -94,16 +96,16 @@ class _MemberOpusState extends State<MemberOpus>
                   bottom: kFloatingActionButtonMargin + bottom,
                 ),
                 child: FloatingActionButton.extended(
-                  onPressed: () => showDialog(
+                  onPressed: () => showPiliDialog(
                     context: context,
-                    builder: (context) => SimpleDialog(
+                    builder: (context) => PiliChoices(
                       clipBehavior: Clip.hardEdge,
                       contentPadding: const EdgeInsets.symmetric(
                         vertical: 12,
                       ),
                       children: _controller.filter!
                           .map(
-                            (e) => ListTile(
+                            (e) => PiliListTile(
                               dense: true,
                               onTap: () {
                                 if (e == _controller.type.value) {

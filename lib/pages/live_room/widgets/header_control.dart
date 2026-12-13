@@ -1,6 +1,9 @@
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/draggable_sheet/dyn.dart';
 import 'package:PiliPlus/common/widgets/marquee.dart';
@@ -239,12 +242,12 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
           if (plPlayerController.videoPlayerController case final player?)
             SizedBox.square(
               dimension: 30,
-              child: PopupMenuButton(
+              child: PiliMenuButton(
                 iconSize: 18,
                 padding: .zero,
                 iconColor: Colors.white,
                 itemBuilder: (context) => [
-                  PopupMenuItem(
+                  PiliMenuItem(
                     height: 35,
                     onTap: _showLiveStreamDialog,
                     child: const Row(
@@ -255,7 +258,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                       ],
                     ),
                   ),
-                  PopupMenuItem(
+                  PiliMenuItem(
                     height: 35,
                     child: const Row(
                       spacing: 8,
@@ -270,7 +273,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                     ),
                   ),
                   if (PlatformUtils.isMobile)
-                    PopupMenuItem(
+                    PiliMenuItem(
                       height: 35,
                       child: Row(
                         spacing: 8,
@@ -298,7 +301,8 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
 
   void _showLiveStreamDialog() {
     final controller = widget.liveController;
-    showModalBottomSheet(
+    showPiliSheet(
+      ownsDrag: true,
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -324,7 +328,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
             final currStyle = TextStyle(fontSize: 14, color: secondary);
             return Column(
               children: [
-                InkWell(
+                PiliPress(
                   onTap: Get.back,
                   borderRadius: Style.bottomSheetRadius,
                   child: SizedBox(
@@ -398,7 +402,7 @@ class _LiveHeaderControlState extends State<LiveHeaderControl>
                                   final isCurrUrl =
                                       isCurrCodec &&
                                       ui == controller.liveUrlIndex;
-                                  return ListTile(
+                                  return PiliListTile(
                                     dense: true,
                                     title: Text(
                                       '${url.host}...',

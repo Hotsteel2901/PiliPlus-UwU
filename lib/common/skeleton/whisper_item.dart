@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/skeleton.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,7 +9,7 @@ class WhisperItemSkeleton extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = ColorScheme.of(context).onInverseSurface;
     return Skeleton(
-      child: ListTile(
+      child: PiliListTile(
         leading: Container(
           width: 45,
           height: 45,

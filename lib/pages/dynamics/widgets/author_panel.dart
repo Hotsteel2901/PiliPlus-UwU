@@ -1,6 +1,9 @@
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -145,7 +148,7 @@ class AuthorPanel extends StatelessWidget {
         : SizedBox(
             width: 32,
             height: 32,
-            child: IconButton(
+            child: PiliIconButton(
               tooltip: '更多',
               style: const ButtonStyle(
                 padding: WidgetStatePropertyAll(EdgeInsets.zero),
@@ -260,7 +263,7 @@ class AuthorPanel extends StatelessWidget {
     } catch (_) {}
     final commentType = item.basic!.commentType;
 
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -277,7 +280,7 @@ class AuthorPanel extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              InkWell(
+              PiliPress(
                 onTap: Get.back,
                 borderRadius: Style.bottomSheetRadius,
                 child: SizedBox(
@@ -295,7 +298,7 @@ class AuthorPanel extends StatelessWidget {
                 ),
               ),
               if (bvid != null)
-                ListTile(
+                PiliListTile(
                   onTap: () {
                     Get.back();
                     UserHttp.toViewLater(bvid: bvid);
@@ -307,7 +310,7 @@ class AuthorPanel extends StatelessWidget {
                     style: theme.textTheme.titleSmall,
                   ),
                 ),
-              ListTile(
+              PiliListTile(
                 onTap: () {
                   Get.back();
                   SavePanel.toSavePanel(item: item);
@@ -316,7 +319,7 @@ class AuthorPanel extends StatelessWidget {
                 leading: const Icon(Icons.save_alt, size: 19),
                 title: Text('保存动态', style: theme.textTheme.titleSmall!),
               ),
-              ListTile(
+              PiliListTile(
                 title: Text(
                   '分享动态',
                   style: theme.textTheme.titleSmall,
@@ -332,7 +335,7 @@ class AuthorPanel extends StatelessWidget {
               ),
               if (BiliUtils.isDynOrArticle(commentType) &&
                   item.modules.moduleDynamic?.major?.blocked == null)
-                ListTile(
+                PiliListTile(
                   title: Text('分享至消息', style: theme.textTheme.titleSmall),
                   leading: const Icon(Icons.forward_to_inbox, size: 19),
                   onTap: () {
@@ -371,7 +374,7 @@ class AuthorPanel extends StatelessWidget {
                   },
                   minLeadingWidth: 0,
                 ),
-              ListTile(
+              PiliListTile(
                 title: Text(
                   '临时屏蔽：${moduleAuthor.name}',
                   style: theme.textTheme.titleSmall,
@@ -392,7 +395,7 @@ class AuthorPanel extends StatelessWidget {
                 minLeadingWidth: 0,
               ),
               if (kDebugMode || moduleAuthor.mid == Accounts.main.mid) ...[
-                ListTile(
+                PiliListTile(
                   onTap: () {
                     Get.back();
                     RequestUtils.checkCreatedDyn(
@@ -405,7 +408,7 @@ class AuthorPanel extends StatelessWidget {
                   title: Text('检查动态', style: theme.textTheme.titleSmall!),
                 ),
                 if (onSetTop != null)
-                  ListTile(
+                  PiliListTile(
                     onTap: () {
                       Get.back();
                       onSetTop!(moduleAuthor.isTop ?? false, item.idStr);
@@ -418,7 +421,7 @@ class AuthorPanel extends StatelessWidget {
                     ),
                   ),
                 if (onSetReplySubject != null)
-                  ListTile(
+                  PiliListTile(
                     onTap: () async {
                       Get.back();
                       final res = await ReplyHttp.replyInteraction(
@@ -427,7 +430,7 @@ class AuthorPanel extends StatelessWidget {
                       );
                       if (res case Success(:final response)) {
                         if (context.mounted) {
-                          showDialog(
+                          showPiliDialog(
                             context: context,
                             builder: (context) {
                               final selection = response.upReplySelection;
@@ -436,11 +439,11 @@ class AuthorPanel extends StatelessWidget {
                               final reply = response.upReply;
                               final enableReply = reply.status == 1;
 
-                              return SimpleDialog(
+                              return PiliChoices(
                                 clipBehavior: .hardEdge,
                                 contentPadding: const .symmetric(vertical: 12),
                                 children: [
-                                  ListTile(
+                                  PiliListTile(
                                     dense: true,
                                     enabled: selection.canModify,
                                     title: Text(
@@ -454,7 +457,7 @@ class AuthorPanel extends StatelessWidget {
                                       );
                                     },
                                   ),
-                                  ListTile(
+                                  PiliListTile(
                                     dense: true,
                                     enabled: reply.canModify,
                                     title: Text(
@@ -486,7 +489,7 @@ class AuthorPanel extends StatelessWidget {
                     ),
                   ),
                 if (onSetPubSetting != null)
-                  ListTile(
+                  PiliListTile(
                     onTap: () {
                       Get.back();
 
@@ -503,13 +506,13 @@ class AuthorPanel extends StatelessWidget {
                         }
                       }
 
-                      showDialog(
+                      showPiliDialog(
                         context: context,
-                        builder: (context) => SimpleDialog(
+                        builder: (context) => PiliChoices(
                           clipBehavior: Clip.hardEdge,
                           contentPadding: const .symmetric(vertical: 12),
                           children: [
-                            ListTile(
+                            PiliListTile(
                               dense: true,
                               enabled: isPrivate,
                               title: const Text(
@@ -518,7 +521,7 @@ class AuthorPanel extends StatelessWidget {
                               ),
                               onTap: onTap,
                             ),
-                            ListTile(
+                            PiliListTile(
                               dense: true,
                               enabled: !isPrivate,
                               title: const Text(
@@ -536,7 +539,7 @@ class AuthorPanel extends StatelessWidget {
                     title: Text('可见范围', style: theme.textTheme.titleSmall!),
                   ),
                 if (onEdit != null)
-                  ListTile(
+                  PiliListTile(
                     onTap: () {
                       Get.back();
                       onEdit!();
@@ -546,15 +549,15 @@ class AuthorPanel extends StatelessWidget {
                     title: Text('编辑动态', style: theme.textTheme.titleSmall!),
                   ),
                 if (onRemove != null)
-                  ListTile(
+                  PiliListTile(
                     onTap: () {
                       Get.back();
-                      showDialog(
+                      showPiliDialog(
                         context: context,
-                        builder: (context) => AlertDialog(
+                        builder: (context) => PiliAlert(
                           title: const Text('确定删除该动态?'),
                           actions: [
-                            TextButton(
+                            PiliButton.text(
                               onPressed: Get.back,
                               child: Text(
                                 '取消',
@@ -563,7 +566,7 @@ class AuthorPanel extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            TextButton(
+                            PiliButton.text(
                               onPressed: () {
                                 Get.back();
                                 onRemove!(item.idStr);
@@ -589,7 +592,7 @@ class AuthorPanel extends StatelessWidget {
                   ),
               ],
               if (!Accounts.main.isLogin)
-                ListTile(
+                PiliListTile(
                   title: Text(
                     '屏蔽',
                     style: TextStyle(
@@ -610,7 +613,7 @@ class AuthorPanel extends StatelessWidget {
                   minLeadingWidth: 0,
                 )
               else
-                ListTile(
+                PiliListTile(
                   title: Text(
                     '举报',
                     style: theme.textTheme.titleSmall!.copyWith(
@@ -647,8 +650,8 @@ class AuthorPanel extends StatelessWidget {
                   },
                   minLeadingWidth: 0,
                 ),
-              const Divider(thickness: 0.1, height: 1),
-              ListTile(
+              const PiliDivider(thickness: 0.1, height: 1),
+              PiliListTile(
                 onTap: Get.back,
                 minLeadingWidth: 0,
                 dense: true,

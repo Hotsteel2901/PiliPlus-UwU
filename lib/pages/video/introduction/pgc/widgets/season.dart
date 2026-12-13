@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
 import 'package:PiliPlus/utils/scroll_offset_helper.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,7 +66,7 @@ class SeasonPanel extends StatelessWidget {
             child: Material(
               color: colorScheme.onInverseSurface,
               borderRadius: const .all(.circular(6)),
-              child: InkWell(
+              child: PiliPress(
                 borderRadius: const .all(.circular(6)),
                 onTap: () {
                   if (isCurr || pgcController.changingSeason) return;

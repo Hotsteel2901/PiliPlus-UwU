@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/models/common/search/user_search_type.dart';
 import 'package:PiliPlus/models/search/result.dart';
 import 'package:PiliPlus/pages/search/widgets/search_text.dart';
@@ -23,7 +24,7 @@ class SearchUserController
   }
 
   void onShowFilterDialog(BuildContext context) {
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

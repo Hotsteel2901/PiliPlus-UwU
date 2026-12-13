@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -69,11 +71,11 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text('$title编辑'),
         actions: [
-          TextButton(onPressed: onReset, child: const Text('重置')),
-          TextButton(onPressed: saveEdit, child: const Text('保存')),
+          PiliButton.text(onPressed: onReset, child: const Text('重置')),
+          PiliButton.text(onPressed: saveEdit, child: const Text('保存')),
           const SizedBox(width: 12),
         ],
       ),
@@ -89,7 +91,7 @@ class _BarSetPageState extends State<BarSetPage> with ReorderMixin {
         ),
         children: list
             .map(
-              (e) => CheckboxListTile(
+              (e) => PiliCheckboxListTile(
                 key: ValueKey(e.hashCode),
                 value: e.second,
                 onChanged: (bool? value) {

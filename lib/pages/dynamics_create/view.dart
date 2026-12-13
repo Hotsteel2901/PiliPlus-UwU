@@ -1,5 +1,9 @@
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
@@ -72,7 +76,8 @@ class CreateDynPanel extends CommonRichTextPubPage {
     Pair<int, String>? topic,
     ({Object dynId, Object? repostDynId})? editConfig,
     VoidCallback? onSuccess,
-  }) => showModalBottomSheet(
+  }) => showPiliSheet(
+    ownsDrag: true,
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -147,7 +152,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                     return Row(
                       spacing: 10,
                       children: [
-                        TextButton(
+                        PiliButton.text(
                           style: TextButton.styleFrom(
                             overlayColor: hasTopic ? Colors.transparent : null,
                             splashFactory: hasTopic
@@ -221,7 +226,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               const SizedBox(height: 5),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: TextField(
+                child: PiliTextField(
                   controller: _titleEditCtr,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                   decoration: InputDecoration(
@@ -298,7 +303,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
               child: Material(
                 borderRadius: Style.mdRadius,
                 color: theme.colorScheme.secondaryContainer,
-                child: InkWell(
+                child: PiliPress(
                   borderRadius: Style.mdRadius,
                   onTap: () => onPickImageThrottle(() {
                     if (imageList.isNotEmpty && !enablePublish.value) {
@@ -329,7 +334,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
           child: SizedBox(
             width: 34,
             height: 34,
-            child: IconButton(
+            child: PiliIconButton(
               tooltip: '返回',
               style: ButtonStyle(
                 padding: const WidgetStatePropertyAll(EdgeInsets.zero),
@@ -355,7 +360,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         Align(
           alignment: Alignment.centerRight,
           child: Obx(
-            () => FilledButton.tonal(
+            () => PiliButton.tonal(
               onPressed: enablePublish.value ? onPublishThrottle : null,
               style: FilledButton.styleFrom(
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -377,13 +382,13 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
     final color = _isPrivate.value
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
-    return PopupMenuButton<bool>(
+    return PiliMenuButton<bool>(
       requestFocus: false,
       initialValue: _isPrivate.value,
       onSelected: _isPrivate.call,
       itemBuilder: (context) => List.generate(
         2,
-        (index) => PopupMenuItem<bool>(
+        (index) => PiliMenuItem<bool>(
           enabled: _publishTime.value != null && index == 1 ? false : true,
           value: index == 0 ? false : true,
           child: Row(
@@ -433,13 +438,13 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
     final color = _replyOption.value == ReplyOptionType.close
         ? theme.colorScheme.error
         : theme.colorScheme.secondary;
-    return PopupMenuButton<ReplyOptionType>(
+    return PiliMenuButton<ReplyOptionType>(
       requestFocus: false,
       initialValue: _replyOption.value,
       onSelected: (item) => _replyOption.value = item,
       itemBuilder: (context) => ReplyOptionType.values
           .map(
-            (item) => PopupMenuItem<ReplyOptionType>(
+            (item) => PiliMenuItem<ReplyOptionType>(
               value: item,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -486,7 +491,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
   }
 
   Widget get _buildPubTimeWidget => _publishTime.value == null
-      ? FilledButton.tonal(
+      ? PiliButton.tonal(
           style: FilledButton.styleFrom(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
@@ -545,7 +550,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
                 },
           child: const Text('定时发布'),
         )
-      : OutlinedButton.icon(
+      : PiliButton.outlinedIcon(
           style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
@@ -650,7 +655,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
         (e) => e.type == RichTextType.vote,
       );
       final voteInfo = await Navigator.of(context).push<VoteInfo>(
-        GetPageRoute(
+        PiliRoute(
           page: () => CreateVotePage(
             voteId: voteItem?.id == null ? null : int.parse(voteItem!.id!),
           ),
@@ -861,7 +866,7 @@ class _CreateDynPanelState extends CommonRichTextPubPageState<CreateDynPanel> {
 
   Future<void> _onReserve() async {
     final ReserveInfoData? reserveInfo = await Navigator.of(context).push(
-      GetPageRoute(
+      PiliRoute(
         page: () => CreateReservePage(sid: _reserveCard.value?.id),
       ),
     );

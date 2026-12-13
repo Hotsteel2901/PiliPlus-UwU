@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -60,7 +62,7 @@ class _RcmdPageState extends State<RcmdPage>
             right: kFloatingActionButtonMargin,
             bottom: 80 + kFloatingActionButtonMargin,
           ),
-          child: FloatingActionButton(
+          child: PiliFab(
             tooltip: '刷新',
             onPressed: controller.toTopAndRefresh,
             backgroundColor: colorScheme.secondaryContainer,
@@ -101,7 +103,7 @@ class _RcmdPageState extends State<RcmdPage>
                         onTap: () => controller
                           ..animateToTop()
                           ..onRefresh(),
-                        child: Card(
+                        child: PiliCard(
                           child: Container(
                             alignment: Alignment.center,
                             padding: const .symmetric(horizontal: 10),

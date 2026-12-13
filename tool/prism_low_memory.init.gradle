@@ -1,0 +1,33 @@
+/* Same ABI selected by --target-platform android-arm64. AGP still requests
+   every externalNativeBuild ABI in library plugins unless narrowed too. */
+gradle.beforeProject { project ->
+  if (project.name in ['jni','app']) {
+    ['com.android.library', 'com.android.application'].each { id ->
+      project.pluginManager.withPlugin(id) {
+        project.extensions.getByName("androidComponents").finalizeDsl { android ->
+          android.defaultConfig.ndk.abiFilters.clear()
+          android.defaultConfig.ndk.abiFilters.add("arm64-v8a")
+        }
+      }
+    }
+  }
+}
+/* Constrain only transitive Android plug-in buildscript classpaths to the
+   host project's own AGP/Kotlin DSL versions. Do not touch app dependencies. */
+gradle.beforeProject { project ->
+  if (project.projectDir.absolutePath.matches('.*[/][.]?pub-cache[/].*')) {
+    project.buildscript.configurations.configureEach { config ->
+      if (config.name == 'classpath') {
+        config.resolutionStrategy.eachDependency { details ->
+          def requested=details.requested
+          if (requested.group == 'com.android.tools.build' && requested.name == 'gradle') {
+            details.useVersion('9.1.0')
+          }
+          if (requested.group == 'org.jetbrains.kotlin' && requested.name == 'kotlin-gradle-plugin') {
+            details.useVersion('2.4.0')
+          }
+        }
+      }
+    }
+  }
+}

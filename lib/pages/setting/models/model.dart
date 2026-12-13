@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/pages/setting/widgets/normal_item.dart';
@@ -225,9 +228,9 @@ SettingsModel getBanWordModel({
     },
     onTap: (context, setState) {
       String editValue = banWord;
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           constraints: Style.dialogFixedConstraints,
           title: Text(title),
           content: Column(
@@ -235,7 +238,7 @@ SettingsModel getBanWordModel({
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text('使用|隔开，如：尝试|测试'),
-              TextFormField(
+              piliTextFormField(
                 autofocus: true,
                 initialValue: editValue,
                 textInputAction: TextInputAction.newline,
@@ -246,14 +249,14 @@ SettingsModel getBanWordModel({
             ],
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '取消',
                 style: TextStyle(color: ColorScheme.of(context).outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               child: const Text('保存'),
               onPressed: () {
                 Get.back();
@@ -301,7 +304,7 @@ SettingsModel getVideoFilterSelectModel({
           }
         : null,
     onTap: (context, setState) async {
-      var result = await showDialog<int>(
+      var result = await showPiliDialog<int>(
         context: context,
         builder: (context) => SelectDialog<int>(
           title: '选择$title${isFilter ? '（0即不过滤）' : ''}',
@@ -318,11 +321,11 @@ SettingsModel getVideoFilterSelectModel({
       if (result != null) {
         if (result == -1 && context.mounted) {
           String valueStr = '';
-          await showDialog(
+          await showPiliDialog(
             context: context,
-            builder: (context) => AlertDialog(
+            builder: (context) => PiliAlert(
               title: Text('自定义$title'),
-              content: TextField(
+              content: PiliTextField(
                 autofocus: true,
                 onChanged: (value) => valueStr = value,
                 keyboardType: TextInputType.number,
@@ -330,14 +333,14 @@ SettingsModel getVideoFilterSelectModel({
                 decoration: InputDecoration(suffixText: suffix),
               ),
               actions: [
-                TextButton(
+                PiliButton.text(
                   onPressed: Get.back,
                   child: Text(
                     '取消',
                     style: TextStyle(color: ColorScheme.of(context).outline),
                   ),
                 ),
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     try {
                       result = int.parse(valueStr);

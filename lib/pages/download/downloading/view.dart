@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -38,6 +40,7 @@ class _DownloadingPageState extends State<DownloadingPage>
       return popScope(
         canPop: !enableMultiSelect,
         onPopInvokedWithResult: (didPop, result) {
+          if (didPop) return;
           if (enableMultiSelect) {
             handleSelect();
           }
@@ -45,10 +48,10 @@ class _DownloadingPageState extends State<DownloadingPage>
         child: SimpleScaffold(
           appBar: MultiSelectAppBarWidget(
             ctr: this,
-            child: AppBar(
+            child: PiliAppBar(
               title: const Text('正在缓存'),
               actions: [
-                IconButton(
+                PiliIconButton(
                   tooltip: '多选',
                   onPressed: () {
                     if (enableMultiSelect) {

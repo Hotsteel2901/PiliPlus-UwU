@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/time_picker.dart';
 import 'package:PiliPlus/pages/dynamics_create_reserve/controller.dart';
@@ -41,14 +45,14 @@ class _CreateReservePageState extends State<CreateReservePage> {
     final padding = MediaQuery.viewPaddingOf(context);
     final divider = [
       const SizedBox(height: 10),
-      Divider(
+      PiliDivider(
         height: 1,
         color: theme.colorScheme.outline.withValues(alpha: 0.1),
       ),
       const SizedBox(height: 10),
     ];
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('添加直播预约')),
+      appBar: const PiliAppBar(title: Text('添加直播预约')),
       body: ListView(
         padding: EdgeInsets.only(
           top: 16,
@@ -65,17 +69,17 @@ class _CreateReservePageState extends State<CreateReservePage> {
                 child: Text('类型', style: _leadingStyle),
               ),
               Obx(
-                () => PopupMenuButton(
+                () => PiliMenuButton(
                   requestFocus: false,
                   initialValue: _controller.subType.value,
                   onSelected: _controller.subType.call,
                   itemBuilder: (context) {
                     return const [
-                      PopupMenuItem(
+                      PiliMenuItem(
                         value: 0,
                         child: Text('公开直播'),
                       ),
-                      PopupMenuItem(
+                      PiliMenuItem(
                         value: 1,
                         child: Text('大航海直播'),
                       ),
@@ -162,7 +166,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
           ...divider,
           const SizedBox(height: 25),
           Obx(() {
-            return FilledButton.tonal(
+            return PiliButton.tonal(
               onPressed: _controller.canCreate.value
                   ? _controller.onCreate
                   : null,
@@ -194,7 +198,7 @@ class _CreateReservePageState extends State<CreateReservePage> {
           ),
         ),
         Expanded(
-          child: TextFormField(
+          child: piliTextFormField(
             key: key,
             initialValue: initialValue,
             onChanged: onChanged,

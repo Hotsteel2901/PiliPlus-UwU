@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -16,9 +18,10 @@ class PgcCardVMemberPgc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return PiliCard(
       shape: const RoundedRectangleBorder(borderRadius: Style.mdRadius),
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         borderRadius: Style.mdRadius,
         onTap: () => PageUtils.viewPgc(seasonId: item.param),
         onLongPress: onLongPress,

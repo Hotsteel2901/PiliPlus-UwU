@@ -1,6 +1,7 @@
 import 'dart:async' show Timer;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/flutter/vertical_slider.dart';
 import 'package:PiliPlus/pages/audio/controller.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
@@ -70,7 +71,7 @@ class _VolumeButtonState extends State<VolumeButton> {
         overlayChildBuilder: _overlayChildBuilder,
         child: Obx(() {
           final volume = widget.controller.desktopVolume.value;
-          return InkWell(
+          return PiliPress(
             onTapUp: _onTapUp,
             customBorder: const CircleBorder(),
             child: Padding(

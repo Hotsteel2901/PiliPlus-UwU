@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/pages/live_room/controller.dart';
@@ -128,14 +129,14 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
               onTap: () => showSetDanmaku(isLive: true),
             ),
             Obx(
-              () => PopupMenuButton<VideoFitType>(
+              () => PiliMenuButton<VideoFitType>(
                 tooltip: '画面比例',
                 initialValue: plPlayerController.videoFit.value,
                 color: Colors.black.withValues(alpha: 0.8),
                 itemBuilder: (context) {
                   return VideoFitType.values
                       .map(
-                        (boxFit) => PopupMenuItem<VideoFitType>(
+                        (boxFit) => PiliMenuItem<VideoFitType>(
                           height: 35,
                           padding: const EdgeInsets.only(left: 30),
                           value: boxFit,
@@ -167,7 +168,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                 if (quality == null) {
                   return const SizedBox.shrink();
                 }
-                return PopupMenuButton<LiveQuality>(
+                return PiliMenuButton<LiveQuality>(
                   tooltip: '画质',
                   padding: .zero,
                   initialValue: quality,
@@ -176,7 +177,7 @@ class _BottomControlState extends State<BottomControl> with HeaderMixin {
                   itemBuilder: (context) {
                     return liveRoomCtr.acceptQnList
                         .map(
-                          (e) => PopupMenuItem<LiveQuality>(
+                          (e) => PiliMenuItem<LiveQuality>(
                             height: 35,
                             padding: const EdgeInsets.only(left: 30),
                             value: e,

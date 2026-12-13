@@ -1,5 +1,8 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/login.dart';
@@ -16,6 +19,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class _SettingsModel {
   final SettingType type;
@@ -108,7 +112,7 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: _isPortrait ? const Text('设置') : Text(_type.title),
       ),
       body: ViewSafeArea(
@@ -149,7 +153,7 @@ class _SettingPageState extends State<SettingPage> {
 
   void _toPage(SettingType type) {
     if (_isPortrait) {
-      Get.to(
+      PiliRoute.open(
         () => switch (type) {
           .webdavSetting => const WebDavSettingPage(),
           .about => const AboutPage(),
@@ -162,56 +166,80 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
-  Color? _getTileColor(ThemeData theme, SettingType type) {
-    if (_isPortrait) {
-      return null;
-    } else {
-      return type == _type ? theme.colorScheme.onInverseSurface : null;
-    }
-  }
-
   Widget _buildList(ThemeData theme) {
+    final colors = prism.Theme.of(context).colorScheme;
     final padding = MediaQuery.viewPaddingOf(context);
-    TextStyle titleStyle = theme.textTheme.titleMedium!;
-    TextStyle subTitleStyle = theme.textTheme.labelMedium!.copyWith(
-      color: theme.colorScheme.outline,
-    );
+    Widget row(_SettingsModel item) {
+      final selected = !_isPortrait && _type == item.type;
+      return prism.DecorationListItem(
+        isSelected: selected,
+        onPressed: () => _toPage(item.type),
+        leading: prism.Surface(
+          color: selected
+              ? colors.primaryContainer
+              : colors.surfaceContainerHigh,
+          shape: prism.AppShape.md,
+          child: SizedBox.square(
+            dimension: 36,
+            child: IconTheme.merge(
+              data: IconThemeData(
+                size: 20,
+                color: selected
+                    ? colors.onPrimaryContainer
+                    : colors.onSurfaceVariant,
+              ),
+              child: Center(child: item.icon),
+            ),
+          ),
+        ),
+        title: Text(
+          item.type.title,
+          style: selected
+              ? TextStyle(color: colors.primary, fontWeight: FontWeight.w600)
+              : null,
+        ),
+        subtitle: item.subtitle == null ? null : Text(item.subtitle!),
+        trailing: selected
+            ? Icon(Icons.check_rounded, size: 18, color: colors.primary)
+            : const Icon(Icons.chevron_right_rounded, size: 18),
+      );
+    }
+
     return ListView(
-      padding: EdgeInsets.only(bottom: padding.bottom + 100),
+      padding: EdgeInsets.fromLTRB(12, 8, 12, padding.bottom + 56),
       children: [
         _buildSearchItem(theme),
-        ..._items
-            .take(_items.length - 1)
-            .map(
-              (item) => ListTile(
-                tileColor: _getTileColor(theme, item.type),
-                onTap: () => _toPage(item.type),
-                leading: item.icon,
-                title: Text(item.type.title, style: titleStyle),
-                subtitle: item.subtitle == null
-                    ? null
-                    : Text(item.subtitle!, style: subTitleStyle),
-              ),
-            ),
-        ListTile(
-          onTap: () => LoginPageController.switchAccountDialog(context),
-          leading: const Icon(Icons.switch_account_outlined),
-          title: Text('切换账号', style: titleStyle),
+        prism.generateSection(
+          title: '账号与推荐',
+          items: _items.take(2).map(row),
+        ),
+        prism.generateSection(
+          title: '播放与互动',
+          items: _items.skip(2).take(5).map(row),
+        ),
+        prism.generateSection(
+          title: '界面与数据',
+          items: _items.skip(7).take(3).map(row),
         ),
         Obx(
-          () => _noAccount.value
-              ? const SizedBox.shrink()
-              : ListTile(
-                  leading: const Icon(Icons.logout_outlined),
-                  onTap: () => _logoutDialog(context),
-                  title: Text('退出登录', style: titleStyle),
+          () => prism.generateSection(
+            title: '账号操作与关于',
+            items: [
+              prism.DecorationListItem(
+                onPressed: () =>
+                    LoginPageController.switchAccountDialog(context),
+                leading: const Icon(Icons.switch_account_outlined),
+                title: const Text('切换账号'),
+              ),
+              if (!_noAccount.value)
+                prism.DecorationListItem(
+                  leading: Icon(Icons.logout_outlined, color: colors.error),
+                  onPressed: () => _logoutDialog(context),
+                  title: Text('退出登录', style: TextStyle(color: colors.error)),
                 ),
-        ),
-        ListTile(
-          tileColor: _getTileColor(theme, _items.last.type),
-          onTap: () => _toPage(_items.last.type),
-          leading: _items.last.icon,
-          title: Text(_items.last.type.title, style: titleStyle),
+              row(_items.last),
+            ],
+          ),
         ),
       ],
     );
@@ -233,7 +261,7 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Future<void> _logoutDialog(BuildContext context) async {
-    final result = await showDialog<Set<LoginAccount>>(
+    final result = await showPiliDialog<Set<LoginAccount>>(
       context: context,
       builder: (context) => MultiSelectDialog<LoginAccount>(
         title: '选择要登出的账号uid',
@@ -245,23 +273,23 @@ class _SettingPageState extends State<SettingPage> {
     );
     if (!context.mounted || result == null || result.isEmpty) return;
 
-    showDialog(
+    showPiliDialog(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return PiliAlert(
           title: const Text('提示'),
           content: Text(
             "确认要退出以下账号登录吗\n\n${result.map((i) => i.mid).join('\n')}",
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '点错了',
                 style: TextStyle(color: theme.colorScheme.outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 Get.back();
                 _removeAccounts(result);
@@ -271,7 +299,7 @@ class _SettingPageState extends State<SettingPage> {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () async {
                 SmartDialog.showLoading();
                 final res = await Future.wait(result.map(_logoutWrapper));
@@ -299,19 +327,17 @@ class _SettingPageState extends State<SettingPage> {
   }
 
   Widget _buildSearchItem(ThemeData theme) => Padding(
-    padding: const EdgeInsets.only(
-      left: 16,
-      right: 16,
-      bottom: 8,
-    ),
-    child: Material(
-      color: theme.colorScheme.onInverseSurface,
-      borderRadius: const BorderRadius.all(Radius.circular(50)),
-      child: InkWell(
+    padding: const EdgeInsets.only(bottom: 4),
+    child: prism.Surface(
+      shape: prism.AppShape.all(24),
+      color: prism.SurfaceLevel.card.colorOf(
+        prism.Theme.of(context).colorScheme,
+      ),
+      child: PiliPress(
         onTap: () => Get.toNamed('/settingsSearch'),
         borderRadius: const BorderRadius.all(Radius.circular(50)),
         child: const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
+          padding: EdgeInsets.symmetric(vertical: 14),
           child: Center(
             child: Row(
               mainAxisSize: MainAxisSize.min,

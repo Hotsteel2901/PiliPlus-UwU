@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -122,7 +125,7 @@ Widget _replyItemLayout({
       mainAxisSize: MainAxisSize.min,
       children: [
         child,
-        Divider(
+        PiliDivider(
           indent: 55,
           endIndent: 15,
           height: 0.3,
@@ -134,7 +137,7 @@ Widget _replyItemLayout({
 
   return Material(
     type: MaterialType.transparency,
-    child: InkWell(
+    child: PiliPress(
       onTap: onTap,
       onLongPress: onLongPress,
       onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
@@ -273,7 +276,7 @@ Widget _replyTextButton({
 }) {
   return SizedBox(
     height: 32,
-    child: TextButton(
+    child: PiliButton.text(
       style: _replyTextButtonStyle,
       onPressed: onPressed,
       child: icon == null
@@ -298,7 +301,7 @@ Widget _replyTranslateButton({
 }) {
   return SizedBox(
     height: 32,
-    child: TextButton(
+    child: PiliButton.text(
       style: _replyTextButtonStyle,
       onPressed: onPressed,
       child: Row(
@@ -376,7 +379,7 @@ Widget _morePanelLayout({
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        InkWell(
+        PiliPress(
           onTap: Get.back,
           borderRadius: Style.bottomSheetRadius,
           child: SizedBox(
@@ -447,7 +450,7 @@ class ReplyItemGrpc extends StatelessWidget {
   static bool enableWordRe = Pref.enableWordRe;
   static int? replyLengthLimit = Pref.replyLengthLimit;
 
-  void _showMore(BuildContext context) => showModalBottomSheet(
+  void _showMore(BuildContext context) => showPiliSheet(
     context: context,
     useSafeArea: true,
     isScrollControlled: true,
@@ -882,7 +885,7 @@ class ReplyItemGrpc extends StatelessWidget {
   }) {
     final (padding, borderRadius) = _subReplyDecoration(index, length);
 
-    void showMore() => showModalBottomSheet(
+    void showMore() => showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
@@ -897,7 +900,7 @@ class ReplyItemGrpc extends StatelessWidget {
       ),
     );
 
-    return InkWell(
+    return PiliPress(
       borderRadius: borderRadius,
       onTap: () => replyReply?.call(replyItem, childReply.id.toInt()),
       onLongPress: showMore,
@@ -961,7 +964,7 @@ class ReplyItemGrpc extends StatelessWidget {
     required int length,
   }) {
     final isSingle = length == 1;
-    return InkWell(
+    return PiliPress(
       onTap: () => replyReply?.call(replyItem, null),
       borderRadius: isSingle
           ? const .all(.circular(6))
@@ -1280,7 +1283,7 @@ class ReplyItemGrpc extends StatelessWidget {
       context: context,
       items: [
         if (kDebugMode && GStorage.reply != null) ...[
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               GStorage.reply!.put(
@@ -1297,7 +1300,7 @@ class ReplyItemGrpc extends StatelessWidget {
               style: style.copyWith(color: colorScheme.primary),
             ),
           ),
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               onDelete?.call();
@@ -1308,7 +1311,7 @@ class ReplyItemGrpc extends StatelessWidget {
               style: style.copyWith(color: colorScheme.primary),
             ),
           ),
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               final oid = item.oid.toInt();
@@ -1329,14 +1332,14 @@ class ReplyItemGrpc extends StatelessWidget {
           ),
         ],
         if (ownerMid == upMid || ownerMid == item.member.mid)
-          ListTile(
+          PiliListTile(
             onTap: () async {
               Get.back();
-              bool? isDelete = await showDialog<bool>(
+              bool? isDelete = await showPiliDialog<bool>(
                 context: context,
                 builder: (context) {
                   final colorScheme = ColorScheme.of(context);
-                  return AlertDialog(
+                  return PiliAlert(
                     title: const Text('删除评论'),
                     content: Text.rich(
                       TextSpan(
@@ -1354,14 +1357,14 @@ class ReplyItemGrpc extends StatelessWidget {
                       ),
                     ),
                     actions: [
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () => Get.back(result: false),
                         child: Text(
                           '取消',
                           style: TextStyle(color: colorScheme.outline),
                         ),
                       ),
-                      TextButton(
+                      PiliButton.text(
                         onPressed: () => Get.back(result: true),
                         child: const Text('确定'),
                       ),
@@ -1391,7 +1394,7 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text('删除', style: style.copyWith(color: errorColor)),
           ),
         if (ownerMid.isZero)
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               Pref.setBlackMid(item.mid.toInt());
@@ -1407,7 +1410,7 @@ class ReplyItemGrpc extends StatelessWidget {
             ),
           )
         else
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
 
@@ -1443,7 +1446,7 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text('举报', style: style.copyWith(color: errorColor)),
           ),
         if (replyLevel == 1 && !isSubReply && ownerMid == upMid)
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               onToggleTop?.call(item);
@@ -1455,7 +1458,7 @@ class ReplyItemGrpc extends StatelessWidget {
               style: style,
             ),
           ),
-        ListTile(
+        PiliListTile(
           onTap: () {
             Get.back();
             Utils.copyText(message);
@@ -1464,7 +1467,7 @@ class ReplyItemGrpc extends StatelessWidget {
           leading: const Icon(Icons.copy_all_outlined, size: 19),
           title: Text('复制全部', style: style),
         ),
-        ListTile(
+        PiliListTile(
           onTap: () {
             Get.back();
             showReplyCopyDialog(context, message, item.content.emotes);
@@ -1473,7 +1476,7 @@ class ReplyItemGrpc extends StatelessWidget {
           leading: const Icon(Icons.copy_outlined, size: 19),
           title: Text('自由复制', style: style),
         ),
-        ListTile(
+        PiliListTile(
           onTap: () {
             Get.back();
             SavePanel.toSavePanel(upMid: upMid, item: item);
@@ -1483,7 +1486,7 @@ class ReplyItemGrpc extends StatelessWidget {
           title: Text('保存评论', style: style),
         ),
         if (getReplyChain != null && item.id != item.root)
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               SavePanel.toSavePanel(upMid: upMid, item: getReplyChain!());
@@ -1493,7 +1496,7 @@ class ReplyItemGrpc extends StatelessWidget {
             title: Text('保存评论链', style: style),
           ),
         if (kDebugMode || item.mid == ownerMid)
-          ListTile(
+          PiliListTile(
             onTap: () {
               Get.back();
               onCheckReply?.call(item);

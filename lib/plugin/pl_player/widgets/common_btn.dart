@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ComBtn extends StatelessWidget {
@@ -34,7 +35,7 @@ class ComBtn extends StatelessWidget {
       ),
     );
     if (tooltip != null) {
-      return Tooltip(message: tooltip, child: child);
+      return PiliHint(message: tooltip, child: child);
     }
     return child;
   }

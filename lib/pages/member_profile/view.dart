@@ -2,6 +2,10 @@ import 'dart:async';
 import 'dart:io' show File;
 
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -70,7 +74,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('账号资料')),
+      appBar: const PiliAppBar(title: Text('账号资料')),
       body: _buildBody(),
     );
   }
@@ -120,12 +124,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Widget _buildBody() {
-    late final divider = Divider(
+    late final divider = PiliDivider(
       height: 1,
       color: theme.dividerColor.withValues(alpha: 0.1),
     );
 
-    late final divider1 = Divider(
+    late final divider1 = PiliDivider(
       thickness: 16,
       color: theme.dividerColor.withValues(alpha: 0.1),
     );
@@ -175,7 +179,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           _item(
             title: '性别',
             text: _sex(response.sex!),
-            onTap: () => showDialog(
+            onTap: () => showPiliDialog(
               context: context,
               builder: (context_) => _sexDialog(response.sex!),
             ),
@@ -241,7 +245,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Widget _sexDialog(int current) {
-    return SimpleDialog(
+    return PiliChoices(
       clipBehavior: Clip.hardEdge,
       contentPadding: const EdgeInsets.symmetric(vertical: 12),
       children: [
@@ -257,7 +261,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     int current,
     String text,
   ) {
-    return ListTile(
+    return PiliListTile(
       dense: true,
       enabled: current != sex,
       title: Padding(
@@ -282,13 +286,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }) {
     _textController.text = text;
     final lines = type == ProfileType.uname ? 1 : 4;
-    showDialog(
+    showPiliDialog(
       context: context,
       builder: (BuildContext context) {
         final theme = Theme.of(context);
-        return AlertDialog(
+        return PiliAlert(
           title: Text('修改$title'),
-          content: TextField(
+          content: PiliTextField(
             controller: _textController,
             minLines: lines,
             maxLines: lines,
@@ -311,14 +315,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
             ),
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '取消',
                 style: TextStyle(color: theme.colorScheme.outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 if (_textController.text == text) {
                   SmartDialog.showToast('与原$title相同');
@@ -423,7 +427,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     GestureTapCallback? onTap,
     bool needIcon = true,
   }) {
-    return ListTile(
+    return PiliListTile(
       onTap: onTap,
       dense: title != '头像',
       leading: Text(

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -29,33 +31,34 @@ class MemberCoinLikeItem extends StatelessWidget {
       cover: item.cover,
       aid: item.param,
     );
-    return Card(
-      child: InkWell(
-        onTap: () async {
-          if (item.isPgc == true) {
-            if (item.uri?.isNotEmpty == true) {
-              PageUtils.viewPgcFromUri(item.uri!);
-            }
-            return;
+    return VideoPress(
+      identity: item,
+      onTap: () async {
+        if (item.isPgc == true) {
+          if (item.uri?.isNotEmpty == true) {
+            PageUtils.viewPgcFromUri(item.uri!);
           }
+          return;
+        }
 
-          if (item.param != null) {
-            final res = await SearchHttp.ab2cWithDimension(aid: item.param);
-            final cid = res?.cid;
-            if (cid != null) {
-              PageUtils.toVideoPage(
-                aid: int.parse(item.param!),
-                cid: cid,
-                cover: item.cover,
-                title: item.title,
-                dimension: res!.dimension,
-              );
-            }
+        if (item.param != null) {
+          final res = await SearchHttp.ab2cWithDimension(aid: item.param);
+          final cid = res?.cid;
+          if (cid != null) {
+            PageUtils.toVideoPage(
+              aid: int.parse(item.param!),
+              cid: cid,
+              cover: item.cover,
+              title: item.title,
+              dimension: res!.dimension,
+            );
           }
-        },
-        onLongPress: onLongPress,
-        onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-        borderRadius: const .all(.circular(12)),
+        }
+      },
+      onLongPress: onLongPress,
+      onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
+      borderRadius: const .all(.circular(12)),
+      child: PiliCard(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

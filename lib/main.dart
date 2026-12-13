@@ -2,6 +2,11 @@ import 'dart:io';
 
 import 'package:PiliPlus/build_config.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/frame_probe.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/notices.dart';
+import 'package:PiliPlus/common/prism/overlay.dart';
 import 'package:PiliPlus/common/widgets/back_detector.dart';
 import 'package:PiliPlus/common/widgets/custom_toast.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
@@ -93,6 +98,8 @@ Future<void> _initAppPath() async {
 
 void main() async {
   ScaledWidgetsFlutterBinding.ensureInitialized();
+  registerPrismNotices();
+  attachPiliFrameProbe();
   MediaKit.ensureInitialized();
   await _initAppPath();
   try {
@@ -235,27 +242,24 @@ KeyEventResult _onKeyEvent(KeyEvent event) {
 }
 
 void _onBack() {
-  if (SmartDialog.checkExist()) {
-    SmartDialog.dismiss();
+  if (SmartDialog.checkExist() || SmartDialog.config.notify.isExist) {
+    ScaledWidgetsFlutterBinding.instance.dispatchOverlayBack();
     return;
   }
 
-  final route = Get.routing.route;
-  if (route is GetPageRoute) {
-    if (route.popDisposition == .doNotPop) {
-      route.onPopInvokedWithResult(false, null);
-      return;
-    }
-  }
-
-  final navigator = Get.key.currentState!;
-  if (navigator.canPop()) {
-    navigator.pop();
-  }
+  Get.key.currentState?.maybePop();
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
+  static final _back = PiliBackObserver(
+    overlayIsOpen: () =>
+        SmartDialog.checkExist() || SmartDialog.config.notify.isExist,
+    // Use the same normal / block / ignore handling as legacy Android back.
+    onOverlayBack: () =>
+        ScaledWidgetsFlutterBinding.instance.dispatchOverlayBack(),
+  );
 
   static ColorScheme? _light, _dark;
 
@@ -298,22 +302,27 @@ class MyApp extends StatelessWidget {
       theme: light,
       darkTheme: dark,
       themeMode: ThemeUtils.themeMode = Pref.themeMode,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: const [
+        ...GlobalMaterialLocalizations.delegates,
+        PiliUiDelegate(),
+      ],
       locale: const Locale("zh", "CN"),
       fallbackLocale: const Locale("zh", "CN"),
       supportedLocales: const [Locale("zh", "CN"), Locale("en", "US")],
       initialRoute: '/',
-      getPages: Routes.getPages,
+      onInit: () => Get.addPages(Routes.getPages),
+      onGenerateRoute: PiliRoute.generate,
       defaultTransition: Pref.pageTransition,
       builder: FlutterSmartDialog.init(
         toastBuilder: CustomToast.new,
-        loadingBuilder: LoadingWidget.new,
-        notifyStyle: const FlutterSmartNotifyStyle(
-          warningBuilder: NotifyWarning.new,
+        loadingBuilder: (msg) => PiliBackOverlay(child: LoadingWidget(msg)),
+        notifyStyle: FlutterSmartNotifyStyle(
+          warningBuilder: (msg) => PiliBackOverlay(child: NotifyWarning(msg)),
         ),
         builder: _builder,
       ),
       navigatorObservers: [
+        _back,
         routeObserver,
         FlutterSmartDialog.observer,
       ],
@@ -326,7 +335,9 @@ class MyApp extends StatelessWidget {
   static Widget _builder(BuildContext context, Widget? child) {
     final uiScale = Pref.uiScale;
     final mediaQuery = MediaQuery.of(context);
-    final textScaler = TextScaler.linear(Pref.defaultTextScale);
+    final textScaler = Pref.defaultTextScale == 1.0
+        ? mediaQuery.textScaler
+        : TextScaler.linear(Pref.defaultTextScale);
     if (uiScale != 1.0) {
       child = MediaQuery(
         data: mediaQuery.copyWith(
@@ -337,7 +348,7 @@ class MyApp extends StatelessWidget {
           viewPadding: tmpPadding ?? mediaQuery.viewPadding / uiScale,
           devicePixelRatio: mediaQuery.devicePixelRatio * uiScale,
         ),
-        child: child!,
+        child: PiliPrismHost(observer: _back, child: child!),
       );
     } else {
       child = MediaQuery(
@@ -346,7 +357,7 @@ class MyApp extends StatelessWidget {
           padding: tmpPadding,
           viewPadding: tmpPadding,
         ),
-        child: child!,
+        child: PiliPrismHost(observer: _back, child: child!),
       );
     }
     if (PlatformUtils.isDesktop) {

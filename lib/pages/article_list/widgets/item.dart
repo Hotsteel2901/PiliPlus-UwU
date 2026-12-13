@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -19,7 +20,7 @@ class ArticleListItem extends StatelessWidget {
     final theme = Theme.of(context);
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           final dynIdStr = item.dynIdStr;
           ArticlePage.toArticlePage(

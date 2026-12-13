@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -131,7 +134,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               ),
               SelectionContainer.disabled(
                 child: SliverToBoxAdapter(
-                  child: Divider(
+                  child: PiliDivider(
                     thickness: 8,
                     color: theme.dividerColor.withValues(alpha: 0.05),
                   ),
@@ -313,7 +316,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
         child: Material(
           borderRadius: Style.borderRadius6,
           color: colorScheme.onInverseSurface,
-          child: InkWell(
+          child: PiliPress(
             borderRadius: Style.borderRadius6,
             onTap: tribee.jumpUrl == null
                 ? null
@@ -353,7 +356,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
     );
   }
 
-  PreferredSizeWidget _buildAppBar() => AppBar(
+  PreferredSizeWidget _buildAppBar() => PiliAppBar(
     title: Obx(() {
       if (controller.isLoaded.value && controller.showTitle.value) {
         return Text(controller.summary.title!);
@@ -363,15 +366,15 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
     actions: [
       const SizedBox(width: 4),
       if (!isPortrait) ratioWidget(maxWidth),
-      IconButton(
+      PiliIconButton(
         tooltip: '浏览器打开',
         onPressed: () => PageUtils.inAppWebview(controller.url),
         icon: const Icon(Icons.open_in_browser_outlined, size: 19),
       ),
-      PopupMenuButton(
+      PiliMenuButton(
         icon: const Icon(Icons.more_vert, size: 19),
         itemBuilder: (BuildContext context) => <PopupMenuEntry>[
-          PopupMenuItem(
+          PiliMenuItem(
             onTap: () => ShareUtils.shareText(controller.url),
             child: const Row(
               spacing: 10,
@@ -382,7 +385,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               ],
             ),
           ),
-          PopupMenuItem(
+          PiliMenuItem(
             onTap: () => Utils.copyText(controller.url),
             child: const Row(
               spacing: 10,
@@ -396,7 +399,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
           if (controller.commentType == 12 &&
               controller.stats.value != null &&
               controller.opusData?.modules.moduleBlocked == null)
-            PopupMenuItem(
+            PiliMenuItem(
               onTap: () async {
                 final summary = controller.summary;
                 try {
@@ -487,7 +490,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
             count = text;
           }
           final color = status ? primary : outline;
-          return TextButton.icon(
+          return PiliButton.textIcon(
             style: btnStyle,
             onPressed: onPressed,
             label: Text(count, style: TextStyle(color: color)),
@@ -529,7 +532,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
                               return;
                             }
                             final summary = controller.summary;
-                            showModalBottomSheet(
+                            showPiliSheet(
                               context: context,
                               isScrollControlled: true,
                               useSafeArea: true,

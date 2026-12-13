@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -16,20 +18,20 @@ class HistoryBaseController extends GetxController {
 
   // 清空观看历史
   void onClearHistory(BuildContext context, VoidCallback onSuccess) {
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: const Text('提示'),
         content: const Text('啊叻？你要清空历史记录功能吗？'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               Get.back();
               SmartDialog.showLoading(msg: '请求中');
@@ -52,20 +54,20 @@ class HistoryBaseController extends GetxController {
   // 暂停观看历史
   void onPauseHistory(BuildContext context) {
     final pauseStatus = !this.pauseStatus.value;
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: const Text('提示'),
         content: Text(pauseStatus ? '啊叻？你要暂停历史记录功能吗？' : '啊叻？要恢复历史记录功能吗？'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               SmartDialog.showLoading(msg: '请求中');
               final res = await UserHttp.pauseHistory(

@@ -2,6 +2,10 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/toolbar_icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart'
@@ -108,7 +112,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
         ),
       ),
     );
-    return darkVideoPage ? Theme(data: theme, child: child) : child;
+    return darkVideoPage ? PiliLocalTheme(data: theme, child: child) : child;
   }
 
   @override
@@ -156,7 +160,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
           style: theme.textTheme.bodyLarge,
         ),
       ),
-      Divider(
+      PiliDivider(
         height: 1,
         color: theme.dividerColor.withValues(alpha: 0.1),
       ),
@@ -199,7 +203,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
             ),
             const Spacer(),
             Obx(
-              () => FilledButton.tonal(
+              () => PiliButton.tonal(
                 onPressed: enablePublish.value ? onPublishThrottle : null,
                 style: FilledButton.styleFrom(
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -280,7 +284,7 @@ class _ReplyPageState extends CommonRichTextPubPageState<ReplyPage> {
         children: [
           item(
             onTap: () async {
-              final ({String title, String url})? res = await Get.to(
+              final ({String title, String url})? res = await PiliRoute.open(
                 ReplySearchPage(type: widget.replyType, oid: widget.oid),
               );
               if (res != null) {

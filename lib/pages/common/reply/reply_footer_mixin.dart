@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show FoldCard;
@@ -30,7 +31,7 @@ mixin ReplyFooterMixin<T extends StatefulWidget, R> on State<T> {
       margin: .only(bottom: padding.bottom),
       child: Material(
         type: .transparency,
-        child: InkWell(
+        child: PiliPress(
           onTap: controller.loadFoldList,
           child: SizedBox(
             width: .infinity,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/models/common/video/source_type.dart';
 import 'package:PiliPlus/models_new/later/data.dart';
 import 'package:PiliPlus/models_new/later/list.dart';
@@ -37,7 +38,7 @@ class _LaterSearchPageState
       color: ColorScheme.of(context).onSurfaceVariant,
     );
     return [
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<LaterItemModel>(
           context: context,
@@ -48,7 +49,7 @@ class _LaterSearchPageState
         ),
         child: Text('复制', style: textStyle),
       ),
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<LaterItemModel>(
           context: context,

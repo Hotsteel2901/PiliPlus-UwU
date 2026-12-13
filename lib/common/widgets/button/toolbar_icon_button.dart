@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ToolbarIconButton extends StatelessWidget {
@@ -20,7 +21,7 @@ class ToolbarIconButton extends StatelessWidget {
     return SizedBox(
       width: 36,
       height: 36,
-      child: IconButton(
+      child: PiliIconButton(
         tooltip: tooltip,
         onPressed: onPressed,
         icon: icon,

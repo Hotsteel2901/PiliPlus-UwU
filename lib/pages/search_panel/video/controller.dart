@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/search/video_search_type.dart';
 import 'package:PiliPlus/models/search/result.dart';
@@ -85,7 +86,7 @@ class SearchVideoController
   bool customPubEndDate = false;
 
   void onShowFilterDialog(BuildContext context) {
-    showModalBottomSheet(
+    showPiliSheet(
       context: context,
       useSafeArea: true,
       isScrollControlled: true,

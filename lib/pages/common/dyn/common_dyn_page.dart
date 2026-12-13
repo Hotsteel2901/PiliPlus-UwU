@@ -1,3 +1,8 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -162,7 +167,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
                 );
               },
             ),
-            TextButton.icon(
+            PiliButton.textIcon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
               icon: Icon(Icons.sort, size: 16, color: secondary),
@@ -292,7 +297,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
       );
       if (showBackBtn) {
         return SimpleScaffold(
-          appBar: AppBar(
+          appBar: PiliAppBar(
             title: const Text('评论详情'),
             shape: Border(
               bottom: BorderSide(
@@ -318,16 +323,16 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
       }
     }
 
-    Get.to(
+    PiliRoute.open(
       replyReplyPage,
       routeName: 'dynamicDetail-Copy',
       arguments: arguments,
     );
   }
 
-  Widget ratioWidget(double maxWidth) => IconButton(
+  Widget ratioWidget(double maxWidth) => PiliIconButton(
     tooltip: '页面比例调节',
-    onPressed: () => showDialog(
+    onPressed: () => showPiliDialog(
       context: context,
       builder: (context) => Align(
         alignment: Alignment.topRight,
@@ -336,7 +341,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
           width: maxWidth / 4,
           height: 32,
           child: Builder(
-            builder: (context) => Slider(
+            builder: (context) => PiliSlider(
               min: 1,
               max: 100,
               value: controller.ratio.first,
@@ -376,7 +381,7 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
     child: replyButton,
   );
 
-  Widget get replyButton => FloatingActionButton(
+  Widget get replyButton => PiliFab(
     heroTag: null,
     onPressed: () {
       try {

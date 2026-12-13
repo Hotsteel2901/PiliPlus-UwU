@@ -3,6 +3,12 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -270,7 +276,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         child: child,
       );
     }
-    return Theme(data: pageTheme, child: child);
+    return PiliLocalTheme(data: pageTheme, child: child);
   }
 
   Widget videoPlayerPanel(
@@ -288,12 +294,15 @@ class _LiveRoomPageState extends State<LiveRoomPage>
       liveController.fsSC.value = null;
     }
     liveController.isFullScreen = isFullScreen;
+    final route = ModalRoute.of(context);
+    final flight = route is PiliRoute && !isPipMode ? route.flight : null;
     Widget player = Obx(
       key: playerKey,
       () {
         if (liveController.isLoaded.value && plPlayerController.isLive) {
           final roomInfoH5 = liveController.roomInfoH5.value;
           return PLVideoPlayer(
+            openingFlight: flight,
             maxWidth: width,
             maxHeight: height,
             fill: fill,
@@ -340,7 +349,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
             Positioned(
               top: 50,
               right: 0,
-              child: TextButton(
+              child: PiliButton.text(
                 onPressed: () {
                   final item = SuperChatItem.random;
                   liveController
@@ -353,7 +362,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
             Positioned(
               right: 0,
               top: 90,
-              child: TextButton(
+              child: PiliButton.text(
                 onPressed: () {
                   liveController.fsSC.value = null;
                 },
@@ -417,10 +426,31 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         ],
       );
     }
-    return popScope(
-      canPop: !isFullScreen && !plPlayerController.isDesktopPip,
-      onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
-      child: player,
+    final contents = flight == null
+        ? player
+        : Stack(
+            key: flight.target,
+            fit: StackFit.passthrough,
+            children: [
+              Positioned.fill(
+                child: Obx(
+                  () => liveController.isLoaded.value
+                      ? const SizedBox.shrink()
+                      : PlayerPoster(flight: flight, firstFrame: null),
+                ),
+              ),
+              player,
+            ],
+          );
+    return Obx(
+      () => popScope(
+        canPop:
+            !plPlayerController.controlsLock.value &&
+            !isFullScreen &&
+            !plPlayerController.isDesktopPip,
+        onPopInvokedWithResult: plPlayerController.onPopInvokedWithResult,
+        child: contents,
+      ),
     );
   }
 
@@ -570,7 +600,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
     if (liveController.ruid case final ruid?) {
       _onPushPopupRoute();
       final heightFactor = PlatformUtils.isMobile && !isPortrait ? 1.0 : 0.7;
-      showModalBottomSheet(
+      showPiliSheet(
         context: context,
         useSafeArea: true,
         clipBehavior: .hardEdge,
@@ -589,7 +619,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
   }
 
   PreferredSizeWidget _buildAppBar(bool isFullScreen) {
-    return AppBar(
+    return PiliAppBar(
       primary: !plPlayerController.removeSafeArea,
       toolbarHeight: isFullScreen ? 0 : null,
       backgroundColor: Colors.transparent,
@@ -661,14 +691,14 @@ class _LiveRoomPageState extends State<LiveRoomPage>
         //   onPressed: liveController.queryLiveUrl,
         //   icon: const Icon(Icons.refresh, size: 20),
         // ),
-        PopupMenuButton(
+        PiliMenuButton(
           icon: const Icon(Icons.more_vert, size: 20),
           itemBuilder: (BuildContext context) {
             final liveUrl =
                 'https://live.bilibili.com/${liveController.roomId}';
             return [
               if (kDebugMode || liveController.isMainLogin)
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () => Get.key.currentState!.push(
                     PublishRoute(
                       transitionDuration: const Duration(milliseconds: 120),
@@ -697,7 +727,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     ],
                   ),
                 ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () => Utils.copyText(liveUrl),
                 child: const Row(
                   spacing: 10,
@@ -709,7 +739,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                 ),
               ),
               if (PlatformUtils.isMobile)
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () => ShareUtils.shareText(liveUrl),
                   child: const Row(
                     spacing: 10,
@@ -720,7 +750,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     ],
                   ),
                 ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () => PageUtils.inAppWebview(liveUrl, off: true),
                 child: const Row(
                   spacing: 10,
@@ -732,7 +762,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                 ),
               ),
               if (liveController.roomInfoH5.value != null)
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () {
                     try {
                       RoomInfoH5Data roomInfo =
@@ -876,7 +906,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                     return SizedBox(
                       width: 34,
                       height: 34,
-                      child: IconButton(
+                      child: PiliIconButton(
                         style: IconButton.styleFrom(padding: .zero),
                         onPressed: liveController.toggleDanmaku,
                         icon: enableShowLiveDanmaku
@@ -907,7 +937,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                       child: Stack(
                         clipBehavior: Clip.none,
                         children: [
-                          InkWell(
+                          PiliPress(
                             overlayColor: _overlayColor(colorScheme),
                             customBorder: const CircleBorder(),
                             onTap: isLogin
@@ -969,7 +999,7 @@ class _LiveRoomPageState extends State<LiveRoomPage>
                 SizedBox(
                   width: 34,
                   height: 34,
-                  child: IconButton(
+                  child: PiliIconButton(
                     style: IconButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => liveController.onSendDanmaku(true),
                     icon: const Icon(

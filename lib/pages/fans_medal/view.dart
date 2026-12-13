@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -49,13 +52,13 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Obx(() {
           final count = _controller.count.value;
           return Text('粉丝勋章${count != null ? '($count)' : ''}');
         }),
         actions: [
-          IconButton(
+          PiliIconButton(
             tooltip: '展示设置',
             onPressed: showMedalSettingDialog,
             icon: const Icon(Icons.settings),
@@ -272,7 +275,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
 
   void _onDel(FansMedalItem item, MedalWidget medalWidget) {
     bool checked = false;
-    showDialog(
+    showPiliDialog(
       context: context,
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
@@ -281,7 +284,7 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
           color: colorScheme.onSurfaceVariant,
         );
         final color = checked ? colorScheme.primary : colorScheme.outline;
-        return AlertDialog(
+        return PiliAlert(
           title: const Text('删除粉丝勋章须知'),
           content: Column(
             spacing: 10,
@@ -328,11 +331,11 @@ class _FansMedalPageState extends State<FansMedalPage> with MedalSettingMixin {
             ],
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text('取消', style: TextStyle(color: colorScheme.outline)),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: checked
                   ? () => {Get.back(), _showDelSnackbar(item)}
                   : null,

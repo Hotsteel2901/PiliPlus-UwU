@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/space_opus.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -103,7 +104,7 @@ class _MemberShopState extends State<MemberShop>
                 child: Padding(
                   padding: const EdgeInsets.only(top: 25),
                   child: Center(
-                    child: FilledButton.tonal(
+                    child: PiliButton.tonal(
                       onPressed: () {
                         if (_controller.clickUrl case final clickUrl?) {
                           final url = Uri.parse(

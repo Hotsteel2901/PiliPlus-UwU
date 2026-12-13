@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -115,7 +117,8 @@ Widget module(
         shape: floor == 1
             ? null
             : const RoundedRectangleBorder(borderRadius: Style.mdRadius),
-        child: InkWell(
+        child: VideoPress(
+          identity: common,
           borderRadius: floor == 1 ? null : Style.mdRadius,
           onTap: () {
             try {
@@ -138,14 +141,18 @@ Widget module(
               spacing: 10,
               children: [
                 if (common.cover?.isNotEmpty ?? false)
-                  ClipRRect(
-                    borderRadius: const BorderRadius.all(Radius.circular(6)),
-                    child: CachedNetworkImage(
-                      width: 45,
-                      height: 45,
-                      fit: BoxFit.cover,
-                      memCacheWidth: 45.cacheSize(context),
-                      imageUrl: ImageUtils.safeThumbnailUrl(common.cover),
+                  VideoArtwork(
+                    identity: common.cover,
+                    radius: const BorderRadius.all(Radius.circular(6)),
+                    child: ClipRSuperellipse(
+                      borderRadius: const BorderRadius.all(Radius.circular(6)),
+                      child: CachedNetworkImage(
+                        width: 45,
+                        height: 45,
+                        fit: BoxFit.cover,
+                        memCacheWidth: 45.cacheSize(context),
+                        imageUrl: ImageUtils.safeThumbnailUrl(common.cover),
+                      ),
                     ),
                   ),
                 Expanded(
@@ -186,7 +193,7 @@ Widget module(
       return Material(
         color: bgColor,
         borderRadius: borderRadius,
-        child: InkWell(
+        child: PiliPress(
           borderRadius: borderRadius,
           onTap: () => AudioPage.toAudioPage(
             oid: music.id!,

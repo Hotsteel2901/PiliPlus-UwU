@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -29,7 +32,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
   @override
   Widget build(BuildContext context) {
     padding = MediaQuery.viewPaddingOf(context);
-    Widget tabBar = TabBar(
+    Widget tabBar = PiliTabs(
       controller: _controller.tabController,
       tabs: const [
         Tab(text: '关键词'),
@@ -51,7 +54,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
     );
 
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('弹幕屏蔽')),
+      appBar: const PiliAppBar(title: Text('弹幕屏蔽')),
       body: Padding(
         padding: .only(left: padding.left, right: padding.right),
         child: Column(
@@ -66,7 +69,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
           right: kFloatingActionButtonMargin + padding.right,
           bottom: kFloatingActionButtonMargin + padding.bottom,
         ),
-        child: FloatingActionButton(
+        child: PiliFab(
           tooltip: '添加',
           onPressed: _addShieldKeyword,
           child: const Icon(Icons.add),
@@ -111,7 +114,7 @@ class _LiveDmBlockPageState extends State<LiveDmBlockPage> {
     showConfirmDialog(
       context: context,
       title: Text('${isKeyword ? '关键词' : '用户'}屏蔽'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: value,
         onChanged: (val) => value = val,

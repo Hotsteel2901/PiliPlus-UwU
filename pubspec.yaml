@@ -153,6 +153,8 @@ dependencies:
   permission_handler_platform_interface: ^4.4.0
   pretty_qr_code: ^3.3.0
   protobuf: ^6.0.0
+  prism_ui:
+    path: third_party/prism_ui
   re_highlight: ^0.0.3
   saver_gallery: ^5.0.2
   screen_brightness_platform_interface: ^2.1.0
@@ -227,6 +229,7 @@ dependency_overrides:
       ref: native
 
 dev_dependencies:
+  http: ^1.6.0
   flutter_test:
     sdk: flutter
   build_runner: ^2.10.3
@@ -262,6 +265,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - path: third_party/prism_ui/NOTICE.pili
     - path: assets/images/
     - path: assets/images/logo/
     - path: assets/images/logo/ico/

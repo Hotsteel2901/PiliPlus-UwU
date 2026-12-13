@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/models_new/follow/list.dart';
@@ -22,7 +23,7 @@ class FollowTypeItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 66,
-      child: InkWell(
+      child: PiliPress(
         onTap: onTap ?? () => Get.toNamed('/member?mid=${item.mid}'),
         onLongPress: onLongPress,
         onSecondaryTap: onSecondaryTap,

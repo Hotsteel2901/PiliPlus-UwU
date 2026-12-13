@@ -2,6 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:PiliPlus/common/dial_prefix.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/radio_widget.dart';
 import 'package:PiliPlus/http/init.dart';
@@ -312,9 +315,9 @@ class LoginPageController extends GetxController
 
         TextEditingController textFieldController = TextEditingController();
         String captchaKey = '';
-        showDialog(
+        showPiliDialog(
           context: Get.context!,
-          builder: (context) => AlertDialog(
+          builder: (context) => PiliAlert(
             titlePadding: const .only(left: 16, top: 18, right: 16, bottom: 12),
             contentPadding: const .symmetric(horizontal: 16),
             actionsPadding: const .symmetric(horizontal: 16, vertical: 12),
@@ -327,7 +330,7 @@ class LoginPageController extends GetxController
                   style: const TextStyle(fontSize: 18),
                 ),
                 // 带有清空按钮的输入框
-                TextField(
+                PiliTextField(
                   style: const TextStyle(fontSize: 15),
                   controller: textFieldController,
                   textAlign: TextAlign.center,
@@ -348,7 +351,7 @@ class LoginPageController extends GetxController
               ],
             ),
             actions: <Widget>[
-              TextButton(
+              PiliButton.text(
                 child: const Text("发送验证码"),
                 onPressed: () async {
                   final preCaptureRes = await LoginHttp.preCapture();
@@ -399,14 +402,14 @@ class LoginPageController extends GetxController
                   );
                 },
               ),
-              TextButton(
+              PiliButton.text(
                 onPressed: Get.back,
                 child: Text(
                   "取消",
                   style: TextStyle(color: ThemeUtils.theme.colorScheme.outline),
                 ),
               ),
-              TextButton(
+              PiliButton.text(
                 onPressed: () async {
                   String? code = textFieldController.text;
                   if (code.isEmpty) {
@@ -705,11 +708,11 @@ class LoginPageController extends GetxController
       ),
     };
     bool quickSelect = selectAccount.every((e) => e == selectAccount.first);
-    return showDialog(
+    return showPiliDialog(
       context: parentContext,
       builder: (context) {
         final colorScheme = ColorScheme.of(context);
-        return AlertDialog(
+        return PiliAlert(
           title: Row(
             crossAxisAlignment: .start,
             children: [
@@ -729,7 +732,7 @@ class LoginPageController extends GetxController
                 ),
               ),
               const Spacer(),
-              TextButton(
+              PiliButton.text(
                 style: TextButton.styleFrom(
                   visualDensity: .compact,
                   tapTargetSize: .shrinkWrap,
@@ -740,7 +743,7 @@ class LoginPageController extends GetxController
                 },
                 child: Text(quickSelect ? '详细' : '快速'),
               ),
-              IconButton(
+              PiliIconButton(
                 visualDensity: .compact,
                 tooltip: '登录',
                 onPressed: () async {
@@ -815,11 +818,11 @@ class LoginPageController extends GetxController
             ),
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text('取消', style: TextStyle(color: colorScheme.outline)),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 Get.back();
                 for (final type in AccountType.values) {

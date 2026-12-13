@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -26,6 +29,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         return popScope(
           canPop: !enableMultiSelect,
           onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
             if (enableMultiSelect) {
               multiCtr.handleSelect();
             }
@@ -55,9 +59,9 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
   }
 
   PreferredSizeWidget _buildBar(bool multiSelect) {
-    final AppBar bar = AppBar(
+    final PiliAppBar bar = PiliAppBar(
       actions: [
-        IconButton(
+        PiliIconButton(
           tooltip: '搜索',
           onPressed: controller.onRefresh,
           icon: const Icon(Icons.search_outlined, size: 22),
@@ -65,7 +69,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
         ...?extraActions,
         const SizedBox(width: 10),
       ],
-      title: TextField(
+      title: PiliTextField(
         autofocus: true,
         focusNode: controller.focusNode,
         controller: controller.editController,
@@ -75,7 +79,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
           hintText: '搜索',
           visualDensity: .standard,
           border: InputBorder.none,
-          suffixIcon: IconButton(
+          suffixIcon: PiliIconButton(
             tooltip: '清空',
             icon: const Icon(Icons.clear, size: 22),
             onPressed: () => controller

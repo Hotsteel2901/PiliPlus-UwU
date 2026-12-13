@@ -3,6 +3,9 @@ import 'dart:convert' show jsonDecode;
 import 'dart:io' show Platform;
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/controller.dart';
 import 'package:PiliPlus/http/constants.dart';
@@ -257,19 +260,19 @@ class LiveRoomController extends GetxController
   }
 
   void _showDialog(String title) {
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (_) => AlertDialog(
+      builder: (_) => PiliAlert(
         title: Text(title),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '关闭',
               style: TextStyle(color: ThemeUtils.theme.colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               if (plPlayerController.isDesktopPip) {
                 plPlayerController.exitDesktopPip();
@@ -314,7 +317,7 @@ class LiveRoomController extends GetxController
       PublishRoute(
         barrierColor: Colors.transparent,
         pageBuilder: (context, animation, secondaryAnimation) {
-          return Theme(
+          return PiliLocalTheme(
             data: ThemeUtils.darkTheme,
             child: LiveSendDmPanel(
               liveRoomController: this,

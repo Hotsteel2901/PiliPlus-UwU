@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models_new/dynamic/dyn_topic_top/topic_item.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -17,7 +18,7 @@ class DynTopicItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       type: MaterialType.transparency,
-      child: ListTile(
+      child: PiliListTile(
         dense: true,
         onTap: () => onTap(item),
         title: Text.rich(

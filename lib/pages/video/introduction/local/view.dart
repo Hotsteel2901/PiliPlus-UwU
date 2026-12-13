@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -60,7 +61,7 @@ class _LocalIntroPanelState extends State<LocalIntroPanel>
         height: 110,
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(
+          child: PiliPress(
             onTap: () {
               if (isCurr) {
                 return;

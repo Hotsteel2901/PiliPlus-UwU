@@ -1,5 +1,9 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/models/common/audio_normalization.dart';
@@ -295,7 +299,7 @@ List<SettingsModel> get playSettings => [
     title: '全屏 SuperChat 设置',
     subtitle: '全屏 SuperChat (醒目留言) 大小、不透明度、缩放设置',
     leading: const Icon(Icons.open_in_full),
-    onTap: (_, _) => Get.to(const FullScreenSc()),
+    onTap: (_, _) => PiliRoute.open(const FullScreenSc()),
   ),
   const SwitchModel(
     title: '竖屏扩大展示',
@@ -425,7 +429,7 @@ Future<void> _showSubtitleDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<SubtitlePrefType>(
+  final res = await showPiliDialog<SubtitlePrefType>(
     context: context,
     builder: (context) => SelectDialog<SubtitlePrefType>(
       title: '字幕选择偏好',
@@ -446,7 +450,7 @@ Future<void> _showFullScreenModeDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<FullScreenMode>(
+  final res = await showPiliDialog<FullScreenMode>(
     context: context,
     builder: (context) => SelectDialog<FullScreenMode>(
       title: '默认全屏方向',
@@ -464,7 +468,7 @@ Future<void> _showAngleDegreesDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: const Text('倾斜角度阈值'),
@@ -529,7 +533,7 @@ Future<void> showVolumeDialog(
   required double value,
   required ValueChanged<double> onChanged,
 }) async {
-  final res = await showDialog<double>(
+  final res = await showPiliDialog<double>(
     context: context,
     builder: (context) => SliderDialog(
       title: title,
@@ -550,7 +554,7 @@ Future<void> _showSuperResolutionDialog(
   BuildContext context,
   VoidCallback setState,
 ) async {
-  final res = await showDialog<SuperResolutionType>(
+  final res = await showPiliDialog<SuperResolutionType>(
     context: context,
     builder: (context) => SelectDialog<SuperResolutionType>(
       title: '超分辨率',
@@ -575,7 +579,7 @@ Future<void> audioNormalization(
   final key = fallback
       ? SettingBoxKey.fallbackNormalization
       : SettingBoxKey.audioNormalization;
-  final res = await showDialog<String>(
+  final res = await showPiliDialog<String>(
     context: context,
     builder: (context) {
       String audioNormalization = fallback
@@ -612,30 +616,30 @@ Future<void> audioNormalization(
   if (res != null && context.mounted) {
     if (res == '3') {
       String param = '';
-      await showDialog(
+      await showPiliDialog(
         context: context,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           title: const Text('自定义参数'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             spacing: 16,
             children: [
               const Text('等同于 --lavfi-complex="[aid1] 参数 [ao]"'),
-              TextField(
+              PiliTextField(
                 autofocus: true,
                 onChanged: (value) => param = value,
               ),
             ],
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '取消',
                 style: TextStyle(color: ColorScheme.of(context).outline),
               ),
             ),
-            TextButton(
+            PiliButton.text(
               onPressed: () {
                 Get.back();
                 GStorage.setting.put(key, param);

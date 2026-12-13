@@ -2,6 +2,10 @@
 
 import 'dart:async' show Timer;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/models/common/enum_with_label.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
@@ -182,9 +186,9 @@ class ShutdownTimerService {
     final hourController = FixedExtentScrollController(initialItem: hour);
     final minuteController = FixedExtentScrollController(initialItem: minute);
 
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         contentPadding: const .fromLTRB(20, 6, 20, 0),
         actionsPadding: const .fromLTRB(20, 0, 20, 16),
         constraints: const .tightFor(width: 320, height: 320),
@@ -210,14 +214,14 @@ class ShutdownTimerService {
           ],
         ),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () => Navigator.pop(context),
             child: Text(
               '取消',
               style: TextStyle(color: ColorScheme.of(context).outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               Navigator.pop(context);
               _startShutdownTimer(hour * 60 + minute);
@@ -269,7 +273,7 @@ class ShutdownTimerService {
                 ...{...scheduleTimeMinutes, _durationInMinutes}
                     .sorted(Comparable.compare)
                     .map(
-                      (minutes) => ListTile(
+                      (minutes) => PiliListTile(
                         dense: true,
                         onTap: () {
                           Navigator.pop(context);
@@ -291,7 +295,7 @@ class ShutdownTimerService {
                             : null,
                       ),
                     ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () =>
                       _showTimePickerDialog(context, onCountdown, setState),
@@ -305,14 +309,14 @@ class ShutdownTimerService {
                         (context as Element).markNeedsBuild();
                       }
 
-                      return ListTile(
+                      return PiliListTile(
                         dense: true,
                         onTap: onChanged,
                         title: const Text('额外等待视频播放完毕', style: titleStyle),
                         trailing: Transform.scale(
                           alignment: .centerRight,
                           scale: 0.8,
-                          child: Switch(
+                          child: PiliSwitch(
                             value: _waitUntilCompleted,
                             onChanged: onChanged,
                           ),
@@ -355,7 +359,9 @@ class ShutdownTimerService {
     PageUtils.showVideoBottomSheet(
       context,
       maxWidth: 512,
-      child: isLive ? Theme(data: ThemeUtils.darkTheme, child: child) : child,
+      child: isLive
+          ? PiliLocalTheme(data: ThemeUtils.darkTheme, child: child)
+          : child,
     );
   }
 }

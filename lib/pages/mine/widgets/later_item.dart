@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/later/list.dart';
 import 'package:PiliPlus/pages/later/widgets/video_card_h_later.dart'
@@ -16,7 +17,8 @@ class MineLaterItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return VideoPress(
+      identity: item,
       onTap: () => onPushLater(item).whenComplete(onPop),
       behavior: .opaque,
       child: Column(

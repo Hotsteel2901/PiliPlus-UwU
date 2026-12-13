@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/select_mask.dart';
@@ -31,7 +32,7 @@ class FavNoteItem extends StatelessWidget {
     final colorScheme = ColorScheme.of(context);
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           if (ctr.enableMultiSelect.value) {
             onSelect();

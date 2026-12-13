@@ -1,6 +1,10 @@
 import 'dart:convert' show jsonEncode;
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -108,7 +112,7 @@ abstract final class RequestUtils {
     final onCreate = await showConfirmDialog(
       context: context,
       title: const Text('新建分组'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: tagName,
         onChanged: (value) => tagName = value,
@@ -166,9 +170,9 @@ abstract final class RequestUtils {
       if (context.mounted) {
         bool isSpecialFollowed = followStatus!.special == 1;
         String text = isSpecialFollowed ? '移除特别关注' : '加入特别关注';
-        showDialog(
+        showPiliDialog(
           context: context,
-          builder: (context) => SimpleDialog(
+          builder: (context) => PiliChoices(
             clipBehavior: Clip.hardEdge,
             contentPadding: const EdgeInsets.symmetric(vertical: 12),
             children: [
@@ -191,7 +195,8 @@ abstract final class RequestUtils {
               DialogOption(
                 onPressed: () async {
                   Get.back();
-                  final result = await showModalBottomSheet<Set<int>>(
+                  final result = await showPiliSheet<Set<int>>(
+                    ownsDrag: true,
                     context: context,
                     useSafeArea: true,
                     isScrollControlled: true,
@@ -328,7 +333,7 @@ abstract final class RequestUtils {
             clearCookie: true,
           );
           final isSuccess = res.isSuccess;
-          showDialog(
+          showPiliDialog(
             context: Get.context!,
             barrierDismissible: isManual,
             builder: (context) {
@@ -336,7 +341,7 @@ abstract final class RequestUtils {
               final color = isSuccess ? colorScheme.primary : colorScheme.error;
               final actions = [
                 if (!isSuccess)
-                  TextButton(
+                  PiliButton.text(
                     onPressed: () {
                       Get.back();
                       Utils.copyText('https://www.bilibili.com/opus/$id');
@@ -351,7 +356,7 @@ abstract final class RequestUtils {
                     child: const Text('申诉'),
                   ),
                 if (!isManual)
-                  TextButton(
+                  PiliButton.text(
                     onPressed: Get.back,
                     child: Text(
                       '关闭',
@@ -359,7 +364,7 @@ abstract final class RequestUtils {
                     ),
                   ),
               ];
-              return AlertDialog(
+              return PiliAlert(
                 title: Text.rich(
                   TextSpan(
                     children: [
@@ -443,10 +448,10 @@ abstract final class RequestUtils {
         final list = response.list;
         if (list == null || list.isEmpty) return;
         int? checkedId;
-        showDialog(
+        showPiliDialog(
           context: context,
           builder: (context) {
-            return AlertDialog(
+            return PiliAlert(
               title: Text('${isCopy ? '复制' : '移动'}到'),
               contentPadding: const EdgeInsets.only(top: 5),
               content: SingleChildScrollView(
@@ -458,7 +463,7 @@ abstract final class RequestUtils {
                   groupValue: checkedId,
                   child: Column(
                     children: list.map((item) {
-                      return RadioListTile<int>(
+                      return PiliRadioTile<int>(
                         dense: true,
                         title: Text(item.title),
                         value: item.id,
@@ -468,7 +473,7 @@ abstract final class RequestUtils {
                 ),
               ),
               actions: [
-                TextButton(
+                PiliButton.text(
                   onPressed: Get.back,
                   child: Text(
                     '取消',
@@ -477,7 +482,7 @@ abstract final class RequestUtils {
                     ),
                   ),
                 ),
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     if (checkedId != null) {
                       final isFav = ctr is BaseFavController;
@@ -607,15 +612,15 @@ abstract final class RequestUtils {
     final res = await UserHttp.getUserRealName(mid);
     if (res case Success(:final response)) {
       final show = !response.name.isNullOrEmpty;
-      showDialog(
+      showPiliDialog(
         context: Get.context!,
-        builder: (context) => AlertDialog(
+        builder: (context) => PiliAlert(
           title: SelectionText(
             show ? response.name! : response.rejectPage?.title ?? '',
           ),
           content: show ? null : Text(response.rejectPage?.text ?? ''),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: const Text('关闭'),
             ),

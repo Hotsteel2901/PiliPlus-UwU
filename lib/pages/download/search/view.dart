@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/download/bili_download_entry_info.dart';
@@ -46,7 +47,7 @@ class _DownloadSearchPageState
 
   @override
   List<Widget>? get extraActions => [
-    IconButton(
+    PiliIconButton(
       tooltip: '多选',
       onPressed: () {
         if (controller.loadingState.value is! Success) {

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -32,7 +33,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('点赞详情')),
+      appBar: const PiliAppBar(title: Text('点赞详情')),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
@@ -66,7 +67,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
           ),
         );
       case Success(:final response):
-        final divider = Divider(
+        final divider = PiliDivider(
           indent: 72,
           endIndent: 20,
           height: 6,
@@ -77,7 +78,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
             if (_controller.card != null) ...[
               _buildCard(_controller.card!),
               SliverToBoxAdapter(
-                child: Divider(
+                child: PiliDivider(
                   height: 1,
                   color: Colors.grey.withValues(alpha: 0.1),
                 ),
@@ -105,7 +106,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
 
   Widget _buildCard(MsgLikeDetailCard card) {
     return SliverToBoxAdapter(
-      child: ListTile(
+      child: PiliListTile(
         onTap: () {
           if (_controller.uri != null) {
             PiliScheme.routePushFromUrl(_controller.uri!);
@@ -117,7 +118,7 @@ class _LikeDetailPageState extends State<LikeDetailPage> {
   }
 
   Widget _buildItem(ThemeData theme, MsgLikeDetailItem item) {
-    return ListTile(
+    return PiliListTile(
       onTap: () => Get.toNamed('/member?mid=${item.user!.mid}'),
       leading: NetworkImgLayer(
         width: 45,

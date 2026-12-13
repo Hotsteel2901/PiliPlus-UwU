@@ -1,5 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -157,7 +158,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                     () => introController.status.value
                         ? const SizedBox.shrink()
                         : Center(
-                            child: TextButton.icon(
+                            child: PiliButton.textIcon(
                               icon: const Icon(Icons.refresh),
                               onPressed: () {
                                 introController
@@ -438,7 +439,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     return Obx(
       () {
         int attr = introController.followStatus.value.attribute ?? 0;
-        return TextButton(
+        return PiliButton.text(
           onPressed: () => introController.actionRelationMod(context),
           style: TextButton.styleFrom(
             tapTargetSize: .shrinkWrap,
@@ -838,7 +839,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                       return Material(
                         type: .circle,
                         color: colorScheme.secondaryContainer,
-                        child: InkWell(
+                        child: PiliPress(
                           customBorder: const CircleBorder(),
                           onTap: () => RequestUtils.actionRelationMod(
                             context: context,

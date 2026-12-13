@@ -1,5 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class CustomToast extends StatelessWidget {
   const CustomToast(this.msg, {super.key});
@@ -16,9 +18,9 @@ class CustomToast extends StatelessWidget {
         bottom: MediaQuery.viewPaddingOf(context).bottom + 30,
       ),
       padding: const .symmetric(horizontal: 17, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: colorScheme.primaryContainer.withValues(alpha: toastOpacity),
-        borderRadius: const .all(.circular(20)),
+        shape: prism.AppShape.all(20),
       ),
       child: Text(
         msg,
@@ -43,16 +45,16 @@ class LoadingWidget extends StatelessWidget {
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
       padding: const .symmetric(horizontal: 30, vertical: 20),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: theme.dialogTheme.backgroundColor,
-        borderRadius: const .all(.circular(15)),
+        shape: prism.AppShape.all(15),
       ),
       child: Column(
         spacing: 20,
         mainAxisSize: .min,
         children: [
           //loading animation
-          CircularProgressIndicator(
+          PiliActivity(
             strokeWidth: 3,
             valueColor: AlwaysStoppedAnimation(onSurfaceVariant),
           ),
@@ -74,8 +76,8 @@ class NotifyWarning extends StatelessWidget {
     final theme = Theme.of(context);
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: const .all(.circular(8)),
+      decoration: ShapeDecoration(
+        shape: prism.AppShape.all(8),
         color: theme.dialogTheme.backgroundColor,
       ),
       padding: const .symmetric(horizontal: 20, vertical: 10),

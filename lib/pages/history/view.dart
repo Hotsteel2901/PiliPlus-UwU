@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -89,6 +93,7 @@ class _HistoryPageState extends State<HistoryPage>
         return popScope(
           canPop: !enableMultiSelect,
           onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
             if (enableMultiSelect) {
               currCtr().handleSelect();
             }
@@ -110,7 +115,7 @@ class _HistoryPageState extends State<HistoryPage>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ?_buildPauseTip,
-                    TabBar(
+                    PiliTabs(
                       controller: _historyController.tabController,
                       onTap: (index) {
                         if (!_historyController
@@ -156,17 +161,17 @@ class _HistoryPageState extends State<HistoryPage>
     );
   }
 
-  AppBar get _buildAppBar => AppBar(
+  PiliAppBar get _buildAppBar => PiliAppBar(
     title: const Text('观看记录'),
     actions: [
-      IconButton(
+      PiliIconButton(
         tooltip: '搜索',
         onPressed: () => Get.toNamed('/historySearch'),
         icon: const Icon(Icons.search_outlined),
       ),
-      PopupMenuButton(
+      PiliMenuButton(
         itemBuilder: (_) => [
-          PopupMenuItem(
+          PiliMenuItem(
             onTap: () => _historyController.baseCtr.onPauseHistory(context),
             child: Text(
               !_historyController.baseCtr.pauseStatus.value
@@ -174,7 +179,7 @@ class _HistoryPageState extends State<HistoryPage>
                   : '恢复观看记录',
             ),
           ),
-          PopupMenuItem(
+          PiliMenuItem(
             onTap: () => _historyController.baseCtr.onClearHistory(
               context,
               () {
@@ -194,7 +199,7 @@ class _HistoryPageState extends State<HistoryPage>
             ),
             child: const Text('清空观看记录'),
           ),
-          PopupMenuItem(
+          PiliMenuItem(
             onTap: currCtr().onDelViewedHistory,
             child: const Text('删除已看记录'),
           ),

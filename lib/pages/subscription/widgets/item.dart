@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -27,7 +28,7 @@ class SubItem extends StatelessWidget {
     final label = item.type2Label;
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () => onPushSub(label, heroTag, item),
         onLongPress: onLongPress,
         onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
@@ -116,7 +117,7 @@ class SubItem extends StatelessWidget {
             right: 0,
             height: 35,
             width: 35,
-            child: IconButton(
+            child: PiliIconButton(
               onPressed: cancelSub,
               style: TextButton.styleFrom(
                 foregroundColor: theme.colorScheme.outline,

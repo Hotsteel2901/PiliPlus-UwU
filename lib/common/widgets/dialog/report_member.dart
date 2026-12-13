@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/http/member.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -19,11 +22,11 @@ Future<void> showMemberReportDialog(
   final Set<int> reason = {};
   int? reasonV2;
 
-  return showDialog(
+  return showPiliDialog(
     context: context,
     builder: (context) {
       final theme = Theme.of(context);
-      return AlertDialog(
+      return PiliAlert(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 16),
         titleTextStyle: theme.textTheme.bodyMedium,
@@ -71,7 +74,7 @@ Future<void> showMemberReportDialog(
                 (index) => Builder(
                   builder: (context) {
                     final checked = reason.contains(index + 1);
-                    return ListTile(
+                    return PiliListTile(
                       dense: true,
                       minTileHeight: 40,
                       onTap: () {
@@ -119,7 +122,7 @@ Future<void> showMemberReportDialog(
                     _reasonV2.length,
                     (index) {
                       final checked = index == reasonV2;
-                      return ListTile(
+                      return PiliListTile(
                         dense: true,
                         minTileHeight: 40,
                         onTap: () {
@@ -161,14 +164,14 @@ Future<void> showMemberReportDialog(
           ),
         ),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: theme.colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               if (reason.isEmpty) {
                 SmartDialog.showToast('至少选择一项作为举报内容');

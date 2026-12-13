@@ -4,6 +4,10 @@ import 'dart:io' show Platform, File;
 import 'dart:math' show min;
 import 'dart:ui';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
@@ -545,7 +549,7 @@ class VideoDetailController extends GetxController
         PageUtils.showVideoBottomSheet(
           context,
           child: plPlayerController.darkVideoPage
-              ? Theme(data: ThemeUtils.darkTheme, child: panel())
+              ? PiliLocalTheme(data: ThemeUtils.darkTheme, child: panel())
               : panel(),
         );
       } else {
@@ -671,7 +675,7 @@ class VideoDetailController extends GetxController
             onSaveDmConfig: (dmConfig) => this.dmConfig = dmConfig,
           );
           if (plPlayerController.darkVideoPage) {
-            return Theme(data: ThemeUtils.darkTheme, child: child);
+            return PiliLocalTheme(data: ThemeUtils.darkTheme, child: child);
           }
           return child;
         },
@@ -1046,7 +1050,7 @@ class VideoDetailController extends GetxController
       PageUtils.showVideoBottomSheet(
         context,
         child: plPlayerController.darkVideoPage
-            ? Theme(data: ThemeUtils.darkTheme, child: child)
+            ? PiliLocalTheme(data: ThemeUtils.darkTheme, child: child)
             : child,
       );
     } else {
@@ -1415,7 +1419,7 @@ class VideoDetailController extends GetxController
       PageUtils.showVideoBottomSheet(
         context,
         child: plPlayerController.darkVideoPage
-            ? Theme(data: ThemeUtils.darkTheme, child: child)
+            ? PiliLocalTheme(data: ThemeUtils.darkTheme, child: child)
             : child,
       );
     } else {
@@ -1522,7 +1526,8 @@ class VideoDetailController extends GetxController
       final targetCid = isUgc ? ugcIntroCtr.seasonCid ?? cid.value : cid.value;
       final index = episodes.indexWhere((e) => e.cid == targetCid);
 
-      showModalBottomSheet(
+      showPiliSheet(
+        ownsDrag: true,
         context: context,
         useSafeArea: true,
         isScrollControlled: true,
@@ -1565,7 +1570,7 @@ class VideoDetailController extends GetxController
       required String label,
       required String initialValue,
       required ValueChanged<String> onChanged,
-    }) => TextFormField(
+    }) => piliTextFormField(
       minLines: 1,
       maxLines: 3,
       onChanged: onChanged,
@@ -1575,9 +1580,9 @@ class VideoDetailController extends GetxController
         border: const OutlineInputBorder(),
       ),
     );
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         constraints: Style.dialogFixedConstraints,
         title: const Text('播放地址'),
         content: Column(
@@ -1598,7 +1603,7 @@ class VideoDetailController extends GetxController
           ],
         ),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               Get.back();
               this.videoUrl = videoUrl;

@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dynamic_sliver_app_bar/dynamic_sliver_app_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -33,6 +35,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class DynTopicPage extends StatefulWidget {
   const DynTopicPage({super.key});
@@ -87,37 +90,23 @@ class _DynTopicPageState extends State<DynTopicPage>
                       ),
                       child: Builder(
                         builder: (context) {
-                          return ToggleButtons(
-                            fillColor: colorScheme.secondaryContainer,
-                            selectedColor: colorScheme.onSecondaryContainer,
-                            constraints: const BoxConstraints(
-                              minWidth: 54,
-                              minHeight: 24,
+                          final current = allSortBy.indexWhere(
+                            (e) => e.sortBy == _controller.sortBy,
+                          );
+                          return SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: prism.SegmentedControl<int>(
+                              value: current < 0 ? 0 : current,
+                              size: prism.TonalButtonSize.compact,
+                              segments: [
+                                for (final (i, item) in allSortBy.indexed)
+                                  (i, item.sortName!),
+                              ],
+                              onChanged: (index) {
+                                _controller.onSort(allSortBy[index].sortBy!);
+                                (context as Element).markNeedsBuild();
+                              },
                             ),
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            borderRadius: const .all(.circular(25)),
-                            onPressed: (index) {
-                              _controller.onSort(allSortBy[index].sortBy!);
-                              (context as Element).markNeedsBuild();
-                            },
-                            isSelected: allSortBy
-                                .map((e) => e.sortBy == _controller.sortBy)
-                                .toList(),
-                            children: allSortBy.map((e) {
-                              return Text(
-                                e.sortName!,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  height: 1,
-                                ),
-                                strutStyle: const StrutStyle(
-                                  height: 1,
-                                  leading: 0,
-                                  fontSize: 13,
-                                ),
-                                textScaler: TextScaler.noScaling,
-                              );
-                            }).toList(),
                           );
                         },
                       ),
@@ -256,7 +245,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                   ),
                   const Spacer(),
-                  OutlinedButton.icon(
+                  PiliButton.outlinedIcon(
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1,
@@ -283,7 +272,7 @@ class _DynTopicPageState extends State<DynTopicPage>
                     ),
                   ),
                   const SizedBox(width: 10),
-                  OutlinedButton.icon(
+                  PiliButton.outlinedIcon(
                     style: OutlinedButton.styleFrom(
                       side: BorderSide(
                         width: 1,
@@ -313,23 +302,23 @@ class _DynTopicPageState extends State<DynTopicPage>
           ),
         ),
         actions: [
-          IconButton(
+          PiliIconButton(
             onPressed: () => ShareUtils.shareText(
               '${_controller.topicName} https://m.bilibili.com/topic-detail?topic_id=${_controller.topicId}',
             ),
             // https://www.bilibili.com/v/topic/detail?topic_id=${_controller.topicId}
             icon: const Icon(MdiIcons.share),
           ),
-          PopupMenuButton(
+          PiliMenuButton(
             itemBuilder: (context) {
               return [
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: _controller.onFav,
                   child: Text(
                     '${_controller.isFav.value ? '取消' : ''}收藏',
                   ),
                 ),
-                PopupMenuItem(
+                PiliMenuItem(
                   child: const Text('举报'),
                   onTap: () {
                     if (!_controller.isLogin) {
@@ -404,7 +393,7 @@ class _DynTopicPageState extends State<DynTopicPage>
       padding: const .only(top: 12),
       child: Material(
         color: colorScheme.outline.withValues(alpha: .05),
-        child: InkWell(
+        child: PiliPress(
           onTap: _controller.topicFold,
           child: Padding(
             padding: const .symmetric(vertical: 10),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -37,18 +39,18 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final divider = Divider(
+    final divider = PiliDivider(
       height: 12,
       thickness: 12,
       color: theme.colorScheme.outline.withValues(alpha: 0.1),
     );
-    final divider2 = Divider(
+    final divider2 = PiliDivider(
       height: 1,
       indent: 16,
       color: theme.colorScheme.outline.withValues(alpha: 0.1),
     );
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('聊天设置')),
+      appBar: const PiliAppBar(title: Text('聊天设置')),
       body: ListView(
         padding: EdgeInsets.only(
           bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
@@ -75,7 +77,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
             },
           ),
           divider2,
-          ListTile(
+          PiliListTile(
             dense: true,
             onTap: _controller.report,
             title: const Text('举报', style: TextStyle(fontSize: 14)),
@@ -91,14 +93,14 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
   }
 
   Widget _buildBlockItem(bool isBlocked) {
-    return ListTile(
+    return PiliListTile(
       dense: true,
       onTap: () => _controller.setBlock(isBlocked),
       title: const Text('加入黑名单', style: TextStyle(fontSize: 14)),
       trailing: Transform.scale(
         alignment: Alignment.centerRight,
         scale: 0.8,
-        child: Switch(
+        child: PiliSwitch(
           value: isBlocked,
           onChanged: (value) => _controller.setBlock(isBlocked),
         ),
@@ -122,7 +124,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   Builder(
                     builder: (context) {
                       final ImUserInfosData item = response.first;
-                      return ListTile(
+                      return PiliListTile(
                         onTap: () => Get.toNamed('/member?mid=${item.mid}'),
                         leading: PendantAvatar(
                           item.face,
@@ -188,7 +190,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (response.showPushSetting == 1)
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () => _controller.setPush(response.pushSetting == 0),
                   title: const Text('接收消息推送', style: TextStyle(fontSize: 14)),
@@ -199,7 +201,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
-                    child: Switch(
+                    child: PiliSwitch(
                       value: response.pushSetting == 0,
                       onChanged: (value) =>
                           _controller.setPush(response.pushSetting == 0),
@@ -208,14 +210,14 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
                 ),
               divider2,
               Obx(
-                () => ListTile(
+                () => PiliListTile(
                   dense: true,
                   onTap: _controller.setPin,
                   title: const Text('置顶聊天', style: TextStyle(fontSize: 14)),
                   trailing: Transform.scale(
                     alignment: Alignment.centerRight,
                     scale: 0.8,
-                    child: Switch(
+                    child: PiliSwitch(
                       value: _controller.isPinned.value,
                       onChanged: (value) => _controller.setPin(),
                     ),
@@ -238,14 +240,14 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       Loading() => const SizedBox.shrink(),
       Success(:final response) =>
         response != null && response.isNotEmpty
-            ? ListTile(
+            ? PiliListTile(
                 dense: true,
                 onTap: () => _controller.setMute(response.first.setting == 1),
                 title: const Text('消息免打扰', style: TextStyle(fontSize: 14)),
                 trailing: Transform.scale(
                   alignment: Alignment.centerRight,
                   scale: 0.8,
-                  child: Switch(
+                  child: PiliSwitch(
                     value: response.first.setting == 1,
                     onChanged: (value) =>
                         _controller.setMute(response.first.setting == 1),

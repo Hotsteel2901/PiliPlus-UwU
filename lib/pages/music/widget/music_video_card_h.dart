@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
@@ -31,7 +32,8 @@ class MusicVideoCardH extends StatelessWidget {
     );
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: videoItem,
         onTap: () async {
           int? cid = videoItem.cid;
           Dimension? dimension;

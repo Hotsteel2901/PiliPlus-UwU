@@ -1,5 +1,9 @@
 import 'dart:io' show File;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -81,10 +85,10 @@ class _CreateFavPageState extends State<CreateFavPage> {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: Text(_mediaId != null ? '编辑' : '创建'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () {
               if (_titleController.text.isEmpty) {
                 SmartDialog.showToast('名称不能为空');
@@ -187,9 +191,9 @@ class _CreateFavPageState extends State<CreateFavPage> {
 
   void _onEditCover(BuildContext context) {
     if (_cover?.isNotEmpty == true) {
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (_) => SimpleDialog(
+        builder: (_) => PiliChoices(
           clipBehavior: Clip.hardEdge,
           contentPadding: const .symmetric(vertical: 12),
           children: [
@@ -231,7 +235,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
           if (_attr == null || !BiliUtils.isDefaultFav(_attr!))
             Builder(
               builder: (context) {
-                return ListTile(
+                return PiliListTile(
                   visualDensity: .standard,
                   tileColor: theme.colorScheme.onInverseSurface,
                   onTap: () {
@@ -267,7 +271,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                 );
               },
             ),
-          ListTile(
+          PiliListTile(
             tileColor: theme.colorScheme.onInverseSurface,
             title: Row(
               children: [
@@ -292,7 +296,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                   ),
                 ),
                 Expanded(
-                  child: TextField(
+                  child: PiliTextField(
                     autofocus: true,
                     readOnly: _attr != null && BiliUtils.isDefaultFav(_attr!),
                     controller: _titleController,
@@ -324,7 +328,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
             ),
           ),
           if (_attr == null || !BiliUtils.isDefaultFav(_attr!))
-            ListTile(
+            PiliListTile(
               tileColor: theme.colorScheme.onInverseSurface,
               title: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,7 +344,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                     ),
                   ),
                   Expanded(
-                    child: TextField(
+                    child: PiliTextField(
                       minLines: 6,
                       maxLines: 6,
                       controller: _introController,
@@ -373,7 +377,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                 (context as Element).markNeedsBuild();
               }
 
-              return ListTile(
+              return PiliListTile(
                 onTap: onTap,
                 tileColor: theme.colorScheme.onInverseSurface,
                 leading: Text(
@@ -383,7 +387,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
                 trailing: Transform.scale(
                   alignment: Alignment.centerRight,
                   scale: 0.8,
-                  child: Switch(
+                  child: PiliSwitch(
                     value: _isPublic,
                     onChanged: (value) => onTap(),
                   ),

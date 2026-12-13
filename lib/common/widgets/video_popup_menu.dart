@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/http/video.dart';
@@ -39,7 +42,7 @@ class VideoPopupMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton(
+    return PiliMenuButton(
       padding: EdgeInsets.zero,
       icon: Icon(
         Icons.more_vert_outlined,
@@ -72,9 +75,9 @@ class VideoPopupMenu extends StatelessWidget {
                           videoItem.owner.mid,
                         );
                         if (res != null && context.mounted) {
-                          showDialog(
+                          showPiliDialog(
                             context: context,
-                            builder: (context) => Dialog(
+                            builder: (context) => PiliDialog(
                               child: Padding(
                                 padding: const .symmetric(vertical: 14),
                                 child: AiConclusionPanel.buildContent(
@@ -144,10 +147,10 @@ class VideoPopupMenu extends StatelessWidget {
                           );
                         }
 
-                        showDialog(
+                        showPiliDialog(
                           context: context,
                           builder: (context) {
-                            return SimpleDialog(
+                            return PiliChoices(
                               contentPadding: const .fromLTRB(24, 16, 24, 24),
                               children: [
                                 if (tp.dislikeReasons != null) ...[
@@ -173,9 +176,9 @@ class VideoPopupMenu extends StatelessWidget {
                                         .toList(),
                                   ),
                                 ],
-                                const Divider(),
+                                const PiliDivider(),
                                 Center(
-                                  child: FilledButton.tonal(
+                                  child: PiliButton.tonal(
                                     onPressed: () async {
                                       SmartDialog.showLoading(
                                         msg: '正在提交',
@@ -202,9 +205,9 @@ class VideoPopupMenu extends StatelessWidget {
                           },
                         );
                       } else {
-                        showDialog(
+                        showPiliDialog(
                           context: context,
-                          builder: (context) => SimpleDialog(
+                          builder: (context) => PiliChoices(
                             contentPadding: const .all(24),
                             children: [
                               const Center(child: Text("web端暂不支持精细选择")),
@@ -214,7 +217,7 @@ class VideoPopupMenu extends StatelessWidget {
                                 runSpacing: 2.0,
                                 alignment: .center,
                                 children: [
-                                  FilledButton.tonal(
+                                  PiliButton.tonal(
                                     onPressed: () async {
                                       Get.back();
                                       SmartDialog.showLoading(msg: '正在提交');
@@ -235,7 +238,7 @@ class VideoPopupMenu extends StatelessWidget {
                                     ),
                                     child: const Text("点踩"),
                                   ),
-                                  FilledButton.tonal(
+                                  PiliButton.tonal(
                                     onPressed: () async {
                                       Get.back();
                                       SmartDialog.showLoading(msg: '正在提交');
@@ -264,17 +267,17 @@ class VideoPopupMenu extends StatelessWidget {
                   _VideoCustomAction(
                     '拉黑：${videoItem.owner.name}',
                     const Icon(MdiIcons.cancel, size: 16),
-                    () => showDialog(
+                    () => showPiliDialog(
                       context: context,
                       builder: (context) {
-                        return AlertDialog(
+                        return PiliAlert(
                           title: const Text('提示'),
                           content: Text(
                             '确定拉黑:${videoItem.owner.name}(${videoItem.owner.mid})?'
                             '\n\n注：被拉黑的Up可以在隐私设置-黑名单管理中解除',
                           ),
                           actions: [
-                            TextButton(
+                            PiliButton.text(
                               onPressed: () {
                                 Get.back();
                                 Pref.setBlackMid(videoItem.owner.mid!);
@@ -282,7 +285,7 @@ class VideoPopupMenu extends StatelessWidget {
                               },
                               child: const Text('本地屏蔽'),
                             ),
-                            TextButton(
+                            PiliButton.text(
                               onPressed: Get.back,
                               child: Text(
                                 '取消',
@@ -291,7 +294,7 @@ class VideoPopupMenu extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            TextButton(
+                            PiliButton.text(
                               onPressed: () async {
                                 Get.back();
                                 final res = await VideoHttp.relationMod(
@@ -322,7 +325,7 @@ class VideoPopupMenu extends StatelessWidget {
                 ),
               ]
               .map(
-                (e) => PopupMenuItem(
+                (e) => PiliMenuItem(
                   height: menuItemHeight,
                   onTap: e.onTap,
                   child: Row(

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/models/dynamics/result.dart';
 import 'package:PiliPlus/pages/dynamics_repost/view.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -33,8 +35,8 @@ class ActionPanel extends StatelessWidget {
         Expanded(
           child: Builder(
             builder: (context) {
-              return TextButton.icon(
-                onPressed: () => showModalBottomSheet(
+              return PiliButton.textIcon(
+                onPressed: () => showPiliSheet(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
@@ -68,7 +70,7 @@ class ActionPanel extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: TextButton.icon(
+          child: PiliButton.textIcon(
             onPressed: () => PageUtils.pushDynDetail(
               item,
               isPush: true,
@@ -107,7 +109,7 @@ class ActionPanel extends StatelessWidget {
                 color: color,
                 semanticLabel: label,
               );
-              return TextButton.icon(
+              return PiliButton.textIcon(
                 onPressed: () => RequestUtils.onLikeDynamic(
                   item,
                   likeIcon.color == primary,

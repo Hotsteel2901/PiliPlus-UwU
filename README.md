@@ -15,6 +15,7 @@
 ![GitHub all releases](https://img.shields.io/github/downloads/bggRGjQaUbCoE/PiliPlus/total) 
 </div>
     <p>使用Flutter开发的BiliBili第三方客户端</p>
+<p><strong>PiliPlus-UwU · Prism UI</strong> · <a href="docs/prism/STATUS.zh-CN.md">本版截图、构建方法与验证边界</a> · <a href="docs/prism/COVERAGE.zh-CN.md">逐页接入清单</a><br/>下方保留的是上游旧版截图和下载入口，不代表本次调试构建。</p>
     
 <img src="assets/screenshots/510shots_so.png" width="32%" alt="home" />
 <img src="assets/screenshots/174shots_so.png" width="32%" alt="home" />

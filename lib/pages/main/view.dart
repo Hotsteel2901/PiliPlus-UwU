@@ -1,7 +1,10 @@
 import 'dart:io';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/destinations.dart';
+import 'package:PiliPlus/common/prism/overlay.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/main_layout.dart';
@@ -29,15 +32,12 @@ class MainApp extends StatefulWidget {
   State<MainApp> createState() => _MainAppState();
 }
 
-class _MainAppState extends PopScopeState<MainApp>
+class _MainAppState extends State<MainApp>
     with RouteAware, RouteAwareMixin, WidgetsBindingObserver {
   final _mainController = Get.put(MainController());
   late EdgeInsets _padding;
   late ColorScheme _colorScheme;
   Brightness? _brightness;
-
-  @override
-  bool get initCanPop => false;
 
   @override
   void initState() {
@@ -131,8 +131,8 @@ class _MainAppState extends PopScopeState<MainApp>
     }
   }
 
-  @override
   void onPopInvokedWithResult(bool didPop, Object? result) {
+    if (didPop) return;
     if (_mainController.directExitOnBack) {
       _onBack();
     } else {
@@ -151,60 +151,15 @@ class _MainAppState extends PopScopeState<MainApp>
   Widget? get _bottomNav {
     Widget? bottomNav;
     if (_mainController.navigationBars.length > 1) {
-      if (_mainController.floatingNavBar) {
-        bottomNav = Obx(
-          () => FloatingNavigationBar(
-            onDestinationSelected: _mainController.setIndex,
-            selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => FloatingNavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      } else if (_mainController.enableMYBar) {
-        bottomNav = Obx(
-          () => NavigationBar(
-            maintainBottomViewPadding: true,
-            onDestinationSelected: _mainController.setIndex,
-            selectedIndex: _mainController.selectedIndex.value,
-            destinations: _mainController.navigationBars
-                .map(
-                  (e) => NavigationDestination(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    selectedIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      } else {
-        bottomNav = Obx(
-          () => BottomNavigationBar(
-            currentIndex: _mainController.selectedIndex.value,
-            onTap: _mainController.setIndex,
-            iconSize: 16,
-            selectedFontSize: 12,
-            unselectedFontSize: 12,
-            type: .fixed,
-            items: _mainController.navigationBars
-                .map(
-                  (e) => BottomNavigationBarItem(
-                    label: e.label,
-                    icon: _buildIcon(type: e),
-                    activeIcon: _buildIcon(type: e, selected: true),
-                  ),
-                )
-                .toList(),
-          ),
-        );
-      }
+      bottomNav = Obx(
+        () => PiliNavigation(
+          selectedIndex: _mainController.selectedIndex.value,
+          destinations: _destinations,
+          onSelected: _mainController.setIndex,
+          floating: _mainController.floatingNavBar,
+          compact: !_mainController.enableMYBar,
+        ),
+      );
 
       if (_mainController.hideBottomBar) {
         if (_mainController.barOffset case final barOffset?) {
@@ -234,76 +189,29 @@ class _MainAppState extends PopScopeState<MainApp>
     return bottomNav;
   }
 
+  List<PiliDestination> get _destinations => [
+    for (final (index, entry) in _mainController.navigationBars.indexed)
+      (
+        label: entry.label,
+        icon: _buildIcon(
+          type: entry,
+          selected: index == _mainController.selectedIndex.value,
+        ),
+      ),
+  ];
+
   Widget _sideBar() {
     if (_mainController.navigationBars.length > 1) {
-      if (MediaQuery.isTabletOf(context) && _mainController.optTabletNav) {
-        return Padding(
-          padding: const .only(top: 25),
-          child: MediaQuery.removePadding(
-            context: context,
-            removeRight: true,
-            child: Obx(
-              () => DrawerTheme(
-                data: DrawerThemeData(
-                  width:
-                      (_mainController.hideSideBarLabel ? 80 : 130) +
-                      _padding.left,
-                ),
-                child: NavigationDrawer(
-                  /// apply `lib/scripts/navigation_drawer.patch`
-                  flex: 5,
-                  backgroundColor: Colors.transparent,
-                  onDestinationSelected: _mainController.setIndex,
-                  selectedIndex: _mainController.selectedIndex.value,
-                  header: Expanded(flex: 4, child: userAndSearchVertical()),
-                  tilePadding: const .symmetric(vertical: 5, horizontal: 12),
-                  indicatorShape: _mainController.hideSideBarLabel
-                      ? const RoundedRectangleBorder(
-                          borderRadius: .all(.circular(12)),
-                        )
-                      : const RoundedRectangleBorder(
-                          borderRadius: .all(.circular(16)),
-                        ),
-                  children: _mainController.navigationBars
-                      .map(
-                        (e) => NavigationDrawerDestination(
-                          label: _mainController.hideSideBarLabel
-                              ? Semantics(
-                                  label: e.label,
-                                  child: const SizedBox.shrink(),
-                                )
-                              : Text(e.label),
-                          icon: _buildIcon(type: e),
-                          selectedIcon: _buildIcon(
-                            type: e,
-                            selected: true,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
-              ),
-            ),
-          ),
-        );
-      }
       return Obx(
-        () => NavigationRail(
-          groupAlignment: 0.5,
-          labelType: _mainController.hideSideBarLabel ? .none : .selected,
-          leading: userAndSearchVertical(),
-          backgroundColor: Colors.transparent,
-          onDestinationSelected: _mainController.setIndex,
+        () => PiliSidebar(
           selectedIndex: _mainController.selectedIndex.value,
-          destinations: _mainController.navigationBars
-              .map(
-                (e) => NavigationRailDestination(
-                  label: Text(e.label),
-                  icon: _buildIcon(type: e),
-                  selectedIcon: _buildIcon(type: e, selected: true),
-                ),
-              )
-              .toList(),
+          destinations: _destinations,
+          onSelected: _mainController.setIndex,
+          expanded:
+              MediaQuery.isTabletOf(context) &&
+              _mainController.optTabletNav &&
+              !_mainController.hideSideBarLabel,
+          header: userAndSearchVertical(),
         ),
       );
     }
@@ -359,13 +267,29 @@ class _MainAppState extends PopScopeState<MainApp>
       padding = .only(top: _padding.top, right: _padding.right);
     }
 
-    child = Material(
+    child = PiliPageSurface(
       child: MainLayout(
         sideBar: sideBar,
         bottomNav: bottomNav,
         body: Padding(padding: padding, child: child),
       ),
     );
+
+    final contents = child;
+    child = Obx(() {
+      final atRoot =
+          _mainController.selectedIndex.value == 0 ||
+          _mainController.directExitOnBack;
+      return ValueListenableBuilder(
+        valueListenable: PiliBackOverlay.visible,
+        builder: (context, overlay, child) => popScope(
+          canPop: Platform.isAndroid && atRoot && !overlay,
+          onPopInvokedWithResult: onPopInvokedWithResult,
+          child: child!,
+        ),
+        child: contents,
+      );
+    });
 
     if (PlatformUtils.isMobile) {
       return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -405,11 +329,12 @@ class _MainAppState extends PopScopeState<MainApp>
 
   Widget userAndSearchVertical() {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
         const SizedBox(height: 8),
         msgBadge(_mainController),
-        IconButton(
+        PiliIconButton(
           tooltip: '搜索',
           icon: const Icon(
             Icons.search_outlined,

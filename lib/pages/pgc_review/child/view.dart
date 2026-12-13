@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -102,7 +105,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
         );
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             height: 1,
             color: theme.colorScheme.outline.withValues(alpha: 0.1),
           );
@@ -128,9 +131,9 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
 
   Widget _itemWidget(ThemeData theme, int index, PgcReviewItemModel item) {
     final author = item.author!;
-    void showMore() => showDialog(
+    void showMore() => showPiliDialog(
       context: context,
-      builder: (context) => SimpleDialog(
+      builder: (context) => PiliChoices(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
@@ -139,7 +142,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
               child: const Text('编辑', style: TextStyle(fontSize: 14)),
               onPressed: () {
                 Get.back();
-                showModalBottomSheet(
+                showPiliSheet(
                   context: context,
                   useSafeArea: true,
                   isScrollControlled: true,
@@ -185,7 +188,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: isLongReview
             ? () => ArticlePage.toArticlePage(
                 id: item.articleId!.toString(),
@@ -314,7 +317,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                       if (!isLongReview)
                         SizedBox(
                           height: 32,
-                          child: TextButton(
+                          child: PiliButton.text(
                             style: const ButtonStyle(
                               visualDensity: .compact,
                               tapTargetSize: .shrinkWrap,
@@ -337,7 +340,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                         ),
                       SizedBox(
                         height: 32,
-                        child: TextButton(
+                        child: PiliButton.text(
                           style: style,
                           onPressed: isLongReview
                               ? null
@@ -396,7 +399,7 @@ class _PgcReviewChildPageState extends State<PgcReviewChildPage>
                     );
             },
           ),
-          TextButton.icon(
+          PiliButton.textIcon(
             style: Style.buttonStyle,
             onPressed: _controller.queryBySort,
             icon: Icon(

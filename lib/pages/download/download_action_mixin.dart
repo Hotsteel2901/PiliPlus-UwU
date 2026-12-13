@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/models_new/download/bili_download_entry_info.dart';
 import 'package:PiliPlus/models_new/download/download_info.dart';
 import 'package:PiliPlus/pages/common/multi_select/base.dart';
@@ -142,29 +144,29 @@ mixin BaseDownloadActionMixin<
 
   void _showUpdateMenu(BuildContext context) {
     final renderBox = context.findRenderObject() as RenderBox;
-    showMenu(
+    showPiliMenu(
       context: context,
       position: PageUtils.menuPosition(
         renderBox.localToGlobal(renderBox.size.bottomLeft(.zero)),
       ),
       items: [
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: _onUpdateDm,
           child: const Text('更新弹幕'),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: _onUpdateSeg,
           child: const Text('更新片段'),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: _onUpdateSeasonInfo,
           child: const Text('更新合集信息'),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: _onUpdateVolume,
           child: const Text('更新音量均衡'),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           onTap: _onUpdatePlayInfo,
           child: const Text('更新字幕、分段信息'),
         ),
@@ -174,7 +176,7 @@ mixin BaseDownloadActionMixin<
 
   Widget updateBtn() {
     return Builder(
-      builder: (context) => TextButton(
+      builder: (context) => PiliButton.text(
         style: TextButton.styleFrom(visualDensity: .compact),
         onPressed: () => _showUpdateMenu(context),
         child: Text('更新', style: TextStyle(color: colorScheme.onSurface)),

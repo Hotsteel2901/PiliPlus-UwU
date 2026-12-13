@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
@@ -67,9 +70,9 @@ class _SettingsSearchPageState
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         actions: [
-          IconButton(
+          PiliIconButton(
             onPressed: () {
               if (_textEditingController.text.isNotEmpty) {
                 _textEditingController.clear();
@@ -82,7 +85,7 @@ class _SettingsSearchPageState
           ),
           const SizedBox(width: 10),
         ],
-        title: TextField(
+        title: PiliTextField(
           autofocus: true,
           controller: _textEditingController,
           textAlignVertical: TextAlignVertical.center,

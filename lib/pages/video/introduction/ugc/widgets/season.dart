@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
 import 'package:PiliPlus/models_new/video/video_detail/ugc_season.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
@@ -68,7 +69,7 @@ class _SeasonPanelState extends State<SeasonPanel> {
       child: Material(
         color: colorScheme.onInverseSurface,
         borderRadius: const .all(.circular(6)),
-        child: InkWell(
+        child: PiliPress(
           borderRadius: const .all(.circular(6)),
           onTap: widget.canTap
               ? () => widget.showEpisodes(type: .season)

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
@@ -419,7 +421,7 @@ class OpusContent extends StatelessWidget {
                   placeholder: (_, _) => const SizedBox.shrink(),
                 );
               } else {
-                return const Divider();
+                return const PiliDivider();
               }
             case 5 when (element.list?.children?.isNotEmpty == true):
               return Text.rich(
@@ -1117,7 +1119,7 @@ class OpusContent extends StatelessWidget {
               );
               if (!(type == 'LINK_CARD_TYPE_ITEM_NULL' ||
                   type == 'LINK_CARD_TYPE_GOODS')) {
-                child = InkWell(
+                child = PiliPress(
                   onTap: () {
                     try {
                       switch (type) {
@@ -1303,7 +1305,7 @@ Widget moduleBlockedItem(
     VisualDensity? visualDensity,
     EdgeInsetsGeometry? padding,
   }) {
-    return FilledButton.tonal(
+    return PiliButton.tonal(
       style: FilledButton.styleFrom(
         tapTargetSize: .shrinkWrap,
         visualDensity: visualDensity,
@@ -1427,7 +1429,7 @@ Widget opusCollection(ColorScheme colorScheme, ModuleCollection item) {
     child: Material(
       borderRadius: const .all(.circular(8)),
       color: colorScheme.onInverseSurface,
-      child: InkWell(
+      child: PiliPress(
         borderRadius: const .all(.circular(8)),
         onTap: () => Get.toNamed(
           '/articleList',

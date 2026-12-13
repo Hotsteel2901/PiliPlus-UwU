@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
@@ -32,11 +36,11 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
     final ThemeData theme = Theme.of(context);
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('全部标签'),
         actions: _controller.isLogin
             ? [
-                TextButton(
+                PiliButton.text(
                   onPressed: _controller.onEdit,
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -83,7 +87,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  TabBar(
+                  PiliTabs(
                     isScrollable: true,
                     tabAlignment: TabAlignment.start,
                     controller: _controller.tabController,
@@ -234,7 +238,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
           return;
         }
 
-        Get.to(
+        PiliRoute.open(
           LiveAreaDetailPage(
             areaId: item.id,
             parentAreaId: item.parentId,
@@ -329,7 +333,7 @@ class _LiveAreaPageState extends State<LiveAreaPage> {
                 return;
               }
 
-              Get.to(
+              PiliRoute.open(
                 LiveAreaDetailPage(
                   areaId: item.id,
                   parentAreaId: item.parentId,

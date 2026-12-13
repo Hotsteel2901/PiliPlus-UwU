@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/utils/extension/box_ext.dart';
@@ -120,7 +122,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
         itemCount: fonts.length,
         itemBuilder: (context, index) {
           final font = fonts[index];
-          return ListTile(
+          return PiliListTile(
             minTileHeight: _tileHeight,
             tileColor: _tileColor(font),
             onTap: () => _onFontChanged(font, isCustom: true),
@@ -148,10 +150,10 @@ class _FontSettingPageState extends State<FontSettingPage> {
       customFonts = null;
     }
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('App字体设置'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: () => setState(() {
               _appFont = (fontFamily: null, isCustom: false);
               _selectedWeight = _normalFontWeight;
@@ -159,7 +161,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
             }),
             child: const Text('重置'),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: _saveFontSetting,
             child: const Text('确定'),
           ),
@@ -193,7 +195,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
               ),
             ),
             isPortrait
-                ? Divider(
+                ? PiliDivider(
                     height: 1,
                     color: colorScheme.primary.withValues(alpha: 0.3),
                   )
@@ -261,7 +263,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                         controller: scrollController,
                         slivers: [
                           SliverToBoxAdapter(
-                            child: ListTile(
+                            child: PiliListTile(
                               minTileHeight: _tileHeight,
                               tileColor: _tileColor(null),
                               onTap: () => _onFontChanged(null),
@@ -270,7 +272,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                           ),
                           if (FontUtils.isCustom)
                             SliverToBoxAdapter(
-                              child: ListTile(
+                              child: PiliListTile(
                                 minTileHeight: _tileHeight,
                                 tileColor: _tileColor(FontUtils.fontFamily),
                                 onTap: () => _onFontChanged(
@@ -288,7 +290,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                               itemCount: _fonts.length,
                               itemBuilder: (context, index) {
                                 final font = _fonts[index];
-                                return ListTile(
+                                return PiliListTile(
                                   minTileHeight: _tileHeight,
                                   tileColor: _tileColor(font),
                                   onTap: () => _onFontChanged(font),
@@ -315,7 +317,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                           ),
                         ),
                         Expanded(
-                          child: Slider(
+                          child: PiliSlider(
                             padding: .zero,
                             value: _selectedWeight.toDouble(),
                             min: 0,
@@ -350,7 +352,7 @@ class _FontSettingPageState extends State<FontSettingPage> {
                           child: Text('小', style: TextStyle(fontSize: 11.9)),
                         ),
                         Expanded(
-                          child: Slider(
+                          child: PiliSlider(
                             padding: .zero,
                             value: _selectedScale,
                             min: 0.85,

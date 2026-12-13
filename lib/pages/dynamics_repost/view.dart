@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/draggable_sheet/dyn.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/text_field.dart';
@@ -171,7 +173,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
     _buildRefWidget(),
   ];
 
-  Widget _buildRefWidget() => Card(
+  Widget _buildRefWidget() => PiliCard(
     margin: const EdgeInsets.symmetric(horizontal: 16),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -269,7 +271,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const Spacer(),
-            TextButton(
+            PiliButton.text(
               onPressed: onPublishThrottle,
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(
@@ -294,7 +296,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
                 child: SizedBox(
                   width: 34,
                   height: 34,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: '返回',
                     style: ButtonStyle(
                       padding: const WidgetStatePropertyAll(EdgeInsets.zero),
@@ -322,7 +324,7 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
               ),
               Align(
                 alignment: Alignment.centerRight,
-                child: FilledButton.tonal(
+                child: PiliButton.tonal(
                   onPressed: onPublishThrottle,
                   style: FilledButton.styleFrom(
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -388,11 +390,11 @@ class _RepostPanelState extends CommonRichTextPubPageState<RepostPanel>
 
   List<Widget> _buildDismiss() => [
     const SizedBox(height: 10),
-    Divider(
+    PiliDivider(
       height: 1,
       color: theme.colorScheme.outline.withValues(alpha: 0.1),
     ),
-    ListTile(
+    PiliListTile(
       dense: true,
       onTap: Get.back,
       title: Center(

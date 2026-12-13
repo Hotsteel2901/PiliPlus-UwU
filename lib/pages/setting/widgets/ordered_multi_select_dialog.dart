@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/pages/setting/widgets/checkbox_num_list_tile.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
@@ -33,7 +35,7 @@ class _OrderedMultiSelectDialogState<T>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AlertDialog(
+    return PiliAlert(
       clipBehavior: Clip.hardEdge,
       title: widget.title,
       contentPadding: const EdgeInsets.only(top: 12),
@@ -77,7 +79,7 @@ class _OrderedMultiSelectDialogState<T>
       ),
       actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
@@ -86,7 +88,7 @@ class _OrderedMultiSelectDialogState<T>
             ),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             assert(_tempValues.values.isSorted(Comparable.compare));
             Get.back(result: _tempValues.keys.toList());

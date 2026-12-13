@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,12 +38,12 @@ class _SliderDialogState extends State<SliderDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return PiliAlert(
       title: widget.title,
       contentPadding: const .only(top: 20, left: 8, right: 8, bottom: 8),
       content: SizedBox(
         height: 40,
-        child: Slider(
+        child: PiliSlider(
           value: _tempValue,
           min: widget.min,
           max: widget.max,
@@ -56,14 +58,14 @@ class _SliderDialogState extends State<SliderDialog> {
         ),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Navigator.of(context).pop,
           child: Text(
             '取消',
             style: TextStyle(color: Theme.of(context).colorScheme.outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () => Navigator.pop(context, _tempValue),
           child: const Text('确定'),
         ),

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/pages/setting/widgets/checkbox_num.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -185,13 +186,13 @@ class OrderedCheckboxListTile extends StatelessWidget {
         checkboxTheme.fillColor?.resolve(states) ??
         theme.colorScheme.secondary;
     return MergeSemantics(
-      child: ListTile(
+      child: PiliListTile(
         selectedColor: effectiveActiveColor,
         leading: control,
         title: title,
         subtitle: subtitle,
         trailing: trailing,
-        isThreeLine: isThreeLine,
+        isThreeLine: isThreeLine ?? false,
         dense: dense,
         enabled: onChanged != null,
         onTap: onChanged != null ? () => onChanged!(value) : null,

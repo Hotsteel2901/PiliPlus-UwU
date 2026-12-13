@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/fav_pgc_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -90,7 +91,7 @@ class _FavPgcChildPageState extends State<FavPgcChildPage>
                 ),
                 const SizedBox(width: 12),
                 Obx(
-                  () => Checkbox(
+                  () => PiliCheckbox(
                     value: _favPgcController.allSelected.value,
                     onChanged: (value) {
                       _favPgcController.handleSelect(

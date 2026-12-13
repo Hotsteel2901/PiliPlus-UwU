@@ -1,5 +1,9 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/skeleton/video_card_v.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -27,6 +31,7 @@ import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class ColorSelectPage extends StatefulWidget {
   const ColorSelectPage({super.key});
@@ -82,15 +87,15 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
       context,
     ).copyWith(top: 0, bottom: 0);
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('选择应用主题')),
+      appBar: const PiliAppBar(title: Text('选择应用主题')),
       body: ListView(
         padding: .only(
           bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
         ),
         children: [
-          ListTile(
+          PiliListTile(
             onTap: () async {
-              final result = await showDialog<ThemeType>(
+              final result = await showPiliDialog<ThemeType>(
                 context: context,
                 builder: (context) => SelectDialog<ThemeType>(
                   title: '主题模式',
@@ -125,7 +130,7 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
                   (_dynamicSchemeVariant, _dynamicSchemeVariant.variantName),
               itemBuilder: (_) => FlexSchemeVariant.values
                   .map(
-                    (e) => PopupMenuItem(value: e, child: Text(e.variantName)),
+                    (e) => PiliMenuItem(value: e, child: Text(e.variantName)),
                   )
                   .toList(),
               onSelected: (value, setState) {
@@ -138,10 +143,10 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
           ),
           if (!Platform.isIOS)
             Obx(
-              () => ListTile(
+              () => PiliListTile(
                 title: const Text('动态取色'),
                 leading: ExcludeFocus(
-                  child: Checkbox(
+                  child: PiliCheckbox(
                     value: ctr.dynamicColor.value,
                     onChanged: _onChanged,
                     materialTapTargetSize: .shrinkWrap,
@@ -183,9 +188,9 @@ class _ColorSelectPageState extends State<ColorSelectPage> {
               return GestureDetector(
                 behavior: .opaque,
                 onTap: () {
-                  showDialog(
+                  showPiliDialog(
                     context: context,
-                    builder: (context) => AlertDialog(
+                    builder: (context) => PiliAlert(
                       clipBehavior: .hardEdge,
                       contentPadding: const .symmetric(vertical: 16),
                       title: const Text('Color Picker'),
@@ -287,7 +292,7 @@ class _Preview extends StatelessWidget {
     const cardV = Expanded(
       child: SizedBox(
         height: 200,
-        child: Card(child: VideoCardVSkeleton(skeleton: false)),
+        child: PiliCard(child: VideoCardVSkeleton(skeleton: false)),
       ),
     );
     final child = Column(
@@ -321,12 +326,12 @@ class _Preview extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              IconButton(
+              PiliIconButton(
                 onPressed: () {},
                 icon: const Icon(Icons.notifications_none),
               ),
               const SizedBox(width: 8),
-              IconButton(
+              PiliIconButton(
                 style: IconButton.styleFrom(
                   padding: .zero,
                   backgroundColor: colorScheme.onInverseSurface,
@@ -346,7 +351,7 @@ class _Preview extends StatelessWidget {
           length: HomeTabType.values.length,
           child: SizedBox(
             height: 42,
-            child: TabBar(
+            child: PiliTabs(
               dividerHeight: 0,
               tabs: HomeTabType.values.map((e) => Tab(text: e.label)).toList(),
             ),
@@ -362,10 +367,12 @@ class _Preview extends StatelessWidget {
         cardH,
         cardH,
         const SizedBox(height: 5),
-        NavigationBar(
+        prism.NavigationBar(
+          selectedIndex: 0,
+          onDestinationSelected: (_) {},
           destinations: NavigationBarType.values
               .map(
-                (item) => NavigationDestination(
+                (item) => prism.NavigationDestination(
                   icon: item.icon,
                   label: item.label,
                 ),

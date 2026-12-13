@@ -1,6 +1,8 @@
 import 'dart:convert' show jsonDecode;
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/main.dart';
 import 'package:PiliPlus/plugin/linux_webview.dart';
@@ -18,7 +20,7 @@ class GeetestWebviewDialog extends StatefulWidget {
   State<GeetestWebviewDialog> createState() => _GeetestWebviewDialogState();
 
   static Future<Map<String, dynamic>?> geetest(String gt, String challenge) {
-    return showDialog<Map<String, dynamic>>(
+    return showPiliDialog<Map<String, dynamic>>(
       context: Get.context!,
       builder: (context) => GeetestWebviewDialog(gt, challenge),
     );
@@ -58,7 +60,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
     final html = _buildHtml(widget.gt, widget.challenge);
 
     if (Platform.isLinux) {
-      return AlertDialog(
+      return PiliAlert(
         title: const Text('验证码'),
         content: SizedBox(
           width: 300,
@@ -154,7 +156,7 @@ class _GeetestWebviewDialogState extends State<GeetestWebviewDialog> {
         Positioned(
           left: 8,
           top: 8,
-          child: IconButton(
+          child: PiliIconButton(
             icon: const Icon(Icons.close),
             onPressed: Get.back,
             tooltip: '关闭',

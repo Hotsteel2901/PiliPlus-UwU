@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
 import 'package:PiliPlus/models/dynamics/result.dart'
@@ -82,11 +85,11 @@ List<SettingsModel> get dynSettings => [
 
 void _showDynDialog(BuildContext context) {
   String dynamicPeriod = Pref.dynamicPeriod.toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('检查周期'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: dynamicPeriod,
         keyboardType: TextInputType.number,
@@ -95,14 +98,14 @@ void _showDynDialog(BuildContext context) {
         decoration: const InputDecoration(suffixText: 'min'),
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () {
             try {
               final val = int.parse(dynamicPeriod);

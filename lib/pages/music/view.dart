@@ -1,6 +1,10 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -72,7 +76,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar() => AppBar(
+  PreferredSizeWidget _buildAppBar() => PiliAppBar(
     title: Padding(
       padding: const EdgeInsets.only(right: 12),
       child: Obx(
@@ -229,7 +233,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
       IconData? activatedIcon,
     }) {
       final color = status ? primary : outline;
-      return TextButton.icon(
+      return PiliButton.textIcon(
         onPressed: onPressed,
         icon: Icon(
           status ? activatedIcon : icon,
@@ -393,7 +397,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     );
     return onTap == null
         ? child
-        : InkWell(
+        : PiliPress(
             onTap: onTap,
             borderRadius: const BorderRadius.all(Radius.circular(6)),
             child: Padding(
@@ -417,7 +421,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
     final textTheme = theme.textTheme;
     return SizedBox(
       width: maxWidth,
-      child: Card(
+      child: PiliCard(
         margin: const EdgeInsets.all(8),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -487,7 +491,8 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                                     fontSize: 11,
                                   ),
                             if (item.mvCid != 0)
-                              GestureDetector(
+                              VideoPress(
+                                identity: item,
                                 onTap: () => PageUtils.toVideoPage(
                                   bvid: item.mvBvid,
                                   cid: item.mvCid,
@@ -553,7 +558,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                   if (!item.musicSource.isNullOrEmpty) '出处：${item.musicSource}',
                 ].join('\n'),
               ),
-              const Divider(),
+              const PiliDivider(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -563,7 +568,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                   _buildRank(
                     item.musicRelation,
                     '使用稿件量',
-                    () => Get.to(
+                    () => PiliRoute.open(
                       const MusicRecommendPage(),
                       arguments: (id: controller.musicId, item: item),
                     ),

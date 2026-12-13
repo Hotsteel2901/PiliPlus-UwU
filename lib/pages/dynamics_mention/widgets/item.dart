@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/dynamic/dyn_mention/item.dart';
 import 'package:PiliPlus/utils/num_utils.dart';
@@ -19,7 +21,7 @@ class DynMentionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       type: MaterialType.transparency,
-      child: ListTile(
+      child: PiliListTile(
         dense: true,
         onTap: onTap,
         visualDensity: .standard,
@@ -41,7 +43,7 @@ class DynMentionItem extends StatelessWidget {
               ),
         trailing: onCheck == null
             ? null
-            : Checkbox(
+            : PiliCheckbox(
                 tristate: false,
                 value: item.checked,
                 onChanged: (value) {

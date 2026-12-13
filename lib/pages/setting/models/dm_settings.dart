@@ -1,5 +1,8 @@
 import 'dart:math' show max;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
@@ -56,11 +59,11 @@ List<SettingsModel> get dmSettings => [
 
 void _showDmHeightDialog(BuildContext context, VoidCallback setState) {
   String danmakuLineHeight = Pref.danmakuLineHeight.toString();
-  showDialog(
+  showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       title: const Text('弹幕行高'),
-      content: TextFormField(
+      content: piliTextFormField(
         autofocus: true,
         initialValue: danmakuLineHeight,
         keyboardType: const .numberWithOptions(decimal: true),
@@ -68,14 +71,14 @@ void _showDmHeightDialog(BuildContext context, VoidCallback setState) {
         inputFormatters: FilteringText.decimal,
       ),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
             style: TextStyle(color: ColorScheme.of(context).outline),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () async {
             try {
               final val = max(

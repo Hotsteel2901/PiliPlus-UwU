@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -86,7 +87,7 @@ class _MemberAudioState extends State<MemberAudio>
                           ),
                           Padding(
                             padding: const EdgeInsets.only(left: 6),
-                            child: TextButton.icon(
+                            child: PiliButton.textIcon(
                               style: Style.buttonStyle,
                               onPressed: _controller.toViewPlayAll,
                               icon: Icon(

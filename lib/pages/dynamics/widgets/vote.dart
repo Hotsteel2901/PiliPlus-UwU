@@ -1,5 +1,9 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/avatars.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -115,7 +119,7 @@ class _VotePanelState extends State<VotePanel> {
         Padding(
           padding: const EdgeInsets.only(top: 8),
           child: Obx(
-            () => OutlinedButton(
+            () => PiliButton.outlined(
               onPressed: groupValue.isNotEmpty
                   ? () async {
                       final res = await widget.onVote(
@@ -156,18 +160,18 @@ class _VotePanelState extends State<VotePanel> {
               return GestureDetector(
                 behavior: .opaque,
                 onTap: () {
-                  showDialog(
+                  showPiliDialog(
                     context: context,
                     builder: (context) {
                       final colorScheme = ColorScheme.of(context);
-                      return SimpleDialog(
+                      return PiliChoices(
                         clipBehavior: .hardEdge,
                         title: const Text('关注的人的投票'),
                         contentPadding: const .only(bottom: 12),
                         titlePadding: const .fromLTRB(20, 20, 20, 10),
                         children: list
                             .map(
-                              (e) => ListTile(
+                              (e) => PiliListTile(
                                 dense: true,
                                 onTap: () =>
                                     Get.toNamed('/member?mid=${e.mid}'),
@@ -316,13 +320,13 @@ class _VotePanelState extends State<VotePanel> {
           .map((e) => SourceModel(url: e.imgUrl!))
           .toList(),
     );
-    return Card(
+    return PiliCard(
       shape: const RoundedRectangleBorder(borderRadius: .all(.circular(6))),
       child: Builder(
         builder: (context) {
           final opt = _voteInfo.options[index];
           final selected = groupValue.contains(opt.optIdx);
-          return InkWell(
+          return PiliPress(
             onTap: !_enabled
                 ? null
                 : () => _onSelected(context, !selected, opt.optIdx!),
@@ -379,7 +383,7 @@ class _VotePanelState extends State<VotePanel> {
                         left: 0,
                         right: 0,
                         bottom: -1,
-                        child: LinearProgressIndicator(
+                        child: PiliLinearProgress(
                           // ignore: deprecated_member_use
                           year2023: true,
                           value: _percentage[index],
@@ -480,12 +484,12 @@ class PercentageChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return Tooltip(
+    return PiliHint(
       message: label,
       child: Material(
         borderRadius: const .all(.circular(8)),
         color: selected ? colorScheme.secondaryContainer : null,
-        child: InkWell(
+        child: PiliPress(
           onTap: onSelected,
           borderRadius: const .all(.circular(8)),
           child: Container(
@@ -537,9 +541,9 @@ Future<void> showVoteDialog(
   final voteInfo = await DynamicsHttp.voteInfo(voteId);
   if (context.mounted) {
     if (voteInfo case Success(:final response)) {
-      showDialog(
+      showPiliDialog(
         context: context,
-        builder: (context) => Dialog(
+        builder: (context) => PiliDialog(
           constraints: const BoxConstraints(minWidth: 280, maxWidth: 625),
           child: Padding(
             padding: const .all(24),

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/host.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
 import 'package:PiliPlus/plugin/pl_player/controller.dart';
@@ -30,7 +32,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
       maxWidth: 512,
       padding: padding,
       child: theme != null
-          ? Theme(
+          ? PiliLocalTheme(
               data: theme,
               child: StatefulBuilder(builder: builder),
             )
@@ -185,7 +187,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                         mainAxisAlignment: .spaceBetween,
                         children: [
                           Text('智能云屏蔽 ${DanmakuOptions.danmakuWeight} 级'),
-                          TextButton(
+                          PiliButton.text(
                             style: TextButton.styleFrom(
                               padding: EdgeInsets.zero,
                               minimumSize: Size.zero,
@@ -205,7 +207,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                       ),
                       Padding(
                         padding: sliderPadding,
-                        child: Slider(
+                        child: PiliSlider(
                           min: 0,
                           max: 11,
                           value: DanmakuOptions.danmakuWeight.toDouble(),
@@ -286,7 +288,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0.1,
                         max: 1,
                         value: DanmakuOptions.danmakuShowArea,
@@ -306,7 +308,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 1,
                         value: plPlayerController.danmakuOpacity.value,
@@ -327,7 +329,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 8,
                         value: DanmakuOptions.danmakuFontWeight.toDouble(),
@@ -345,7 +347,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 5,
                         value: DanmakuOptions.danmakuStrokeWidth,
@@ -365,7 +367,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0.5,
                         max: 2.5,
                         value: DanmakuOptions.danmakuFontScale,
@@ -386,7 +388,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0.5,
                         max: 2.5,
                         value: DanmakuOptions.danmakuFontScaleFS,
@@ -405,7 +407,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 1,
                         max: 50,
                         value: DanmakuOptions.danmakuDuration,
@@ -425,7 +427,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 1,
                         max: 50,
                         value: DanmakuOptions.danmakuStaticDuration,
@@ -443,7 +445,7 @@ mixin HeaderMixin<T extends StatefulWidget> on State<T> {
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 1.0,
                         max: 3.0,
                         value: DanmakuOptions.danmakuLineHeight,

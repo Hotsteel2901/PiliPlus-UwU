@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -83,7 +84,7 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                 ),
                 const SizedBox(width: 12),
                 Obx(
-                  () => Checkbox(
+                  () => PiliCheckbox(
                     value: _favNoteController.allSelected.value,
                     onChanged: (value) {
                       _favNoteController.handleSelect(
@@ -109,7 +110,7 @@ class _FavNoteChildPageState extends State<FavNoteChildPage>
                   ),
                 ),
                 const Spacer(),
-                FilledButton.tonal(
+                PiliButton.tonal(
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,

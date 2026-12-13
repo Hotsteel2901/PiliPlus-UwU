@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
@@ -70,10 +74,10 @@ class _BlackListPageState extends State<BlackListPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('黑名单管理')),
+      appBar: const PiliAppBar(title: Text('黑名单管理')),
       body: Column(
         children: [
-          TabBar(
+          PiliTabs(
             controller: _tabController,
             tabs: _BlockType.values.map((e) => Tab(text: e.label)).toList(),
           ),
@@ -131,7 +135,7 @@ class _BlackListPageState extends State<BlackListPage>
     showConfirmDialog(
       context: context,
       title: const Text('屏蔽用户'),
-      content: TextField(
+      content: PiliTextField(
         autofocus: true,
         textInputAction: .done,
         keyboardType: .number,
@@ -176,12 +180,12 @@ class _BlackListPageState extends State<BlackListPage>
           spacing: kFloatingActionButtonMargin,
           mainAxisSize: .min,
           children: [
-            FloatingActionButton(
+            PiliFab(
               tooltip: '导入/导出',
               onPressed: _showImportExportDialog,
               child: const Icon(Icons.swap_vert, size: 26),
             ),
-            FloatingActionButton(
+            PiliFab(
               tooltip: '添加',
               onPressed: _showAddMidDialog,
               child: const Icon(Icons.add),
@@ -253,7 +257,7 @@ class _BlackListPageState extends State<BlackListPage>
                     _blackListController.onLoadMore();
                   }
                   final item = response[index];
-                  return ListTile(
+                  return PiliListTile(
                     visualDensity: .standard,
                     onTap: () => Get.toNamed('/member?mid=${item.mid}'),
                     leading: NetworkImgLayer(
@@ -275,7 +279,7 @@ class _BlackListPageState extends State<BlackListPage>
                       overflow: TextOverflow.ellipsis,
                     ),
                     dense: true,
-                    trailing: TextButton(
+                    trailing: PiliButton.text(
                       onPressed: () async {
                         final removed = await _blackListController.onRemove(
                           context,

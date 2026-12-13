@@ -1,4 +1,4 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -24,7 +24,7 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('登录设备')),
+      appBar: const PiliAppBar(title: Text('登录设备')),
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
@@ -50,7 +50,7 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
         return const SliverToBoxAdapter();
       case Success<List<LoginDevice>?>(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             height: 1,
             color: colorScheme.outline.withValues(alpha: 0.1),
           );
@@ -73,7 +73,7 @@ class LoginDevicesPageState extends State<LoginDevicesPage> {
 
   Widget _buildItem(ColorScheme colorScheme, LoginDevice item) {
     final style = TextStyle(fontSize: 13, color: colorScheme.outline);
-    return ListTile(
+    return PiliListTile(
       dense: true,
       title: Text(
         item.deviceName ?? '',

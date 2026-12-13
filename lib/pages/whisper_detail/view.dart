@@ -2,6 +2,10 @@ import 'dart:async';
 import 'dart:io' show File;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
 import 'package:PiliPlus/common/widgets/flutter/chat_list_view.dart';
 import 'package:PiliPlus/common/widgets/flutter/text_field/text_field.dart';
@@ -60,7 +64,7 @@ class _WhisperDetailPageState
       1,
     );
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
@@ -105,9 +109,9 @@ class _WhisperDetailPageState
           ),
         ),
         actions: [
-          IconButton(
+          PiliIconButton(
             tooltip: '设置',
-            onPressed: () => Get.to(
+            onPressed: () => PiliRoute.open(
               WhisperLinkSettingPage(
                 talkerUid: _whisperDetailController.talkerId,
               ),
@@ -193,12 +197,12 @@ class _WhisperDetailPageState
   }
 
   void _showMenu(Offset offset, int index, Msg item, bool isOwner) {
-    showMenu(
+    showPiliMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
         if (isOwner)
-          PopupMenuItem(
+          PiliMenuItem(
             height: 42,
             onTap: () => _whisperDetailController.sendMsg(
               message: '${item.msgKey}',
@@ -209,7 +213,7 @@ class _WhisperDetailPageState
             child: const Text('撤回', style: TextStyle(fontSize: 14)),
           )
         else
-          PopupMenuItem(
+          PiliMenuItem(
             height: 42,
             onTap: () => onReport(item),
             child: const Text('举报', style: TextStyle(fontSize: 14)),
@@ -232,13 +236,13 @@ class _WhisperDetailPageState
 
   void onLongPress(int index, Msg item, bool isOwner) {
     Feedback.forLongPress(context);
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         content: isOwner
-            ? ListTile(
+            ? PiliListTile(
                 onTap: () {
                   Get.back();
                   _whisperDetailController.sendMsg(
@@ -251,7 +255,7 @@ class _WhisperDetailPageState
                 dense: true,
                 title: const Text('撤回', style: TextStyle(fontSize: 14)),
               )
-            : ListTile(
+            : PiliListTile(
                 onTap: () {
                   Get.back();
                   onReport(item);
@@ -273,7 +277,7 @@ class _WhisperDetailPageState
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          IconButton(
+          PiliIconButton(
             onPressed: () =>
                 updatePanelType(panelType.value == .emoji ? .keyboard : .emoji),
             icon: const Icon(Icons.emoji_emotions),
@@ -306,7 +310,7 @@ class _WhisperDetailPageState
           Obx(
             () {
               final enablePublish = this.enablePublish.value;
-              return IconButton(
+              return PiliIconButton(
                 onPressed: () async {
                   if (enablePublish) {
                     _whisperDetailController.sendMsg(

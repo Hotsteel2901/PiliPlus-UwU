@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/http/fav.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/user.dart';
@@ -29,20 +31,20 @@ class SubController extends CommonListController<SubData, SubItemModel> {
 
   // 取消订阅
   void cancelSub(SubItemModel subFolderItem) {
-    showDialog(
+    showPiliDialog(
       context: Get.context!,
-      builder: (context) => AlertDialog(
+      builder: (context) => PiliAlert(
         title: const Text('提示'),
         content: const Text('确定取消订阅吗？'),
         actions: [
-          TextButton(
+          PiliButton.text(
             onPressed: Get.back,
             child: Text(
               '取消',
               style: TextStyle(color: Theme.of(context).colorScheme.outline),
             ),
           ),
-          TextButton(
+          PiliButton.text(
             onPressed: () async {
               final res = await FavHttp.cancelSub(
                 id: subFolderItem.id!,

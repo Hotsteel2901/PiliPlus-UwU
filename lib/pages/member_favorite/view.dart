@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/skeleton/video_card_h.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -118,7 +119,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
             color: theme.colorScheme.surface,
             child: Builder(
               builder: (context) {
-                return InkWell(
+                return PiliPress(
                   onTap: () {
                     _controller.setExpand(isFav);
                     (context as Element).markNeedsBuild();
@@ -202,7 +203,7 @@ class _MemberFavoriteState extends State<MemberFavorite>
   Widget _buildLoadMoreItem(ThemeData theme, bool isFav) {
     return Padding(
       padding: const .only(top: 7),
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           if (isFav) {
             _controller.userFavFolder();

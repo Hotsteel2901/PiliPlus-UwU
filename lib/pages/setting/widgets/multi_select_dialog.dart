@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,7 +32,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return AlertDialog(
+    return PiliAlert(
       clipBehavior: Clip.hardEdge,
       title: Text(widget.title),
       contentPadding: const EdgeInsets.only(top: 12),
@@ -42,7 +45,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
               return Builder(
                 builder: (context) {
                   bool isChecked = _tempValues.contains(i.key);
-                  return CheckboxListTile(
+                  return PiliCheckboxListTile(
                     dense: true,
                     value: isChecked,
                     title: Text(
@@ -64,7 +67,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
       ),
       actionsPadding: const EdgeInsets.only(left: 16, right: 16, bottom: 12),
       actions: [
-        TextButton(
+        PiliButton.text(
           onPressed: Get.back,
           child: Text(
             '取消',
@@ -73,7 +76,7 @@ class _MultiSelectDialogState<T> extends State<MultiSelectDialog<T>> {
             ),
           ),
         ),
-        TextButton(
+        PiliButton.text(
           onPressed: () => Get.back(result: _tempValues),
           child: const Text('确定'),
         ),

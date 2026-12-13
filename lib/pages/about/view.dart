@@ -4,11 +4,15 @@ import 'dart:io';
 import 'package:PiliPlus/build_config.dart';
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/notices.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/services/logger.dart';
 import 'package:PiliPlus/utils/accounts.dart';
@@ -64,11 +68,11 @@ class _AboutPageState extends State<AboutPage> {
     });
   }
 
-  void _showDialog() => showDialog(
+  void _showDialog() => showPiliDialog(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => PiliAlert(
       constraints: Style.dialogFixedConstraints,
-      content: TextField(
+      content: PiliTextField(
         autofocus: true,
         onSubmitted: (value) {
           Get.back();
@@ -89,7 +93,7 @@ class _AboutPageState extends State<AboutPage> {
     final showAppBar = widget.showAppBar;
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: showAppBar ? AppBar(title: const Text('关于')) : null,
+      appBar: showAppBar ? const PiliAppBar(title: Text('关于')) : null,
       body: ListView(
         padding: EdgeInsets.only(
           left: showAppBar ? padding.left : 0,
@@ -113,7 +117,7 @@ class _AboutPageState extends State<AboutPage> {
               Assets.logo,
             ),
           ),
-          ListTile(
+          PiliListTile(
             title: Text(
               Constants.appName,
               textAlign: TextAlign.center,
@@ -135,7 +139,7 @@ class _AboutPageState extends State<AboutPage> {
               ],
             ),
           ),
-          ListTile(
+          PiliListTile(
             onTap: () => Update.checkUpdate(false),
             onLongPress: () => Utils.copyText(currentVersion),
             onSecondaryTap: PlatformUtils.isMobile
@@ -148,7 +152,7 @@ class _AboutPageState extends State<AboutPage> {
               style: subTitleStyle,
             ),
           ),
-          ListTile(
+          PiliListTile(
             title: Text(
               '''
 Build Time: ${DateFormatUtils.format(BuildConfig.buildTime, format: DateFormatUtils.longFormatDs)}
@@ -164,32 +168,41 @@ Commit Hash: ${BuildConfig.commitHash}''',
                 ? null
                 : () => Utils.copyText(BuildConfig.commitHash),
           ),
-          Divider(
+          PiliDivider(
             thickness: 1,
             height: 30,
             color: theme.colorScheme.outlineVariant,
           ),
-          ListTile(
+          PiliListTile(
             onTap: () => PageUtils.launchURL(Constants.sourceCodeUrl),
             leading: const Icon(Icons.code),
             title: const Text('Source Code'),
             subtitle: Text(Constants.sourceCodeUrl, style: subTitleStyle),
           ),
+          PiliListTile(
+            onTap: () => PiliRoute.open(
+              () => const PrismNoticesPage(),
+              routeName: '/prismLicenses',
+            ),
+            leading: const Icon(Icons.balance_rounded),
+            title: const Text('Prism UI · 开源许可'),
+            subtitle: Text('FlClash · prism_ui 0.1.3', style: subTitleStyle),
+          ),
           if (Platform.isAndroid)
-            ListTile(
+            PiliListTile(
               onTap: AndroidHelper.openLinkVerifySettings,
               leading: const Icon(MdiIcons.linkBoxOutline),
               title: const Text('打开受支持的链接'),
               trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
             ),
-          ListTile(
+          PiliListTile(
             onTap: () =>
                 PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
             leading: const Icon(Icons.feedback_outlined),
             title: const Text('问题反馈'),
             trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
           ),
-          ListTile(
+          PiliListTile(
             onTap: () => Get.toNamed('/logs'),
             onLongPress: LoggerUtils.clearLogs,
             onSecondaryTap: PlatformUtils.isMobile
@@ -200,7 +213,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
             subtitle: Text('长按清除日志', style: subTitleStyle),
             trailing: Icon(Icons.arrow_forward, size: 16, color: outline),
           ),
-          ListTile(
+          PiliListTile(
             onTap: () {
               if (cacheSize.value.isNotEmpty) {
                 showConfirmDialog(
@@ -231,7 +244,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               ),
             ),
           ),
-          ListTile(
+          PiliListTile(
             title: const Text('导入/导出登录信息'),
             leading: const Icon(Icons.import_export_outlined),
             onTap: () => showImportExportDialog<Map<String, dynamic>>(
@@ -243,7 +256,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
               onImport: Accounts.importJsonAccount,
             ),
           ),
-          ListTile(
+          PiliListTile(
             title: const Text('导入/导出设置'),
             dense: false,
             leading: const Icon(Icons.import_export_outlined),
@@ -255,19 +268,19 @@ Commit Hash: ${BuildConfig.commitHash}''',
               onImport: GStorage.importAllJsonSettings,
             ),
           ),
-          ListTile(
+          PiliListTile(
             title: const Text('导入/导出所有数据'),
             dense: false,
             leading: const Icon(Icons.archive_outlined),
             onTap: () => showDataImportExportDialog(context),
           ),
-          ListTile(
+          PiliListTile(
             title: const Text('重置所有设置'),
             leading: const Icon(Icons.settings_backup_restore_outlined),
-            onTap: () => showDialog(
+            onTap: () => showPiliDialog(
               context: context,
               builder: (context) {
-                return SimpleDialog(
+                return PiliChoices(
                   clipBehavior: Clip.hardEdge,
                   title: const Text('是否重置所有设置？'),
                   children: [

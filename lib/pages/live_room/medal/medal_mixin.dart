@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/host.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/live/live_fans_medal/item.dart';
 import 'package:PiliPlus/pages/common/publish/publish_route.dart';
@@ -9,6 +12,7 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 mixin LiveMedalMixin<T extends StatefulWidget>
     on State<T>, MedalSettingMixin<T> {
@@ -64,11 +68,11 @@ mixin LiveMedalMixin<T extends StatefulWidget>
     switch (medalController.loadingState.rawValue) {
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          showDialog(
+          showPiliDialog(
             context: context,
-            builder: (context) => Theme(
+            builder: (context) => PiliLocalTheme(
               data: ThemeUtils.darkTheme,
-              child: AlertDialog(
+              child: PiliAlert(
                 contentPadding: const .symmetric(vertical: 10),
                 constraints: const BoxConstraints(
                   minWidth: 380,
@@ -103,16 +107,14 @@ mixin LiveMedalMixin<T extends StatefulWidget>
             }
 
             final item = response[index];
-            return ListTile(
+            return PiliListTile(
               dense: true,
-              leading: Radio(
-                value: item.medal.wearingStatus,
-                // ignore: deprecated_member_use
-                groupValue: 1,
-                // ignore: deprecated_member_use
-                onChanged: (value) {},
-                visualDensity: .compact,
-                materialTapTargetSize: .shrinkWrap,
+              leading: IgnorePointer(
+                child: prism.Checkbox(
+                  value: item.medal.wearingStatus == 1,
+                  isCircle: true,
+                  onChanged: (_) {},
+                ),
               ),
               onTap: () async {
                 final isWearing = item.medal.wearingStatus == 1;

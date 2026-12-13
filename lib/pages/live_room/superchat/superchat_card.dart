@@ -1,5 +1,6 @@
 import 'dart:async' show Timer;
 
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
 import 'package:PiliPlus/models_new/live/live_superchat/item.dart';
@@ -104,11 +105,11 @@ class _SuperChatCardState extends State<SuperChatCard> {
     if (flag) {
       _cancelTimer();
     }
-    showMenu(
+    showPiliMenu(
       context: context,
       position: PageUtils.menuPosition(offset),
       items: [
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: () => Get.toNamed('/member?mid=${item.uid}'),
           child: Text(
@@ -116,7 +117,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
             style: const TextStyle(fontSize: 13),
           ),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: () => Utils.copyText(Utils.jsonEncoder.convert(item.toJson())),
           child: const Text(
@@ -124,7 +125,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
             style: TextStyle(fontSize: 13),
           ),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: () {
             if (!mounted) return;
@@ -135,7 +136,7 @@ class _SuperChatCardState extends State<SuperChatCard> {
             style: TextStyle(fontSize: 13),
           ),
         ),
-        PopupMenuItem(
+        PiliMenuItem(
           height: 38,
           onTap: widget.onReport,
           child: const Text(
@@ -153,13 +154,13 @@ class _SuperChatCardState extends State<SuperChatCard> {
 
   @override
   Widget build(BuildContext context) {
-    return _build(item: widget.item, remains: _remains, showMenu: _showMenu);
+    return _build(item: widget.item, remains: _remains, onShowMenu: _showMenu);
   }
 }
 
 Widget _build({
   required SuperChatItem item,
-  Function(Offset, SuperChatItem)? showMenu,
+  Function(Offset, SuperChatItem)? onShowMenu,
   RxInt? remains,
 }) {
   final bottomColor = ColourUtils.parseColor(item.backgroundBottomColor);
@@ -261,8 +262,8 @@ Widget _build({
     // decorationColor: Colors.white,
   );
 
-  if (showMenu != null) {
-    void showMenu_(TapUpDetails e) => showMenu(e.globalPosition, item);
+  if (onShowMenu != null) {
+    void showMenu_(TapUpDetails e) => onShowMenu(e.globalPosition, item);
     top = GestureDetector(
       onTapUp: showMenu_,
       onSecondaryTapUp: PlatformUtils.isDesktop ? showMenu_ : null,

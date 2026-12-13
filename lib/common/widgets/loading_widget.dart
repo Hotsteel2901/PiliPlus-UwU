@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 class LoadingWidget extends StatelessWidget {
   const LoadingWidget({
@@ -19,9 +20,9 @@ class LoadingWidget extends StatelessWidget {
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: theme.dialogTheme.backgroundColor,
-        borderRadius: const BorderRadius.all(Radius.circular(15)),
+        shape: prism.AppShape.all(15),
       ),
       child: Column(
         spacing: 20,

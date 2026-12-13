@@ -2,6 +2,8 @@
 
 import 'dart:async' show StreamSubscription;
 
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pbenum.dart'
@@ -387,18 +389,18 @@ abstract final class PiliScheme {
             }
             return false;
           case 'livearea':
-            Get.to(
-              SimpleScaffold(
-                appBar: AppBar(title: const Text('直播')),
-                body: const ViewSafeArea(child: LivePage()),
+            PiliRoute.open(
+              const SimpleScaffold(
+                appBar: PiliAppBar(title: Text('直播')),
+                body: ViewSafeArea(child: LivePage()),
               ),
             );
             return true;
           case 'rank':
-            Get.to(
-              SimpleScaffold(
-                appBar: AppBar(title: const Text('排行榜')),
-                body: const ViewSafeArea(child: RankPage()),
+            PiliRoute.open(
+              const SimpleScaffold(
+                appBar: PiliAppBar(title: Text('排行榜')),
+                body: ViewSafeArea(child: RankPage()),
               ),
             );
             return true;

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/dynamic/dyn_topic_top/topic_item.dart';
@@ -26,7 +28,8 @@ class SelectTopicPanel extends StatefulWidget {
     double offset = 0,
     ValueChanged<double>? onCachePos,
   }) {
-    return showModalBottomSheet<TopicItem?>(
+    return showPiliSheet<TopicItem?>(
+      ownsDrag: true,
       context: Get.context!,
       useSafeArea: true,
       isScrollControlled: true,
@@ -96,7 +99,7 @@ class _SelectTopicPanelState
         ),
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 5),
-          child: TextField(
+          child: PiliTextField(
             focusNode: _controller.focusNode,
             controller: _controller.controller,
             onChanged: ctr!.add,

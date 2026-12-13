@@ -1,11 +1,12 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/m3e_loading_indicator.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
-const Widget m3eLoading = Center(child: M3ELoadingIndicator());
+const Widget m3eLoading = Center(child: prism.ActivityIndicator.page());
 
 const Widget linearLoading = SliverToBoxAdapter(
-  child: LinearProgressIndicator(),
+  child: PiliLinearProgress(),
 );
 
 const Widget scrollableError = CustomScrollView(slivers: [HttpError()]);

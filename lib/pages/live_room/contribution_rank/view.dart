@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -55,7 +57,7 @@ class _ContributionRankPanelState extends State<ContributionRankPanel>
       children: [
         SizedBox(
           height: 45,
-          child: TabBar(
+          child: PiliTabs(
             controller: _tabController,
             tabs: LiveContributionRankType.values
                 .map((e) => Tab(text: e.title))
@@ -213,7 +215,7 @@ class _Item extends StatelessWidget {
         }
       }
     }
-    return InkWell(
+    return PiliPress(
       onTap: () => Get.toNamed('/member?mid=${item.uid}'),
       child: Padding(
         padding: const .only(left: 10, top: 9, bottom: 8, right: 16),

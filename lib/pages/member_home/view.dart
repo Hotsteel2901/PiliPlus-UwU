@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/more_btn.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -148,7 +150,8 @@ class _MemberHomeState extends State<MemberHome>
           padding: const .only(top: 20),
           child: _LiveItem(
             color: colorScheme.surfaceContainerHigh,
-            child: GestureDetector(
+            child: VideoPress(
+              identity: live,
               behavior: .opaque,
               onTap: () => PageUtils.toLiveRoom(live.roomid),
               child: Padding(
@@ -253,7 +256,7 @@ class _MemberHomeState extends State<MemberHome>
                   _ctr.tabController?.animateTo(index);
                 } else {
                   if (param == 'coinArchive') {
-                    Get.to(
+                    PiliRoute.open(
                       MemberCoinArcPage(
                         mid: _ctr.mid,
                         name: _ctr.username,
@@ -263,7 +266,7 @@ class _MemberHomeState extends State<MemberHome>
                   }
 
                   if (param == 'likeArchive') {
-                    Get.to(
+                    PiliRoute.open(
                       MemberLikeArcPage(
                         mid: _ctr.mid,
                         name: _ctr.username,

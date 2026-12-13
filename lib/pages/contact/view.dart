@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/pages/fan/view.dart';
@@ -41,13 +45,13 @@ class _ContactPageState extends State<ContactPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('通讯录'),
         actions: [
-          IconButton(
+          PiliIconButton(
             onPressed: () async {
               final UserModel? userModel = await Navigator.of(context).push(
-                GetPageRoute(
+                PiliRoute(
                   page: () => FollowSearchPage(
                     mid: mid,
                     isFromSelect: widget.isFromSelect,
@@ -65,7 +69,7 @@ class _ContactPageState extends State<ContactPage>
       ),
       body: Column(
         children: [
-          TabBar(
+          PiliTabs(
             controller: _controller,
             tabs: const [
               Tab(text: '我的关注'),

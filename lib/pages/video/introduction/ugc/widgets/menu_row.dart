@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,7 +25,7 @@ class ActionRowLineItem extends StatelessWidget {
       color: selectStatus ? colorScheme.secondaryContainer : null,
       type: selectStatus ? MaterialType.canvas : MaterialType.transparency,
       borderRadius: const BorderRadius.all(Radius.circular(30)),
-      child: InkWell(
+      child: PiliPress(
         borderRadius: const BorderRadius.all(Radius.circular(30)),
         onTap: () => {
           feedBack(),
@@ -84,12 +86,12 @@ class ActionIconItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return Tooltip(
+    return PiliHint(
       message: tooltip,
       child: Material(
         type: .transparency,
         shape: const CircleBorder(),
-        child: InkWell(
+        child: PiliPress(
           customBorder: const CircleBorder(),
           onTap: () => {
             feedBack(),

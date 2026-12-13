@@ -1,10 +1,12 @@
 import 'dart:convert';
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
     show Session, SessionId, SessionPageType;
@@ -74,16 +76,16 @@ class WhisperSessionItem extends StatelessWidget {
 
     final theme = Theme.of(context);
 
-    return ListTile(
+    return PiliListTile(
       safeArea: true,
       tileColor: item.isPinned
           ? theme.colorScheme.onInverseSurface.withValues(
               alpha: theme.isDark ? 0.4 : 0.8,
             )
           : null,
-      onLongPress: () => showDialog(
+      onLongPress: () => showPiliDialog(
         context: context,
-        builder: (_) => SimpleDialog(
+        builder: (_) => PiliChoices(
           clipBehavior: .hardEdge,
           contentPadding: const .symmetric(vertical: 12),
           children: [
@@ -127,18 +129,18 @@ class WhisperSessionItem extends StatelessWidget {
         ),
       ),
       onSecondaryTapUp: PlatformUtils.isDesktop
-          ? (details) => showMenu(
+          ? (details) => showPiliMenu(
               context: context,
               position: PageUtils.menuPosition(details.globalPosition),
               items: <PopupMenuEntry<Never>>[
-                PopupMenuItem(
+                PiliMenuItem(
                   height: 42,
                   onTap: () => onSetTop(item.isPinned, item.id),
                   child: Text(item.isPinned ? '移除置顶' : '置顶'),
                 ),
                 if (item.id.privateId.hasTalkerUid()) ...[
                   if (kDebugMode || item.hasUnread())
-                    PopupMenuItem(
+                    PiliMenuItem(
                       height: 42,
                       onTap: () => _updateAck(context),
                       child: const Text('标为已读'),
@@ -155,14 +157,14 @@ class WhisperSessionItem extends StatelessWidget {
                   //     },
                   //     child: const Text('标为未读'),
                   //   ),
-                  PopupMenuItem(
+                  PiliMenuItem(
                     height: 42,
                     onTap: () =>
                         onSetMute(item.isMuted, item.id.privateId.talkerUid),
                     child: Text('${item.isMuted ? '关闭' : '开启'}免打扰'),
                   ),
                   const PopupMenuDivider(height: 10),
-                  PopupMenuItem(
+                  PiliMenuItem(
                     height: 42,
                     onTap: () => showConfirmDialog(
                       context: context,
@@ -215,7 +217,7 @@ class WhisperSessionItem extends StatelessWidget {
             _ => null,
           };
           if (sessionPageType != null) {
-            Get.to(
+            PiliRoute.open(
               WhisperSecPage(
                 name: item.sessionInfo.sessionName,
                 sessionPageType: sessionPageType,

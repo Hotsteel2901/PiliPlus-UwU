@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -32,12 +36,13 @@ class LiveCardVApp extends StatelessWidget {
     );
     return Stack(
       children: [
-        Card(
-          child: InkWell(
-            onTap: () => PageUtils.toLiveRoom(item.roomid),
-            onLongPress: onLongPress,
-            onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
-            borderRadius: const .all(.circular(12)),
+        VideoPress(
+          identity: item,
+          onTap: () => PageUtils.toLiveRoom(item.roomid),
+          onLongPress: onLongPress,
+          onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
+          borderRadius: const .all(.circular(12)),
+          child: PiliCard(
             child: Column(
               crossAxisAlignment: .start,
               children: [
@@ -74,7 +79,7 @@ class LiveCardVApp extends StatelessWidget {
             bottom: -2,
             width: 29,
             height: 29,
-            child: IconButton(
+            child: PiliIconButton(
               padding: .zero,
               onPressed: () {
                 Widget actionButton(Reason r) => SearchText(
@@ -97,10 +102,10 @@ class LiveCardVApp extends StatelessWidget {
                 );
 
                 final feedback = item.feedback!;
-                showDialog(
+                showPiliDialog(
                   context: context,
                   builder: (context) {
-                    return SimpleDialog(
+                    return PiliChoices(
                       contentPadding: const .fromLTRB(24, 16, 24, 19),
                       children: [
                         for (var i in feedback) ...[
@@ -128,9 +133,9 @@ class LiveCardVApp extends StatelessWidget {
                             children: i.reasons!.map(actionButton).toList(),
                           ),
                         ],
-                        const Divider(),
+                        const PiliDivider(),
                         Center(
-                          child: FilledButton.tonal(
+                          child: PiliButton.tonal(
                             onPressed: Get.back,
                             style: FilledButton.styleFrom(
                               visualDensity: VisualDensity.compact,

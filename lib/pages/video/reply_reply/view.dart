@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -58,7 +62,7 @@ class VideoReplyReplyPanel extends CommonSlidePage {
     required int type,
     Uri? uri,
   }) {
-    return Get.to(
+    return PiliRoute.open(
       arguments: {
         'oid': oid,
         'rpid': rootId,
@@ -67,10 +71,10 @@ class VideoReplyReplyPanel extends CommonSlidePage {
         'enterUri': ?uri?.toString(), // save panel
       },
       () => SimpleScaffold(
-        appBar: AppBar(
+        appBar: PiliAppBar(
           title: const Text('评论详情'),
           actions: [
-            IconButton(
+            PiliIconButton(
               tooltip: '前往',
               onPressed: uri == null
                   ? null
@@ -164,7 +168,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: <Widget>[
                         Text(isDialogue ? '对话列表' : '评论详情'),
-                        IconButton(
+                        PiliIconButton(
                           tooltip: '关闭',
                           icon: const Icon(Icons.close, size: 20),
                           onPressed: Get.back,
@@ -231,7 +235,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
           ),
         ),
         SliverToBoxAdapter(
-          child: Divider(
+          child: PiliDivider(
             height: 20,
             color: theme.dividerColor.withValues(alpha: 0.1),
             thickness: 6,
@@ -260,7 +264,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                     : const SizedBox.shrink();
               },
             ),
-            IconButton(
+            PiliIconButton(
               visualDensity: .compact,
               onPressed: () {
                 if (controller.replyTree.rawValue != null) {
@@ -305,7 +309,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
             ),
             Expanded(
               child: Obx(
-                () => LinearProgressIndicator(
+                () => PiliLinearProgress(
                   // ignore: deprecated_member_use
                   year2023: true,
                   borderRadius: const .all(.circular(4)),
@@ -314,7 +318,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                 ),
               ),
             ),
-            TextButton.icon(
+            PiliButton.textIcon(
               style: Style.buttonStyle,
               onPressed: controller.queryBySort,
               icon: Icon(Icons.sort, size: 16, color: colorScheme.secondary),

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_all_linux/webview_all_linux.dart';
 import 'package:webview_platform_interface/webview_platform_interface.dart';
@@ -141,7 +142,7 @@ class _LinuxWebviewState extends State<LinuxWebview> {
       return const Center(child: Text('网页加载失败'));
     }
     if (!_ready) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: PiliActivity());
     }
     return LinuxWebViewWidget(
       LinuxWebViewWidgetCreationParams(controller: _controller!),

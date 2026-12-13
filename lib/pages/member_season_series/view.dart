@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart';
@@ -80,9 +82,9 @@ class _SeasonSeriesPageState extends State<SeasonSeriesPage>
                       dynamic id = isSeason
                           ? item.meta!.seasonId
                           : item.meta!.seriesId;
-                      Get.to(
+                      PiliRoute.open(
                         SimpleScaffold(
-                          appBar: AppBar(title: Text(item.meta!.name!)),
+                          appBar: PiliAppBar(title: Text(item.meta!.name!)),
                           body: ViewSafeArea(
                             child: MemberVideo(
                               type: isSeason

@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/follow.dart';
@@ -38,11 +40,11 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('关注分组排序'),
         actions: _customTags.isNotEmpty
             ? [
-                TextButton(
+                PiliButton.text(
                   onPressed: () async {
                     final res = await FollowHttp.sortFollowTag(
                       tagids: _customTags.map((e) => e.tagid).join(','),
@@ -98,7 +100,7 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
     MemberTagItemModel item, {
     bool enabled = true,
   }) {
-    return ListTile(
+    return PiliListTile(
       textColor: enabled ? null : scheme.outline,
       key: ValueKey(item.tagid),
       leading: enabled

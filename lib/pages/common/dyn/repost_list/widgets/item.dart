@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
 import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -62,7 +64,7 @@ class DynRepostItem extends StatelessWidget {
 
     return Material(
       type: .transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           // Utils.copyJson(item.toProto3Json());
           // return;
@@ -161,7 +163,7 @@ class DynRepostItem extends StatelessWidget {
                 ],
               ),
             ),
-            Divider(
+            PiliDivider(
               indent: 60,
               endIndent: 15,
               height: 0.3,

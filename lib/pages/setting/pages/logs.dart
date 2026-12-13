@@ -2,6 +2,8 @@ import 'dart:async' show Timer;
 import 'dart:convert' show jsonDecode;
 
 import 'package:PiliPlus/common/constants.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -107,13 +109,13 @@ class _LogsPageState extends State<LogsPage> {
   Widget build(BuildContext context) {
     final padding = MediaQuery.viewPaddingOf(context);
     return Scaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('日志'),
         actions: [
-          PopupMenuButton(
+          PiliMenuButton(
             itemBuilder: (_) => [
               if (kDebugMode)
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () => Timer.periodic(
                     const Duration(milliseconds: 3500),
                     (timer) {
@@ -126,7 +128,7 @@ class _LogsPageState extends State<LogsPage> {
                   ),
                   child: const Text('引发错误'),
                 ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () {
                   enableLog = !enableLog;
                   GStorage.setting.put(SettingBoxKey.enableLog, enableLog);
@@ -139,16 +141,16 @@ class _LogsPageState extends State<LogsPage> {
                 },
                 child: Text('${enableLog ? '关闭' : '开启'}日志'),
               ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: copyLogs,
                 child: const Text('复制日志'),
               ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: () =>
                     PageUtils.launchURL('${Constants.sourceCodeUrl}/issues'),
                 child: const Text('错误反馈'),
               ),
-              PopupMenuItem(
+              PiliMenuItem(
                 onTap: clearLogs,
                 child: const Text('清空日志'),
               ),
@@ -443,7 +445,7 @@ class _ReportCard extends StatelessWidget {
 }
 
 Widget _card(List<Widget> contents) {
-  return Card(
+  return PiliCard(
     child: Padding(
       padding: const .all(12),
       child: Column(

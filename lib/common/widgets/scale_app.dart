@@ -34,6 +34,14 @@ class ScaledWidgetsFlutterBinding extends WidgetsFlutterBinding {
   static WidgetsBinding ensureInitialized({double scaleFactor = 1.0}) =>
       _binding ??= ScaledWidgetsFlutterBinding._(scaleFactor: scaleFactor);
 
+  /// Dispatch through the same observer chain as a non-predictive Android
+  /// back. SmartDialog registers its monitor before WidgetsApp is mounted.
+  /// The dispatcher owns fallback too (including bubbling to the system).
+  Future<bool> dispatchOverlayBack() async {
+    await super.handlePopRoute();
+    return true;
+  }
+
   /// Override the method from [RendererBinding.createViewConfiguration] to
   /// change what size or device pixel ratio the [RenderView] will use.
   ///

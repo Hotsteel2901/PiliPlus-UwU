@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
@@ -23,9 +25,9 @@ class SpaceOpusItemGrpc extends StatelessWidget {
     final coverPic = hasPic ? flowItemOpus.coverPic : null;
     final hasExtend = item.hasExtend();
     final extend = hasExtend ? item.extend : null;
-    return Card(
+    return PiliCard(
       shape: const RoundedRectangleBorder(borderRadius: Style.borderRadius6),
-      child: InkWell(
+      child: PiliPress(
         onTap: () => PageUtils.pushDynFromId(id: item.oid.toString()),
         borderRadius: Style.borderRadius6,
         child: Column(

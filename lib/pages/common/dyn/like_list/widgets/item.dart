@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/grpc/bilibili/app/dynamic/v2.pb.dart'
     show ModuleAuthor;
@@ -19,7 +21,7 @@ class DynLikeItem extends StatelessWidget {
     final hasSign = author.hasSign();
     return Material(
       type: .transparency,
-      child: InkWell(
+      child: PiliPress(
         onTap: () => Get.toNamed('/member?mid=${item.mid}'),
         child: Column(
           crossAxisAlignment: hasSign ? .center : .start,
@@ -88,7 +90,7 @@ class DynLikeItem extends StatelessWidget {
                 ],
               ),
             ),
-            Divider(
+            PiliDivider(
               indent: 60,
               endIndent: 15,
               height: 0.3,

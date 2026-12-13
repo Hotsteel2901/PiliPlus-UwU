@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/custom_arc.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
@@ -66,7 +67,7 @@ class ActionItem extends StatelessWidget {
 
     child = Material(
       type: .transparency,
-      child: InkWell(
+      child: PiliPress(
         borderRadius: const .all(.circular(6)),
         onTap: _isThumbsUp ? null : onTap,
         onLongPress: _isThumbsUp ? null : onLongPress,

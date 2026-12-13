@@ -3,6 +3,9 @@ import 'dart:convert' show utf8;
 import 'dart:io' show Platform;
 import 'dart:typed_data' show Uint8List;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/report.dart';
@@ -373,7 +376,7 @@ class HeaderControlState extends State<HeaderControl>
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 14),
               children: [
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     Get.back();
@@ -383,7 +386,7 @@ class HeaderControlState extends State<HeaderControl>
                   title: const Text('添加至「稍后再看」', style: titleStyle),
                 ),
                 if (videoDetailCtr.epId == null)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -393,7 +396,7 @@ class HeaderControlState extends State<HeaderControl>
                     title: const Text('查看笔记', style: titleStyle),
                   ),
                 if (!isFileSource)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -406,7 +409,7 @@ class HeaderControlState extends State<HeaderControl>
                     title: const Text('离线缓存', style: titleStyle),
                   ),
                 if (widget.videoDetailCtr.cover.value.isNotEmpty)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -417,7 +420,7 @@ class HeaderControlState extends State<HeaderControl>
                     leading: const Icon(Icons.image_outlined, size: 20),
                     title: const Text('保存封面', style: titleStyle),
                   ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     Get.back();
@@ -442,7 +445,7 @@ class HeaderControlState extends State<HeaderControl>
                       : null,
                 ),
                 if (!isFileSource) ...[
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -454,7 +457,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     title: const Text('播放地址', style: titleStyle),
                   ),
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -490,7 +493,7 @@ class HeaderControlState extends State<HeaderControl>
                   if (plPlayerController.videoPlayerController
                       case final player?)
                     Builder(
-                      builder: (context) => ListTile(
+                      builder: (context) => PiliListTile(
                         dense: true,
                         leading: const Icon(Icons.volume_up, size: 20),
                         title: const Text('播放器音量'),
@@ -505,7 +508,7 @@ class HeaderControlState extends State<HeaderControl>
                       ),
                     ),
                 if (!isFileSource)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     title: const Text('CDN 设置', style: titleStyle),
                     leading: const Icon(MdiIcons.cloudPlusOutline, size: 20),
@@ -515,7 +518,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     onTap: () async {
                       Get.back();
-                      final result = await showDialog<CDNService>(
+                      final result = await showPiliDialog<CDNService>(
                         context: context,
                         builder: (context) => CdnSelectDialog(
                           sample: videoInfo.dash?.video?.firstOrNull,
@@ -612,7 +615,7 @@ class HeaderControlState extends State<HeaderControl>
                   ),
                 ),
                 if (!isFileSource) ...[
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -626,7 +629,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                   ),
                   if (videoDetailCtr.currentAudioQa != null)
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       onTap: () {
                         Get.back();
@@ -639,7 +642,7 @@ class HeaderControlState extends State<HeaderControl>
                         style: subTitleStyle,
                       ),
                     ),
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -670,7 +673,7 @@ class HeaderControlState extends State<HeaderControl>
                   descPosType: .subtitle,
                   descStyle: subTitleStyle,
                 ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     Get.back();
@@ -679,7 +682,7 @@ class HeaderControlState extends State<HeaderControl>
                   leading: const Icon(CustomIcons.dm_on, size: 20),
                   title: const Text('弹幕列表', style: titleStyle),
                 ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     Get.back();
@@ -688,7 +691,7 @@ class HeaderControlState extends State<HeaderControl>
                   leading: const Icon(CustomIcons.dm_settings, size: 20),
                   title: const Text('弹幕设置', style: titleStyle),
                 ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     Get.back();
@@ -697,7 +700,7 @@ class HeaderControlState extends State<HeaderControl>
                   leading: const Icon(Icons.subtitles_outlined, size: 20),
                   title: const Text('字幕设置', style: titleStyle),
                 ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () async {
                     Get.back();
@@ -733,7 +736,7 @@ class HeaderControlState extends State<HeaderControl>
                 ),
                 if (!videoDetailCtr.isFileSource &&
                     videoDetailCtr.subtitles.isNotEmpty)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     onTap: () {
                       Get.back();
@@ -743,13 +746,13 @@ class HeaderControlState extends State<HeaderControl>
                     title: const Text('保存字幕', style: titleStyle),
                   ),
                 if (plPlayerController.videoPlayerController case final player?)
-                  ListTile(
+                  PiliListTile(
                     dense: true,
                     title: const Text('播放信息', style: titleStyle),
                     leading: const Icon(Icons.info_outline, size: 20),
                     onTap: () => showPlayerInfo(context, player: player),
                   ),
-                ListTile(
+                PiliListTile(
                   dense: true,
                   onTap: () {
                     if (!Accounts.main.isLogin) {
@@ -776,12 +779,12 @@ class HeaderControlState extends State<HeaderControl>
   }) {
     final hwdec = player.getProperty('hwdec-current');
     final volume = player.getProperty('volume');
-    showDialog(
+    showPiliDialog(
       context: context,
       builder: (context) {
         final state = player.state;
         final colorScheme = ColorScheme.of(context);
-        return AlertDialog(
+        return PiliAlert(
           title: const Text('播放信息'),
           contentPadding: const EdgeInsets.only(top: 16),
           content: Material(
@@ -791,7 +794,7 @@ class HeaderControlState extends State<HeaderControl>
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("Resolution"),
                       subtitle: Text('${state.width}x${state.height}'),
@@ -799,53 +802,53 @@ class HeaderControlState extends State<HeaderControl>
                         'Resolution\n${state.width}x${state.height}',
                       ),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("VideoParams"),
                       subtitle: Text(state.videoParams.toString()),
                       onTap: () =>
                           Utils.copyText('VideoParams\n${state.videoParams}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("AudioParams"),
                       subtitle: Text(state.audioParams.toString()),
                       onTap: () =>
                           Utils.copyText('AudioParams\n${state.audioParams}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("Media"),
                       subtitle: Text(state.playlist.toString()),
                       onTap: () => Utils.copyText('Media\n${state.playlist}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("AudioTrack"),
                       subtitle: Text(state.track.audio.toString()),
                       onTap: () =>
                           Utils.copyText('AudioTrack\n${state.track.audio}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("VideoTrack"),
                       subtitle: Text(state.track.video.toString()),
                       onTap: () =>
                           Utils.copyText('VideoTrack\n${state.track.video}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("rate"),
                       subtitle: Text(state.rate.toString()),
                       onTap: () => Utils.copyText('rate\n${state.rate}'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text("Volume"),
                       subtitle: Text(volume),
                       onTap: () => Utils.copyText('Volume\n$volume'),
                     ),
-                    ListTile(
+                    PiliListTile(
                       dense: true,
                       title: const Text('hwdec'),
                       subtitle: Text(hwdec),
@@ -857,7 +860,7 @@ class HeaderControlState extends State<HeaderControl>
             ),
           ),
           actions: [
-            TextButton(
+            PiliButton.text(
               onPressed: Get.back,
               child: Text(
                 '确定',
@@ -920,7 +923,7 @@ class HeaderControlState extends State<HeaderControl>
                   itemBuilder: (context, index) {
                     final item = videoFormat[index];
                     final isCurr = currentVideoQa.code == item.quality;
-                    return ListTile(
+                    return PiliListTile(
                       dense: true,
                       onTap: () async {
                         if (isCurr) {
@@ -1000,7 +1003,7 @@ class HeaderControlState extends State<HeaderControl>
                   itemBuilder: (context, index) {
                     final item = audio[index];
                     final isCurr = currentAudioQa.code == item.id;
-                    return ListTile(
+                    return PiliListTile(
                       dense: true,
                       onTap: () async {
                         if (isCurr) {
@@ -1091,7 +1094,7 @@ class HeaderControlState extends State<HeaderControl>
                           final item = list[index];
                           final format = VideoDecodeFormatType.fromString(item);
                           final isCurr = curCodecs.any(item.startsWith);
-                          return ListTile(
+                          return PiliListTile(
                             dense: true,
                             onTap: () {
                               if (isCurr) return;
@@ -1122,13 +1125,13 @@ class HeaderControlState extends State<HeaderControl>
   }
 
   void onExportSubtitle() {
-    showDialog(
+    showPiliDialog(
       context: context,
       builder: (context) {
         SubtitleFormat format = .vtt;
         final subtitles = videoDetailCtr.subtitles;
         final secondary = ColorScheme.of(context).secondary;
-        return SimpleDialog(
+        return PiliChoices(
           clipBehavior: .hardEdge,
           contentPadding: const .only(bottom: 12),
           titlePadding: const .fromLTRB(20, 20, 20, 12),
@@ -1137,7 +1140,7 @@ class HeaderControlState extends State<HeaderControl>
               const Expanded(child: Text('保存字幕')),
               const Text('格式: ', style: TextStyle(fontSize: 14)),
               Builder(
-                builder: (context) => PopupMenuButton<SubtitleFormat>(
+                builder: (context) => PiliMenuButton<SubtitleFormat>(
                   tooltip: '',
                   initialValue: format,
                   onSelected: (value) {
@@ -1146,7 +1149,7 @@ class HeaderControlState extends State<HeaderControl>
                   },
                   itemBuilder: (_) => SubtitleFormat.values
                       .map(
-                        (e) => PopupMenuItem(
+                        (e) => PiliMenuItem(
                           value: e,
                           height: 35,
                           child: Text(e.label),
@@ -1337,7 +1340,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0.5,
                         max: 2.5,
                         value: subtitleFontScale,
@@ -1358,7 +1361,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0.5,
                         max: 2.5,
                         value: subtitleFontScaleFS,
@@ -1377,7 +1380,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 8,
                         value: subtitleFontWeight.toDouble(),
@@ -1395,7 +1398,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 5,
                         value: subtitleStrokeWidth,
@@ -1413,7 +1416,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 100,
                         value: subtitlePaddingH.toDouble(),
@@ -1431,7 +1434,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 200,
                         value: subtitlePaddingB.toDouble(),
@@ -1451,7 +1454,7 @@ class HeaderControlState extends State<HeaderControl>
                     ),
                     Padding(
                       padding: sliderPadding,
-                      child: Slider(
+                      child: PiliSlider(
                         min: 0,
                         max: 1,
                         divisions: 100,
@@ -1536,7 +1539,7 @@ class HeaderControlState extends State<HeaderControl>
       itemBuilder: (context, index) {
         final item = list[index];
         final extra = item.content.extra! as VideoDanmaku;
-        return ListTile(
+        return PiliListTile(
           dense: true,
           contentPadding: const EdgeInsets.symmetric(horizontal: 14),
           onLongPress: () => Utils.copyText(item.content.text),
@@ -1687,7 +1690,7 @@ class HeaderControlState extends State<HeaderControl>
                 SizedBox(
                   width: btnWidth,
                   height: btnHeight,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: '返回',
                     style: btnStyle,
                     icon: const Icon(
@@ -1704,7 +1707,7 @@ class HeaderControlState extends State<HeaderControl>
                   SizedBox(
                     width: btnWidth,
                     height: btnHeight,
-                    child: IconButton(
+                    child: PiliIconButton(
                       tooltip: '返回主页',
                       style: btnStyle,
                       icon: const Icon(
@@ -1729,7 +1732,7 @@ class HeaderControlState extends State<HeaderControl>
                     return SizedBox(
                       width: btnWidth,
                       height: btnHeight,
-                      child: IconButton(
+                      child: PiliIconButton(
                         style: btnStyle,
                         tooltip: '${isAlwaysOnTop ? '取消' : ''}置顶',
                         onPressed: () =>
@@ -1754,7 +1757,7 @@ class HeaderControlState extends State<HeaderControl>
                       SizedBox(
                         width: btnWidth,
                         height: btnHeight,
-                        child: IconButton(
+                        child: PiliIconButton(
                           tooltip: '听音频',
                           style: btnStyle,
                           onPressed: videoDetailCtr.toAudioPage,
@@ -1768,7 +1771,7 @@ class HeaderControlState extends State<HeaderControl>
                     SizedBox(
                       width: btnWidth,
                       height: btnHeight,
-                      child: IconButton(
+                      child: PiliIconButton(
                         tooltip: '投屏',
                         style: btnStyle,
                         onPressed: videoDetailCtr.onCast,
@@ -1784,7 +1787,7 @@ class HeaderControlState extends State<HeaderControl>
                     SizedBox(
                       width: btnWidth,
                       height: btnHeight,
-                      child: IconButton(
+                      child: PiliIconButton(
                         tooltip: '提交片段',
                         style: btnStyle,
                         onPressed: () => videoDetailCtr.onBlock(context),
@@ -1802,7 +1805,7 @@ class HeaderControlState extends State<HeaderControl>
                         ? SizedBox(
                             width: btnWidth,
                             height: btnHeight,
-                            child: IconButton(
+                            child: PiliIconButton(
                               tooltip: '片段信息',
                               style: btnStyle,
                               onPressed: videoDetailCtr.showSBDetail,
@@ -1819,7 +1822,7 @@ class HeaderControlState extends State<HeaderControl>
                   SizedBox(
                     width: btnWidth,
                     height: btnHeight,
-                    child: IconButton(
+                    child: PiliIconButton(
                       tooltip: '发弹幕',
                       style: btnStyle,
                       onPressed: videoDetailCtr.showShootDanmakuSheet,
@@ -1837,7 +1840,7 @@ class HeaderControlState extends State<HeaderControl>
                       () {
                         final enableShowDanmaku =
                             plPlayerController.enableShowDanmaku.value;
-                        return IconButton(
+                        return PiliIconButton(
                           tooltip: "${enableShowDanmaku ? '关闭' : '开启'}弹幕",
                           style: btnStyle,
                           onPressed: () {
@@ -1869,7 +1872,7 @@ class HeaderControlState extends State<HeaderControl>
                 SizedBox(
                   width: btnWidth,
                   height: btnHeight,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: '弹幕设置',
                     style: btnStyle,
                     onPressed: showSetDanmaku,
@@ -1886,7 +1889,7 @@ class HeaderControlState extends State<HeaderControl>
                   SizedBox(
                     width: btnWidth,
                     height: btnHeight,
-                    child: IconButton(
+                    child: PiliIconButton(
                       tooltip: '画中画',
                       style: btnStyle,
                       onPressed: () {
@@ -1906,7 +1909,7 @@ class HeaderControlState extends State<HeaderControl>
                 SizedBox(
                   width: btnWidth,
                   height: btnHeight,
-                  child: IconButton(
+                  child: PiliIconButton(
                     tooltip: "更多设置",
                     style: btnStyle,
                     onPressed: showSettingSheet,

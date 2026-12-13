@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/select_mask.dart';
@@ -43,7 +45,8 @@ class HistoryItem extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: InkWell(
+      child: VideoPress(
+        identity: item,
         onTap: enableMultiSelect
             ? () => ctr.onSelect(item)
             : () => onPushHistory(item),
@@ -100,7 +103,7 @@ class HistoryItem extends StatelessWidget {
               bottom: 0,
               width: 29,
               height: 29,
-              child: PopupMenuButton(
+              child: PiliMenuButton(
                 padding: EdgeInsets.zero,
                 tooltip: '功能菜单',
                 icon: Icon(
@@ -112,7 +115,7 @@ class HistoryItem extends StatelessWidget {
                 itemBuilder: (_) => [
                   if (item.authorMid != null &&
                       item.authorName?.isNotEmpty == true)
-                    PopupMenuItem(
+                    PiliMenuItem(
                       onTap: () => Get.toNamed('/member?mid=${item.authorMid}'),
                       height: 38,
                       child: Row(
@@ -134,7 +137,7 @@ class HistoryItem extends StatelessWidget {
                       item.tagName?.contains('动画') != true &&
                       business != 'live' &&
                       business?.contains('article') != true)
-                    PopupMenuItem(
+                    PiliMenuItem(
                       onTap: () =>
                           UserHttp.toViewLater(bvid: item.history.bvid),
                       height: 38,
@@ -146,7 +149,7 @@ class HistoryItem extends StatelessWidget {
                         ],
                       ),
                     ),
-                  PopupMenuItem(
+                  PiliMenuItem(
                     onTap: () => onDelete(item.kid!, business!),
                     height: 38,
                     child: const Row(

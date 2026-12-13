@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
@@ -53,12 +57,12 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('我的收藏'),
         actions: [
           Obx(
             () => _showVideoFavMenu.value
-                ? IconButton(
+                ? PiliIconButton(
                     onPressed: () => Get.toNamed('/createFav')?.then(
                       (data) {
                         if (data != null) {
@@ -80,14 +84,14 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
           ),
           Obx(
             () => _showVideoFavMenu.value
-                ? IconButton(
+                ? PiliIconButton(
                     onPressed: () {
                       if (_favController.loadingState.value.isSuccess) {
                         if (!_favController.isEnd) {
                           SmartDialog.showToast('加载全部收藏夹再排序');
                           return;
                         }
-                        Get.to(
+                        PiliRoute.open(
                           FavFolderSortPage(favController: _favController),
                         );
                       }
@@ -99,7 +103,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
           ),
           Obx(
             () => _showVideoFavMenu.value
-                ? IconButton(
+                ? PiliIconButton(
                     onPressed: () {
                       if (_favController.loadingState.value case Success(
                         :final response,
@@ -130,7 +134,7 @@ class _FavPageState extends State<FavPage> with SingleTickerProviderStateMixin {
       body: ViewSafeArea(
         child: Column(
           children: [
-            TabBar(
+            PiliTabs(
               controller: _tabController,
               isScrollable: true,
               tabAlignment: TabAlignment.start,

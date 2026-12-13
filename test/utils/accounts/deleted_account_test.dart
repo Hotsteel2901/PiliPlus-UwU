@@ -14,6 +14,8 @@ LoginAccount _account() => LoginAccount(
   }),
   'access-key',
   'refresh-token',
+  null,
+  'test-device-id', // Keep the fixture independent of device preferences.
 );
 
 void main() {

@@ -1,4 +1,6 @@
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
 import 'package:PiliPlus/models/dynamics/up.dart';
@@ -30,7 +32,7 @@ class _UpPanelState extends State<UpPanel> {
   late final controller = widget.dynamicsController;
   late final isTop = controller.upPanelPosition == UpPanelPosition.top;
 
-  void toFollowPage() => Get.to(const LiveFollowPage());
+  void toFollowPage() => PiliRoute.open(const LiveFollowPage());
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,7 @@ class _UpPanelState extends State<UpPanel> {
       controller: controller.scrollController,
       slivers: [
         SliverToBoxAdapter(
-          child: InkWell(
+          child: PiliPress(
             onTap: () => setState(() {
               controller.showLiveUp = !controller.showLiveUp;
             }),
@@ -205,7 +207,7 @@ class _UpPanelState extends State<UpPanel> {
     return SizedBox(
       height: 76,
       width: isTop ? 70 : null,
-      child: InkWell(
+      child: PiliPress(
         onTap: () {
           feedBack();
           if (isLive) {

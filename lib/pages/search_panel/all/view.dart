@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/models/search/result.dart';
 import 'package:PiliPlus/models/search/search_esports.dart';
 import 'package:PiliPlus/pages/search_panel/all/controller.dart';
@@ -55,7 +56,7 @@ class _SearchAllPanelState
         if (controller.searchEsports != null) ...[
           _buildEsports(controller.searchEsports!),
           SliverToBoxAdapter(
-            child: Divider(
+            child: PiliDivider(
               height: 14,
               color: colorScheme.outline.withValues(alpha: 0.1),
             ),
@@ -74,7 +75,7 @@ class _SearchAllPanelState
         if (controller.searchMedia != null) ...[
           _buildPgc(controller.searchMedia!),
           SliverToBoxAdapter(
-            child: Divider(
+            child: PiliDivider(
               height: 14,
               color: colorScheme.outline.withValues(alpha: 0.1),
             ),

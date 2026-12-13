@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -61,6 +63,7 @@ class _FavDetailPageState extends State<FavDetailPage>
         return popScope(
           canPop: !enableMultiSelect,
           onPopInvokedWithResult: (didPop, result) {
+            if (didPop) return;
             if (enableMultiSelect) {
               controller.handleSelect();
             }
@@ -138,7 +141,7 @@ class _FavDetailPageState extends State<FavDetailPage>
           ? Row(
               mainAxisSize: .min,
               children: [
-                IconButton(
+                PiliIconButton(
                   tooltip: '取消',
                   onPressed: controller.handleSelect,
                   icon: const Icon(Icons.close_outlined),
@@ -178,7 +181,7 @@ class _FavDetailPageState extends State<FavDetailPage>
 
   List<Widget> _actions(ThemeData theme) {
     return [
-      IconButton(
+      PiliIconButton(
         tooltip: '搜索',
         onPressed: () {
           final folderInfo = controller.folderInfo.value;
@@ -199,7 +202,7 @@ class _FavDetailPageState extends State<FavDetailPage>
         final attr = controller.folderInfo.value.attr;
         return attr == -1 || !BiliUtils.isPublicFav(attr)
             ? const SizedBox.shrink()
-            : IconButton(
+            : PiliIconButton(
                 iconSize: 22,
                 tooltip: '分享',
                 onPressed: () => ShareUtils.shareText(
@@ -211,7 +214,7 @@ class _FavDetailPageState extends State<FavDetailPage>
       pageOrderBtn,
       Obx(
         () {
-          return PopupMenuButton<FavOrderType>(
+          return PiliMenuButton<FavOrderType>(
             icon: const Icon(Icons.sort),
             initialValue: controller.order.value,
             tooltip: '排序方式',
@@ -220,7 +223,7 @@ class _FavDetailPageState extends State<FavDetailPage>
               ..onReload(),
             itemBuilder: (context) => FavOrderType.values
                 .map(
-                  (e) => PopupMenuItem(
+                  (e) => PiliMenuItem(
                     value: e,
                     child: Text(e.label),
                   ),
@@ -230,18 +233,18 @@ class _FavDetailPageState extends State<FavDetailPage>
         },
       ),
       if (controller.account.isLogin)
-        PopupMenuButton(
+        PiliMenuButton(
           icon: const Icon(Icons.more_vert),
           itemBuilder: (context) {
             final isOwner = controller.isOwner;
             final folderInfo = controller.folderInfo.value;
             return [
               if (isOwner) ...[
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: controller.onSort,
                   child: const Text('排序'),
                 ),
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () =>
                       Get.toNamed(
                         '/createFav',
@@ -254,13 +257,13 @@ class _FavDetailPageState extends State<FavDetailPage>
                   child: const Text('编辑信息'),
                 ),
               ] else
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: () => controller.onFav(folderInfo.favState == 1),
                   child: Text('${folderInfo.favState == 1 ? '取消' : ''}收藏'),
                 ),
               if (BiliUtils.isPublicFav(folderInfo.attr))
-                PopupMenuItem(
-                  onTap: () => showModalBottomSheet(
+                PiliMenuItem(
+                  onTap: () => showPiliSheet(
                     context: context,
                     isScrollControlled: true,
                     useSafeArea: true,
@@ -275,13 +278,13 @@ class _FavDetailPageState extends State<FavDetailPage>
                   child: const Text('分享至动态'),
                 ),
               if (isOwner) ...<PopupMenuEntry>[
-                PopupMenuItem(
+                PiliMenuItem(
                   onTap: controller.cleanFav,
                   child: const Text('清除失效内容'),
                 ),
                 if (!BiliUtils.isDefaultFav(folderInfo.attr)) ...[
                   const PopupMenuDivider(height: 12),
-                  PopupMenuItem(
+                  PiliMenuItem(
                     onTap: () => showConfirmDialog(
                       context: context,
                       title: const Text('确定删除该收藏夹?'),
@@ -315,12 +318,12 @@ class _FavDetailPageState extends State<FavDetailPage>
     final btnStyle = TextButton.styleFrom(visualDensity: .compact);
     final textStyle = TextStyle(color: theme.colorScheme.onSurfaceVariant);
     return [
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => controller.handleSelect(checked: true),
         child: const Text('全选'),
       ),
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<FavDetailItemModel>(
           context: context,
@@ -331,7 +334,7 @@ class _FavDetailPageState extends State<FavDetailPage>
         ),
         child: Text('复制', style: textStyle),
       ),
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: () => RequestUtils.onCopyOrMove<FavDetailItemModel>(
           context: context,
@@ -342,7 +345,7 @@ class _FavDetailPageState extends State<FavDetailPage>
         ),
         child: Text('移动', style: textStyle),
       ),
-      TextButton(
+      PiliButton.text(
         style: btnStyle,
         onPressed: controller.onRemove,
         child: Text(

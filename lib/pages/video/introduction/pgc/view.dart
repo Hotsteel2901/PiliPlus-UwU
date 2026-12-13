@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -219,7 +220,7 @@ class _PgcIntroPageState extends State<PgcIntroPage> {
         () {
           final isFollowed = introController.isFollowed.value;
           final followStatus = introController.followStatus.value;
-          return FilledButton.tonal(
+          return PiliButton.tonal(
             style: FilledButton.styleFrom(
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               padding: const EdgeInsets.symmetric(

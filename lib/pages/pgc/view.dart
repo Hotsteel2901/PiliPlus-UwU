@@ -1,5 +1,9 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/button/more_btn.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -107,7 +111,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                           ),
                           const SizedBox(width: 16),
                           Expanded(
-                            child: TabBar(
+                            child: PiliTabs(
                               isScrollable: true,
                               tabAlignment: TabAlignment.start,
                               dividerHeight: 0,
@@ -239,7 +243,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
             padding: const EdgeInsets.symmetric(vertical: 2),
             onTap: () {
               if (widget.tabType == HomeTabType.bangumi) {
-                Get.to(const PgcIndexPage());
+                PiliRoute.open(const PgcIndexPage());
               } else {
                 List<String> titles = const [
                   '全部',
@@ -249,9 +253,9 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                   '综艺',
                 ];
                 List<int> types = const [102, 2, 5, 3, 7];
-                Get.to(
+                PiliRoute.open(
                   SimpleScaffold(
-                    appBar: AppBar(title: const Text('索引')),
+                    appBar: const PiliAppBar(title: Text('索引')),
                     body: DefaultTabController(
                       length: types.length,
                       child: Builder(
@@ -259,7 +263,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                           return Column(
                             children: [
                               ViewSafeArea(
-                                child: TabBar(
+                                child: PiliTabs(
                                   tabs: titles
                                       .map((title) => Tab(text: title))
                                       .toList(),
@@ -363,7 +367,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
           ),
         ),
         const Spacer(),
-        IconButton(
+        PiliIconButton(
           tooltip: '刷新',
           onPressed: () => controller
             ..followPage = 1

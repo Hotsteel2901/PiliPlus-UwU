@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/grpc/dyn.dart';
 import 'package:PiliPlus/http/loading_state.dart';
@@ -64,7 +65,9 @@ class MainController extends GetxController
   final mainTabBarView = Pref.mainTabBarView;
   late final optTabletNav = Pref.optTabletNav;
 
-  late bool directExitOnBack = Pref.directExitOnBack;
+  late final _directExitOnBack = Pref.directExitOnBack.obs;
+  bool get directExitOnBack => _directExitOnBack.value;
+  set directExitOnBack(bool value) => _directExitOnBack.value = value;
 
   static const _period = 5 * 60 * 1000;
   late int _lastSelectTime = 0;
@@ -277,7 +280,7 @@ class MainController extends GetxController
     if (_mineIndex != -1) {
       setIndex(_mineIndex!);
     } else {
-      Get.to(
+      PiliRoute.open(
         const Material(
           child: ViewSafeArea(
             top: true,

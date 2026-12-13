@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show ReloadMixin;
 import 'package:PiliPlus/http/api.dart';
@@ -337,13 +339,13 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
     final playedTimePos = videoDetailCtr.playedTimePos(addIndex);
     final videoUrl =
         '${HttpString.baseUrl}/video/$bvid/${addIndex ? '?p=${partIndex + 1}' : ''}';
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (_) => SimpleDialog(
+      builder: (_) => PiliChoices(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         children: [
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text(
               '复制链接',
@@ -364,7 +366,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
                   )
                 : null,
           ),
-          ListTile(
+          PiliListTile(
             dense: true,
             title: const Text(
               '其它app打开',
@@ -376,7 +378,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
             },
           ),
           if (PlatformUtils.isMobile)
-            ListTile(
+            PiliListTile(
               dense: true,
               title: const Text(
                 '分享视频',
@@ -392,7 +394,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               },
             ),
           if (isLogin)
-            ListTile(
+            PiliListTile(
               dense: true,
               title: const Text(
                 '分享至动态',
@@ -400,7 +402,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               ),
               onTap: () {
                 Get.back();
-                showModalBottomSheet(
+                showPiliSheet(
                   context: context,
                   isScrollControlled: true,
                   useSafeArea: true,
@@ -420,7 +422,7 @@ class UgcIntroController extends CommonIntroController with ReloadMixin {
               },
             ),
           if (isLogin)
-            ListTile(
+            PiliListTile(
               dense: true,
               title: const Text(
                 '分享至消息',

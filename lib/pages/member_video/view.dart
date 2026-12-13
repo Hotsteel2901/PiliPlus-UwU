@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -278,7 +279,7 @@ class _MemberVideoState extends State<MemberVideo>
         padding: EdgeInsets.only(
           left: _controller.count != null ? 6 : 0,
         ),
-        child: TextButton.icon(
+        child: PiliButton.textIcon(
           style: Style.buttonStyle,
           onPressed: _controller.toViewPlayAll,
           icon: Icon(
@@ -300,7 +301,7 @@ class _MemberVideoState extends State<MemberVideo>
   }
 
   Widget _buildSortBtn(ThemeData theme) {
-    return TextButton.icon(
+    return PiliButton.textIcon(
       style: Style.buttonStyle,
       onPressed: _controller.queryBySort,
       icon: Icon(

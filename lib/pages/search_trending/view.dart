@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -87,7 +87,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
               () {
                 final scrollRatio = _scrollRatio.value;
                 final flag = maxWidth > width || scrollRatio >= 0.5;
-                return AppBar(
+                return PiliAppBar(
                   title: Opacity(
                     opacity: scrollRatio,
                     child: Text(
@@ -134,7 +134,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
         return linearLoading;
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             height: 1,
             indent: 48,
             color: theme.colorScheme.outline.withValues(alpha: 0.1),
@@ -143,7 +143,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
             itemCount: response.length,
             itemBuilder: (context, index) {
               final item = response[index];
-              return ListTile(
+              return PiliListTile(
                 dense: true,
                 onTap: () => Get.toNamed(
                   '/searchResult',

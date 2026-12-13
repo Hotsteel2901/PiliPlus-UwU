@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/emote_tooltip.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
@@ -91,7 +94,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                               final e = emote[index];
                               return Material(
                                 type: MaterialType.transparency,
-                                child: InkWell(
+                                child: PiliPress(
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(6),
                                   ),
@@ -129,11 +132,11 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
                       ).toList(),
                     ),
                   ),
-                  Divider(
+                  PiliDivider(
                     height: 1,
                     color: theme.dividerColor.withValues(alpha: 0.1),
                   ),
-                  TabBar(
+                  PiliTabs(
                     controller: _emotePanelController.tabController,
                     padding: const EdgeInsets.only(right: 60),
                     dividerColor: Colors.transparent,
@@ -162,7 +165,7 @@ class _LiveEmotePanelState extends State<LiveEmotePanel>
   }
 
   Widget _errorWidget([String? errMsg]) => Center(
-    child: TextButton.icon(
+    child: PiliButton.textIcon(
       onPressed: _emotePanelController.onReload,
       icon: const Icon(Icons.refresh),
       label: Text(errMsg ?? '没有数据'),

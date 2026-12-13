@@ -1,6 +1,8 @@
 import 'dart:async' show StreamSubscription;
 
 import 'package:PiliPlus/common/assets.dart';
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
@@ -369,7 +371,7 @@ class _EpisodePanelState extends State<EpisodePanel>
       children: [
         _buildToolbar(),
         if (_hasSections)
-          TabBar(
+          PiliTabs(
             dividerHeight: 1,
             isScrollable: true,
             controller: _tabController,
@@ -564,7 +566,7 @@ class _EpisodePanelState extends State<EpisodePanel>
         height: 110,
         child: Material(
           type: .transparency,
-          child: InkWell(
+          child: PiliPress(
             onTap: () {
               if (isCurrItem) return;
               EasyDebounce.debounce(

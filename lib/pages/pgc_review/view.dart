@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/models/common/pgc_review_type.dart';
@@ -50,7 +52,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TabBar(
+          PiliTabs(
             controller: _tabController,
             isScrollable: true,
             tabAlignment: TabAlignment.start,
@@ -112,10 +114,10 @@ class _PgcReviewPageState extends State<PgcReviewPage>
               MediaQuery.viewPaddingOf(context).bottom +
               kFloatingActionButtonMargin,
         ),
-        child: FloatingActionButton(
-          onPressed: () => showDialog(
+        child: PiliFab(
+          onPressed: () => showPiliDialog(
             context: context,
-            builder: (context) => SimpleDialog(
+            builder: (context) => PiliChoices(
               clipBehavior: Clip.hardEdge,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               children: [
@@ -123,7 +125,7 @@ class _PgcReviewPageState extends State<PgcReviewPage>
                   child: const Text('写短评', style: TextStyle(fontSize: 14)),
                   onPressed: () {
                     Get.back();
-                    showModalBottomSheet(
+                    showPiliSheet(
                       context: context,
                       useSafeArea: true,
                       isScrollControlled: true,

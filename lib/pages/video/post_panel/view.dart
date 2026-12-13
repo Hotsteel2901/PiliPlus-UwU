@@ -1,6 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
@@ -109,7 +113,7 @@ class PostPanel extends CommonSlidePage {
               onPressed: () async {
                 String initV = value;
                 final String? res;
-                final textField = TextFormField(
+                final textField = piliTextFormField(
                   initialValue: value,
                   autofocus: true,
                   textInputAction: .done,
@@ -127,9 +131,9 @@ class PostPanel extends CommonSlidePage {
                   ],
                 );
                 if (PlatformUtils.isDesktop || MediaQuery.isTabletOf(context)) {
-                  res = await showDialog<String>(
+                  res = await showPiliDialog<String>(
                     context: context,
-                    builder: (context) => AlertDialog(
+                    builder: (context) => PiliAlert(
                       content: textField,
                       title: Text(
                         '${isFirst ? '开始' : '结束'}: ',
@@ -137,14 +141,14 @@ class PostPanel extends CommonSlidePage {
                       ),
                       contentPadding: const .fromLTRB(24, 6, 24, 16),
                       actions: [
-                        TextButton(
+                        PiliButton.text(
                           onPressed: Get.back,
                           child: Text(
                             '取消',
                             style: TextStyle(color: theme.colorScheme.outline),
                           ),
                         ),
-                        TextButton(
+                        PiliButton.text(
                           onPressed: () => Get.back(result: initV),
                           child: const Text('确定'),
                         ),
@@ -152,7 +156,7 @@ class PostPanel extends CommonSlidePage {
                     ),
                   );
                 } else {
-                  res = await showModalBottomSheet<String>(
+                  res = await showPiliSheet<String>(
                     context: context,
                     useSafeArea: true,
                     isScrollControlled: true,
@@ -300,21 +304,21 @@ class _PostPanelState extends State<PostPanel>
                 right: kFloatingActionButtonMargin,
                 bottom: kFloatingActionButtonMargin + bottom,
               ),
-              child: FloatingActionButton(
+              child: PiliFab(
                 tooltip: '提交',
-                onPressed: () => showDialog(
+                onPressed: () => showPiliDialog(
                   context: context,
-                  builder: (context) => AlertDialog(
+                  builder: (context) => PiliAlert(
                     title: const Text('确定无误再提交'),
                     actions: [
-                      TextButton(
+                      PiliButton.text(
                         onPressed: Get.back,
                         child: Text(
                           '取消',
                           style: TextStyle(color: theme.colorScheme.outline),
                         ),
                       ),
-                      TextButton(
+                      PiliButton.text(
                         onPressed: _onPost,
                         child: const Text('确定提交'),
                       ),
@@ -446,8 +450,7 @@ class _PostPanelState extends State<PostPanel>
                       },
                       itemBuilder: (context) => SegmentType.values
                           .map(
-                            (e) =>
-                                PopupMenuItem(value: e, child: Text(e.title)),
+                            (e) => PiliMenuItem(value: e, child: Text(e.title)),
                           )
                           .toList(),
                       getSelectTitle: (category) => category.title,
@@ -476,7 +479,7 @@ class _PostPanelState extends State<PostPanel>
                       },
                       itemBuilder: (context) => ActionType.values
                           .map(
-                            (e) => PopupMenuItem(
+                            (e) => PiliMenuItem(
                               enabled: item.category.toActionType.contains(e),
                               value: e,
                               child: Text(e.title),

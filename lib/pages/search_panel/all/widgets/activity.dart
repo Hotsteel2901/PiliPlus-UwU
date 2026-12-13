@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -22,7 +24,7 @@ class SearchActivityItem extends StatelessWidget {
       type: .transparency,
       child: Column(
         children: [
-          InkWell(
+          PiliPress(
             onTap: () => PiliScheme.routePushFromUrl(item.url),
             onLongPress: PlatformUtils.isMobile ? onLongPress : null,
             onSecondaryTap: PlatformUtils.isDesktop ? onLongPress : null,
@@ -65,7 +67,7 @@ class SearchActivityItem extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
+          PiliDivider(
             height: 14,
             color: colorScheme.outline.withValues(alpha: 0.1),
           ),

@@ -1,3 +1,6 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/whisper_item.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
@@ -29,10 +32,10 @@ class _WhisperPageState extends State<WhisperPage> {
     final theme = Theme.of(context);
     final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('消息'),
         actions: [
-          IconButton(
+          PiliIconButton(
             tooltip: '新增粉丝',
             onPressed: () => Get.toNamed(
               '/webview',
@@ -49,7 +52,7 @@ class _WhisperPageState extends State<WhisperPage> {
               return Row(
                 mainAxisSize: .min,
                 children: outsideItem.map((e) {
-                  return IconButton(
+                  return PiliIconButton(
                     tooltip: e.hasTitle() ? e.title : null,
                     onPressed: () => e.type.action(
                       context: context,
@@ -66,11 +69,11 @@ class _WhisperPageState extends State<WhisperPage> {
           Obx(() {
             final threeDotItems = _controller.threeDotItems.value;
             if (threeDotItems != null && threeDotItems.isNotEmpty) {
-              return PopupMenuButton(
+              return PiliMenuButton(
                 itemBuilder: (context) {
                   return threeDotItems
                       .map(
-                        (e) => PopupMenuItem(
+                        (e) => PiliMenuItem(
                           onTap: () => e.type.action(
                             context: context,
                             controller: _controller,
@@ -121,7 +124,7 @@ class _WhisperPageState extends State<WhisperPage> {
         );
       case Success(:final response):
         if (response != null && response.isNotEmpty) {
-          final divider = Divider(
+          final divider = PiliDivider(
             indent: 72,
             endIndent: 20,
             height: 0,

@@ -1,3 +1,4 @@
+import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,7 +39,7 @@ class SearchText extends StatelessWidget {
     return Material(
       color: bgColor ?? colorScheme.onInverseSurface,
       borderRadius: borderRadius,
-      child: InkWell(
+      child: PiliPress(
         onTap: () => onTap?.call(text),
         onLongPress: hasLongPress ? () => onLongPress!(text) : null,
         onSecondaryTap: hasLongPress && !PlatformUtils.isMobile

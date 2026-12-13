@@ -1,3 +1,5 @@
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/badge.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
@@ -44,7 +46,8 @@ class SearchArchiveGrpc extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          InkWell(
+          VideoPress(
+            identity: item,
             onLongPress: onLongPress,
             onSecondaryTap: PlatformUtils.isMobile ? null : onLongPress,
             onTap: () {
@@ -117,7 +120,7 @@ class SearchArchiveGrpc extends StatelessWidget {
             right: 12,
             width: 29,
             height: 29,
-            child: PopupMenuButton(
+            child: PiliMenuButton(
               padding: EdgeInsets.zero,
               icon: Icon(
                 Icons.more_vert_outlined,
@@ -126,7 +129,7 @@ class SearchArchiveGrpc extends StatelessWidget {
               ),
               position: PopupMenuPosition.under,
               itemBuilder: (context) => [
-                PopupMenuItem(
+                PiliMenuItem(
                   height: 45,
                   onTap: () => Utils.copyText(bvid),
                   child: Row(
@@ -137,7 +140,7 @@ class SearchArchiveGrpc extends StatelessWidget {
                     ],
                   ),
                 ),
-                PopupMenuItem(
+                PiliMenuItem(
                   height: 45,
                   onTap: () => UserHttp.toViewLater(bvid: bvid),
                   child: const Row(

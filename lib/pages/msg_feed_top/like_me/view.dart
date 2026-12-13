@@ -1,8 +1,11 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
@@ -35,11 +38,11 @@ class _LikeMePageState extends State<LikeMePage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SimpleScaffold(
-      appBar: AppBar(
+      appBar: PiliAppBar(
         title: const Text('收到的赞'),
         actions: [
-          IconButton(
-            onPressed: () => Get.to(
+          PiliIconButton(
+            onPressed: () => PiliRoute.open(
               const WhisperSettingsPage(
                 imSettingType: IMSettingType.SETTING_TYPE_OLD_RECEIVE_LIKE,
               ),
@@ -83,7 +86,7 @@ class _LikeMePageState extends State<LikeMePage> {
           ),
         );
       case Success(:final response):
-        final divider = Divider(
+        final divider = PiliDivider(
           indent: 72,
           endIndent: 20,
           height: 6,
@@ -199,11 +202,11 @@ class _LikeMePageState extends State<LikeMePage> {
         ),
       );
     }
-    void onLongPress() => showDialog(
+    void onLongPress() => showPiliDialog(
       context: context,
       builder: (context) {
         final isNotice = item.noticeState == 0;
-        return SimpleDialog(
+        return PiliChoices(
           clipBehavior: Clip.hardEdge,
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           children: [
@@ -243,7 +246,7 @@ class _LikeMePageState extends State<LikeMePage> {
         );
       },
     );
-    return ListTile(
+    return PiliListTile(
       safeArea: true,
       onTap: () {
         String? nativeUri = item.item?.nativeUri;

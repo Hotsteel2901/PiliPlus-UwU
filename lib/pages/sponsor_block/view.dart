@@ -1,3 +1,7 @@
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/fields.dart';
+import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/http/constants.dart';
@@ -75,15 +79,15 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     TextStyle subTitleStyle,
   ) => Builder(
     builder: (context) {
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: () {
           _textController.text = _blockLimit.toString();
-          showDialog(
+          showPiliDialog(
             context: context,
-            builder: (_) => AlertDialog(
+            builder: (_) => PiliAlert(
               title: Text('最短片段时长', style: titleStyle),
-              content: TextFormField(
+              content: piliTextFormField(
                 keyboardType: const .numberWithOptions(decimal: true),
                 controller: _textController,
                 autofocus: true,
@@ -91,14 +95,14 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                 inputFormatters: FilteringText.decimal,
               ),
               actions: [
-                TextButton(
+                PiliButton.text(
                   onPressed: Get.back,
                   child: Text(
                     '取消',
                     style: TextStyle(color: theme.colorScheme.outline),
                   ),
                 ),
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     try {
                       _blockLimit = double.parse(_textController.text);
@@ -128,12 +132,13 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     },
   );
 
-  Widget _aboutItem(TextStyle titleStyle, TextStyle subTitleStyle) => ListTile(
-    dense: true,
-    title: Text('关于空降助手', style: titleStyle),
-    subtitle: Text(_url, style: subTitleStyle),
-    onTap: () => PageUtils.launchURL(_url),
-  );
+  Widget _aboutItem(TextStyle titleStyle, TextStyle subTitleStyle) =>
+      PiliListTile(
+        dense: true,
+        title: Text('关于空降助手', style: titleStyle),
+        subtitle: Text(_url, style: subTitleStyle),
+        onTap: () => PageUtils.launchURL(_url),
+      );
 
   Widget _userIdItem(
     ThemeData theme,
@@ -141,19 +146,19 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     TextStyle subTitleStyle,
   ) => Builder(
     builder: (context) {
-      return ListTile(
+      return PiliListTile(
         dense: true,
         title: Text('用户ID', style: titleStyle),
         subtitle: Text(_userId, style: subTitleStyle),
         onTap: () {
           final key = GlobalKey<FormFieldState<String>>();
           _textController.text = _userId;
-          showDialog(
+          showPiliDialog(
             context: context,
             builder: (_) {
-              return AlertDialog(
+              return PiliAlert(
                 title: Text('用户ID', style: titleStyle),
-                content: TextFormField(
+                content: piliTextFormField(
                   key: key,
                   minLines: 1,
                   maxLines: 4,
@@ -171,7 +176,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                   },
                 ),
                 actions: [
-                  TextButton(
+                  PiliButton.text(
                     onPressed: () {
                       Get.back();
                       _userId = Digest(
@@ -182,7 +187,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     },
                     child: const Text('随机'),
                   ),
-                  TextButton(
+                  PiliButton.text(
                     onPressed: Get.back,
                     child: Text(
                       '取消',
@@ -191,7 +196,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                       ),
                     ),
                   ),
-                  TextButton(
+                  PiliButton.text(
                     onPressed: () {
                       if (key.currentState?.validate() == true) {
                         Get.back();
@@ -219,7 +224,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         (context as Element).markNeedsBuild();
       }
 
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: update,
         title: Text(
@@ -229,7 +234,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: Switch(
+          child: PiliSwitch(
             value: _blockToast,
             onChanged: (val) => update(),
           ),
@@ -249,7 +254,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         (context as Element).markNeedsBuild();
       }
 
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: update,
         title: Text(
@@ -264,7 +269,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: Switch(
+          child: PiliSwitch(
             value: _blockTrack,
             onChanged: (val) => update(),
           ),
@@ -279,7 +284,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     TextStyle subTitleStyle,
   ) => Obx(
     () {
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: () {
           _userInfo.value = LoadingState.loading();
@@ -310,21 +315,21 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     TextStyle subTitleStyle,
   ) => Builder(
     builder: (context) {
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: () {
           _textController.text = _blockServer;
-          showDialog(
+          showPiliDialog(
             context: context,
-            builder: (_) => AlertDialog(
+            builder: (_) => PiliAlert(
               title: Text('服务器地址', style: titleStyle),
-              content: TextFormField(
+              content: piliTextFormField(
                 keyboardType: TextInputType.url,
                 controller: _textController,
                 autofocus: true,
               ),
               actions: [
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     Get.back();
                     _blockServer = HttpString.sponsorBlockBaseUrl;
@@ -334,7 +339,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                   },
                   child: const Text('重置'),
                 ),
-                TextButton(
+                PiliButton.text(
                   onPressed: Get.back,
                   child: Text(
                     '取消',
@@ -343,7 +348,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     ),
                   ),
                 ),
-                TextButton(
+                PiliButton.text(
                   onPressed: () {
                     Get.back();
                     _blockServer = _textController.text;
@@ -385,7 +390,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           status = '错误';
           color = theme.colorScheme.error;
       }
-      return ListTile(
+      return PiliListTile(
         dense: true,
         onTap: () {
           _serverStatus.value = null;
@@ -406,9 +411,9 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     Color color,
     Pair<SegmentType, SkipType> item,
   ) {
-    showDialog(
+    showPiliDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (_) => PiliAlert(
         clipBehavior: Clip.hardEdge,
         contentPadding: const EdgeInsets.symmetric(vertical: 16),
         title: Text.rich(
@@ -466,7 +471,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       color: theme.colorScheme.outline,
     );
 
-    final divider = Divider(
+    final divider = PiliDivider(
       height: 1,
       color: theme.colorScheme.outline.withValues(alpha: 0.1),
     );
@@ -474,14 +479,14 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
     final sliverDivider = SliverToBoxAdapter(child: divider);
 
     final dividerL = SliverToBoxAdapter(
-      child: Divider(
+      child: PiliDivider(
         thickness: 16,
         color: theme.colorScheme.outline.withValues(alpha: 0.1),
       ),
     );
 
     return SimpleScaffold(
-      appBar: AppBar(title: const Text('空降助手')),
+      appBar: const PiliAppBar(title: Text('空降助手')),
       body: CustomScrollView(
         slivers: [
           dividerL,
@@ -535,7 +540,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       builder: (context) {
         Color color = _blockColor[index];
         final isDisable = item.second == SkipType.disable;
-        return ListTile(
+        return PiliListTile(
           dense: true,
           enabled: item.second != SkipType.disable,
           onTap: () => onSelectColor(context, index, color, item),
@@ -566,7 +571,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
               ),
               Builder(
                 builder: (btnContext) {
-                  return PopupMenuButton<SkipType>(
+                  return PiliMenuButton<SkipType>(
                     initialValue: item.second,
                     onSelected: (e) {
                       final updateItem = isDisable || e == SkipType.disable;
@@ -583,7 +588,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     },
                     itemBuilder: (context) => SkipType.values
                         .map(
-                          (item) => PopupMenuItem<SkipType>(
+                          (item) => PiliMenuItem<SkipType>(
                             value: item,
                             child: Text(item.label),
                           ),

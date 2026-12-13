@@ -1,5 +1,8 @@
 import 'dart:io' show Platform;
 
+import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
@@ -41,7 +44,7 @@ class SearchAllUserItem extends StatelessWidget {
         mainAxisSize: .min,
         crossAxisAlignment: .start,
         children: [
-          InkWell(
+          PiliPress(
             onTap: () => Get.toNamed('/member?mid=${item.mid}'),
             child: Padding(
               padding: const .symmetric(horizontal: 12, vertical: 5),
@@ -128,7 +131,7 @@ class SearchAllUserItem extends StatelessWidget {
                 ),
               ),
             ),
-          Divider(
+          PiliDivider(
             height: 14,
             color: colorScheme.outline.withValues(alpha: 0.1),
           ),
@@ -153,7 +156,8 @@ Widget _buildVideoItem(
     padding: padding,
     child: MouseRegion(
       cursor: SystemMouseCursors.click,
-      child: GestureDetector(
+      child: VideoPress(
+        identity: video,
         behavior: .opaque,
         onTap: () => pushVideoH(video),
         onLongPress: PlatformUtils.isMobile
