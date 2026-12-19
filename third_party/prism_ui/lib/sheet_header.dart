@@ -152,17 +152,21 @@ class FloatingHeaderBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        ScrollConfiguration(
-          behavior: const ShowBarScrollBehavior(),
-          child: body,
+        RepaintBoundary(
+          child: ScrollConfiguration(
+            behavior: const ShowBarScrollBehavior(),
+            child: body,
+          ),
         ),
         Positioned(
           top: 0,
           left: 0,
           right: 0,
-          child: FloatingHeader(
-            backgroundColor: backgroundColor,
-            child: header,
+          child: RepaintBoundary(
+            child: FloatingHeader(
+              backgroundColor: backgroundColor,
+              child: header,
+            ),
           ),
         ),
         if (footer != null)
@@ -170,8 +174,12 @@ class FloatingHeaderBody extends StatelessWidget {
             bottom: 0,
             left: 0,
             right: 0,
-            child: SheetOverhangLift(
-              child: Surface.transparent(child: footer!),
+            child: RepaintBoundary(
+              child: SheetOverhangLift(
+                child: RepaintBoundary(
+                  child: Surface.transparent(child: footer!),
+                ),
+              ),
             ),
           ),
       ],

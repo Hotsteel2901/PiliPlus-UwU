@@ -4,14 +4,14 @@ import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pair.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/http/constants.dart';
+import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/sponsor_block.dart';
+import 'package:PiliPlus/http/sponsor_block_api.dart';
 import 'package:PiliPlus/models/common/sponsor_block/segment_type.dart';
 import 'package:PiliPlus/models/common/sponsor_block/skip_type.dart';
 import 'package:PiliPlus/models_new/sponsor_block/user_info.dart';
 import 'package:PiliPlus/pages/setting/slide_color_picker.dart';
-import 'package:PiliPlus/utils/accounts/account_manager/account_mgr.dart';
 import 'package:PiliPlus/utils/filtering_text.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
@@ -34,7 +34,6 @@ class SponsorBlockPage extends StatefulWidget {
 }
 
 class _SponsorBlockPageState extends State<SponsorBlockPage> {
-  final _url = 'https://github.com/hanydd/BilibiliSponsorBlock';
   final _textController = TextEditingController();
   double _blockLimit = Pref.blockLimit;
   final _blockSettings = Pref.blockSettings;
@@ -62,7 +61,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
   }
 
   Future<void> _checkServerStatus() async {
-    _serverStatus.value = (await SponsorBlock.uptimeStatus()).isSuccess;
+    _serverStatus.value = null;
+    _serverStatus.value = (await SponsorBlock.ready()).isSuccess;
   }
 
   Future<void> _getUserInfo() async {
@@ -120,14 +120,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           );
         },
         title: Text('最短片段时长', style: titleStyle),
-        subtitle: Text(
-          '忽略短于此时长的片段',
-          style: subTitleStyle,
-        ),
-        trailing: Text(
-          '${_blockLimit}s',
-          style: const TextStyle(fontSize: 13),
-        ),
+        subtitle: Text('忽略短于此时长的片段', style: subTitleStyle),
+        trailing: Text('${_blockLimit}s', style: const TextStyle(fontSize: 13)),
       );
     },
   );
@@ -136,8 +130,8 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       PiliListTile(
         dense: true,
         title: Text('关于空降助手', style: titleStyle),
-        subtitle: Text(_url, style: subTitleStyle),
-        onTap: () => PageUtils.launchURL(_url),
+        subtitle: Text(SponsorBlockApi.bsbUrl, style: subTitleStyle),
+        onTap: () => PageUtils.launchURL(SponsorBlockApi.bsbUrl),
       );
 
   Widget _userIdItem(
@@ -191,9 +185,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     onPressed: Get.back,
                     child: Text(
                       '取消',
-                      style: TextStyle(
-                        color: theme.colorScheme.outline,
-                      ),
+                      style: TextStyle(color: theme.colorScheme.outline),
                     ),
                   ),
                   PiliButton.text(
@@ -227,87 +219,71 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
       return PiliListTile(
         dense: true,
         onTap: update,
-        title: Text(
-          '显示跳过Toast',
-          style: titleStyle,
-        ),
+        title: Text('显示跳过Toast', style: titleStyle),
         trailing: Transform.scale(
           alignment: Alignment.centerRight,
           scale: 0.8,
-          child: PiliSwitch(
-            value: _blockToast,
-            onChanged: (val) => update(),
-          ),
+          child: PiliSwitch(value: _blockToast, onChanged: (val) => update()),
         ),
       );
     },
   );
 
-  Widget _blockTrackItem(
-    TextStyle titleStyle,
-    TextStyle subTitleStyle,
-  ) => Builder(
-    builder: (context) {
-      void update() {
-        _blockTrack = !_blockTrack;
-        setting.put(SettingBoxKey.blockTrack, _blockTrack);
-        (context as Element).markNeedsBuild();
-      }
+  Widget _blockTrackItem(TextStyle titleStyle, TextStyle subTitleStyle) =>
+      Builder(
+        builder: (context) {
+          void update() {
+            _blockTrack = !_blockTrack;
+            setting.put(SettingBoxKey.blockTrack, _blockTrack);
+            (context as Element).markNeedsBuild();
+          }
 
-      return PiliListTile(
-        dense: true,
-        onTap: update,
-        title: Text(
-          '跳过次数统计跟踪',
-          style: titleStyle,
-        ),
-        subtitle: Text(
-          // from origin extension
-          '此功能追踪您跳过了哪些片段，让用户知道他们提交的片段帮助了多少人。同时点赞会作为依据，确保垃圾信息不会污染数据库。在您每次跳过片段时，我们都会向服务器发送一条消息。希望大家开启此项设置，以便得到更准确的统计数据。:)',
-          style: subTitleStyle,
-        ),
-        trailing: Transform.scale(
-          alignment: Alignment.centerRight,
-          scale: 0.8,
-          child: PiliSwitch(
-            value: _blockTrack,
-            onChanged: (val) => update(),
-          ),
-        ),
+          return PiliListTile(
+            dense: true,
+            onTap: update,
+            title: Text('跳过次数统计跟踪', style: titleStyle),
+            subtitle: Text(
+              // from origin extension
+              '此功能追踪您跳过了哪些片段，让用户知道他们提交的片段帮助了多少人。同时点赞会作为依据，确保垃圾信息不会污染数据库。在您每次跳过片段时，我们都会向服务器发送一条消息。希望大家开启此项设置，以便得到更准确的统计数据。:)',
+              style: subTitleStyle,
+            ),
+            trailing: Transform.scale(
+              alignment: Alignment.centerRight,
+              scale: 0.8,
+              child: PiliSwitch(
+                value: _blockTrack,
+                onChanged: (val) => update(),
+              ),
+            ),
+          );
+        },
       );
-    },
-  );
 
   Widget _blockUserInfo(
     ThemeData theme,
     TextStyle titleStyle,
     TextStyle subTitleStyle,
-  ) => Obx(
-    () {
-      return PiliListTile(
-        dense: true,
-        onTap: () {
-          _userInfo.value = LoadingState.loading();
-          _getUserInfo();
-        },
-        title: Text(
-          '您的信息',
-          style: titleStyle,
+  ) => Obx(() {
+    return PiliListTile(
+      dense: true,
+      onTap: () {
+        _userInfo.value = LoadingState.loading();
+        _getUserInfo();
+      },
+      title: Text('您的信息', style: titleStyle),
+      subtitle: switch (_userInfo.value) {
+        Loading() => const SizedBox.shrink(),
+        Success<UserInfo>(:final response) => Text(
+          response.toString(),
+          style: subTitleStyle,
         ),
-        subtitle: switch (_userInfo.value) {
-          Loading() => const SizedBox.shrink(),
-          Success<UserInfo>(:final response) => Text(
-            response.toString(),
-            style: subTitleStyle,
-          ),
-          Error(:final errMsg) => Text(
-            errMsg ?? '服务器错误',
-            style: subTitleStyle.copyWith(color: theme.colorScheme.error),
-          ),
-        },
-      );
-    },
-  );
+        Error(:final errMsg) => Text(
+          errMsg ?? '服务器错误',
+          style: subTitleStyle.copyWith(color: theme.colorScheme.error),
+        ),
+      },
+    );
+  });
 
   Widget _blockServerItem(
     ThemeData theme,
@@ -332,9 +308,10 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                 PiliButton.text(
                   onPressed: () {
                     Get.back();
-                    _blockServer = HttpString.sponsorBlockBaseUrl;
-                    setting.put(SettingBoxKey.blockServer, _blockServer);
-                    AccountManager.blockServer = _blockServer;
+                    _blockServer = SponsorBlockApi.server;
+                    setting.delete(SettingBoxKey.blockServer);
+                    _checkServerStatus();
+                    _getUserInfo();
                     (context as Element).markNeedsBuild();
                   },
                   child: const Text('重置'),
@@ -343,9 +320,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                   onPressed: Get.back,
                   child: Text(
                     '取消',
-                    style: TextStyle(
-                      color: theme.colorScheme.outline,
-                    ),
+                    style: TextStyle(color: theme.colorScheme.outline),
                   ),
                 ),
                 PiliButton.text(
@@ -353,7 +328,6 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                     Get.back();
                     _blockServer = _textController.text;
                     setting.put(SettingBoxKey.blockServer, _blockServer);
-                    AccountManager.blockServer = _blockServer;
                     _checkServerStatus();
                     _getUserInfo();
                     (context as Element).markNeedsBuild();
@@ -364,46 +338,32 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
             ),
           );
         },
-        title: Text(
-          '服务器地址',
-          style: titleStyle,
-        ),
-        subtitle: Text(
-          _blockServer,
-          style: subTitleStyle,
-        ),
+        title: Text('服务器地址', style: titleStyle),
+        subtitle: Text(_blockServer, style: subTitleStyle),
       );
     },
   );
 
-  Widget _serverStatusItem(ThemeData theme, TextStyle titleStyle) => Obx(
-    () {
-      String status;
-      Color? color;
-      switch (_serverStatus.value) {
-        case null:
-          status = '——';
-        case true:
-          status = '正常';
-          color = theme.colorScheme.primary;
-        case false:
-          status = '错误';
-          color = theme.colorScheme.error;
-      }
-      return PiliListTile(
-        dense: true,
-        onTap: () {
-          _serverStatus.value = null;
-          _checkServerStatus();
-        },
-        title: Text('服务器状态', style: titleStyle),
-        trailing: Text(
-          status,
-          style: TextStyle(fontSize: 13, color: color),
-        ),
-      );
-    },
-  );
+  Widget _serverStatusItem(ThemeData theme, TextStyle titleStyle) => Obx(() {
+    String status;
+    Color? color;
+    switch (_serverStatus.value) {
+      case null:
+        status = '——';
+      case true:
+        status = '正常';
+        color = theme.colorScheme.primary;
+      case false:
+        status = '错误';
+        color = theme.colorScheme.error;
+    }
+    return PiliListTile(
+      dense: true,
+      onTap: _checkServerStatus,
+      title: Text('服务器状态', style: titleStyle),
+      trailing: Text(status, style: TextStyle(fontSize: 13, color: color)),
+    );
+  });
 
   void onSelectColor(
     BuildContext context,
@@ -521,11 +481,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
           dividerL,
           SliverToBoxAdapter(child: _aboutItem(titleStyle, subTitleStyle)),
           dividerL,
-          SliverToBoxAdapter(
-            child: SizedBox(
-              height: 55 + MediaQuery.viewPaddingOf(context).bottom,
-            ),
-          ),
+          const ViewSliverSafeArea.bottom(minBottom: 55),
         ],
       ),
     );
@@ -601,9 +557,7 @@ class _SponsorBlockPageState extends State<SponsorBlockPage> {
                           height: 1,
                           fontSize: 14,
                           color: isDisable
-                              ? theme.colorScheme.outline.withValues(
-                                  alpha: 0.7,
-                                )
+                              ? theme.colorScheme.outline.withValues(alpha: 0.7)
                               : theme.colorScheme.secondary,
                         ),
                         strutStyle: const StrutStyle(

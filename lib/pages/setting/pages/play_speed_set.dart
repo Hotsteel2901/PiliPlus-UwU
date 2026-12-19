@@ -199,7 +199,7 @@ class _PlaySpeedPageState extends State<PlaySpeedPage> {
           const SizedBox(width: 16),
         ],
       ),
-      body: ViewSafeArea(
+      body: ViewSafeArea.horizontal(
         child: ListView(
           padding: .only(
             bottom: MediaQuery.viewPaddingOf(context).bottom + 100,

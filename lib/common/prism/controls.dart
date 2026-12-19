@@ -52,12 +52,6 @@ p.ButtonStyle? _buttonStyle(
     maximumSize: source?.maximumSize?.resolve(states),
     fixedSize: source?.fixedSize?.resolve(states),
     iconSize: source?.iconSize?.resolve(states),
-    visualDensity: density == null
-        ? null
-        : p.VisualDensity(
-            horizontal: density.horizontal,
-            vertical: density.vertical,
-          ),
     tapTargetSize: switch (source?.tapTargetSize) {
       MaterialTapTargetSize.shrinkWrap => p.TapTargetSize.shrinkWrap,
       MaterialTapTargetSize.padded => p.TapTargetSize.padded,
@@ -345,9 +339,9 @@ class PiliPress extends StatelessWidget {
               })
             : p.PressRegion.pressOverlay);
     content = p.PressRegion(
+      enableFeedback: enableFeedback ?? true,
       onTap: onTap,
       onFocusChange: externalFocus ? null : onFocusChange,
-      enableFeedback: enableFeedback ?? true,
       shape: shape,
       overlay: overlay,
       hoverColor: hoverColor,
@@ -359,7 +353,7 @@ class PiliPress extends StatelessWidget {
               states.update(WidgetState.hovered, value);
               onHover?.call(value);
             },
-      onPressedChanged: states == null
+      onPressChange: states == null
           ? null
           : (value) => states.update(WidgetState.pressed, value),
       child: content,

@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:PiliPlus/common/prism/preferences.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
@@ -64,6 +66,8 @@ class _VideoPressState extends State<VideoPress>
   );
   int? _pointer;
   Offset? _origin;
+  Alignment _contact = Alignment.center;
+  bool _tactile = false;
   bool _reduce = false;
   int _generation = 0;
   _Activation? _activation;
@@ -118,6 +122,13 @@ class _VideoPressState extends State<VideoPress>
     _handledDown[event] = true;
     _pointer = e.pointer;
     _origin = e.position;
+    final size = context.size!;
+    if (!size.isEmpty) {
+      _contact = Alignment(
+        (2 * e.localPosition.dx / size.width - 1).clamp(-1, 1),
+        (2 * e.localPosition.dy / size.height - 1).clamp(-1, 1),
+      );
+    }
     _moveTo(.958);
   }
 
@@ -141,6 +152,7 @@ class _VideoPressState extends State<VideoPress>
     if (!mounted || !widget.enabled || widget.onTap == null) return;
     final route = ModalRoute.of(context);
     if (route != null && !route.isCurrent) return;
+    if (_tactile) feedBack();
     _activation?.superseded = true;
     final activation = _Activation(this);
     if (route != null) {
@@ -166,6 +178,10 @@ class _VideoPressState extends State<VideoPress>
 
   @override
   Widget build(BuildContext context) {
+    _tactile = PrismOption.tactile.of(context);
+    final motion = prismMotionAllowed(context);
+    final halo = motion && PrismOption.halo.of(context);
+    final tilt = motion && PrismOption.tilt.of(context);
     final canPress =
         widget.enabled &&
         (widget.onTap != null ||
@@ -192,6 +208,41 @@ class _VideoPressState extends State<VideoPress>
         child: result,
       );
     }
+    Widget card = RepaintBoundary(key: _boundary, child: result);
+    if (halo || tilt) {
+      final light = prism.Theme.of(context).colorScheme.primary;
+      card = AnimatedBuilder(
+        animation: _scale,
+        child: card,
+        builder: (context, child) {
+          final depth = ((1 - _scale.value) / .042).clamp(0.0, 1.0);
+          return Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.identity()
+              ..setEntry(3, 2, .001)
+              ..rotateY(tilt ? _contact.x * depth * .055 : 0)
+              ..rotateX(tilt ? -_contact.y * depth * .055 : 0),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                borderRadius: widget.borderRadius ?? prism.AppRadius.md,
+                gradient: !halo || depth == 0
+                    ? null
+                    : RadialGradient(
+                        center: _contact,
+                        radius: .85,
+                        colors: [
+                          light.withValues(alpha: .28 * depth),
+                          light.withValues(alpha: 0),
+                        ],
+                      ),
+              ),
+              child: child,
+            ),
+          );
+        },
+      );
+    }
     return Listener(
       behavior: widget.behavior ?? HitTestBehavior.opaque,
       onPointerDown: canPress ? _start : null,
@@ -200,7 +251,7 @@ class _VideoPressState extends State<VideoPress>
       onPointerUp: _end,
       child: ScaleTransition(
         scale: _scale,
-        child: RepaintBoundary(key: _boundary, child: result),
+        child: card,
       ),
     );
   }

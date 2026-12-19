@@ -1,5 +1,4 @@
 import 'package:PiliPlus/common/prism/controls.dart';
-import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/image/image_save.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
@@ -30,30 +29,13 @@ class FavVideoItem extends StatelessWidget {
             onLongPress ??
             (onTap == null
                 ? null
-                : () => imageSaveDialog(
-                    title: item.title,
-                    cover: item.cover,
-                  )),
+                : () => imageSaveDialog(title: item.title, cover: item.cover)),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AspectRatio(
-                aspectRatio: Style.aspectRatio,
-                child: LayoutBuilder(
-                  builder: (context, boxConstraints) {
-                    return Hero(
-                      tag: heroTag,
-                      child: NetworkImgLayer(
-                        src: item.cover,
-                        width: boxConstraints.maxWidth,
-                        height: boxConstraints.maxHeight,
-                      ),
-                    );
-                  },
-                ),
-              ),
+              NetworkImgLayer(width: 160, height: 100, src: item.cover),
               const SizedBox(width: 10),
               content(context),
             ],
@@ -74,34 +56,23 @@ class FavVideoItem extends StatelessWidget {
           Text(
             item.title,
             textAlign: TextAlign.start,
-            style: const TextStyle(
-              letterSpacing: 0.3,
-            ),
+            style: const TextStyle(letterSpacing: 0.3),
           ),
           if (item.intro?.isNotEmpty == true)
             Text(
               item.intro!,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: fontSize,
-                color: color,
-              ),
+              style: TextStyle(fontSize: fontSize, color: color),
             ),
           Text(
             '${item.mediaCount}个内容',
-            style: TextStyle(
-              fontSize: fontSize,
-              color: color,
-            ),
+            style: TextStyle(fontSize: fontSize, color: color),
           ),
           const Spacer(),
           Text(
             BiliUtils.isPublicFavText(item.attr),
-            style: TextStyle(
-              fontSize: fontSize,
-              color: color,
-            ),
+            style: TextStyle(fontSize: fontSize, color: color),
           ),
         ],
       ),

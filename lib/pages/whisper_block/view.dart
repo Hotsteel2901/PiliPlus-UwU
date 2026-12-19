@@ -7,6 +7,7 @@ import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart'
     show KeywordBlockingItem;
 import 'package:PiliPlus/http/loading_state.dart';
@@ -18,9 +19,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 class WhisperBlockPage extends StatefulWidget {
-  const WhisperBlockPage({
-    super.key,
-  });
+  const WhisperBlockPage({super.key});
 
   @override
   State<WhisperBlockPage> createState() => _WhisperBlockPageState();
@@ -98,12 +97,10 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsets.only(
-                      left: 25,
-                      right: 25,
-                      bottom: MediaQuery.viewPaddingOf(context).bottom + 10,
-                    ),
+                  ViewSafeArea.bottom(
+                    minLeft: 25,
+                    minRight: 25,
+                    minBottom: 10,
                     child: PiliButton.tonal(
                       onPressed: _onAdd,
                       child: const Row(
@@ -136,10 +133,7 @@ class _WhisperBlockPageState extends State<WhisperBlockPage> {
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.add, size: 22),
-                          Text('添加'),
-                        ],
+                        children: [Icon(Icons.add, size: 22), Text('添加')],
                       ),
                     ),
                   ],

@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/msg/im_user_infos/datum.dart';
 import 'package:PiliPlus/models_new/msg/msg_dnd/uid_setting.dart';
@@ -13,10 +14,7 @@ import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 class WhisperLinkSettingPage extends StatefulWidget {
-  const WhisperLinkSettingPage({
-    super.key,
-    required this.talkerUid,
-  });
+  const WhisperLinkSettingPage({super.key, required this.talkerUid});
 
   final int talkerUid;
 
@@ -51,42 +49,49 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
     );
     return SimpleScaffold(
       appBar: const PiliAppBar(title: Text('聊天设置')),
-      body: ListView(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
-        ),
-        children: [
-          divider,
-          Obx(
-            () => _buildUserInfo(theme, divider, _controller.userState.value),
-          ),
-          Obx(
-            () => _buildSessionSs(
-              theme,
-              divider,
-              divider2,
-              _controller.sessionSs.value,
+      body: CustomScrollView(
+        slivers: [
+          ViewSliverSafeArea.bottom(
+            sliver: SliverList.list(
+              children: [
+                divider,
+                Obx(
+                  () => _buildUserInfo(
+                    theme,
+                    divider,
+                    _controller.userState.value,
+                  ),
+                ),
+                Obx(
+                  () => _buildSessionSs(
+                    theme,
+                    divider,
+                    divider2,
+                    _controller.sessionSs.value,
+                  ),
+                ),
+                Obx(() {
+                  if (_controller.sessionSs.value case Success(
+                    :final response,
+                  )) {
+                    return _buildBlockItem(response.followStatus == 128);
+                  }
+                  return const SizedBox.shrink();
+                }),
+                divider2,
+                PiliListTile(
+                  dense: true,
+                  onTap: _controller.report,
+                  title: const Text('举报', style: TextStyle(fontSize: 14)),
+                  trailing: Icon(
+                    Icons.keyboard_arrow_right,
+                    color: theme.colorScheme.outline,
+                  ),
+                ),
+                divider,
+              ],
             ),
           ),
-          Obx(
-            () {
-              if (_controller.sessionSs.value case Success(:final response)) {
-                return _buildBlockItem(response.followStatus == 128);
-              }
-              return const SizedBox.shrink();
-            },
-          ),
-          divider2,
-          PiliListTile(
-            dense: true,
-            onTap: _controller.report,
-            title: const Text('举报', style: TextStyle(fontSize: 14)),
-            trailing: Icon(
-              Icons.keyboard_arrow_right,
-              color: theme.colorScheme.outline,
-            ),
-          ),
-          divider,
         ],
       ),
     );
@@ -266,10 +271,7 @@ class _WhisperLinkSettingPageState extends State<WhisperLinkSettingPage> {
       child: Container(
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Text(
-          errMsg ?? '',
-          textAlign: TextAlign.center,
-        ),
+        child: Text(errMsg ?? '', textAlign: TextAlign.center),
       ),
     );
   }

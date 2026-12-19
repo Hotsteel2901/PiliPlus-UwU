@@ -3,7 +3,7 @@ import 'dart:io' show Platform;
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/fields.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/grpc/reply.dart';
 import 'package:PiliPlus/models/common/reply/reply_sort_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -59,10 +59,7 @@ List<SettingsModel> get replySettings => [
   if (Platform.isAndroid)
     const SwitchModel(
       title: '使用「哔哩发评反诈」检查评论',
-      leading: Icon(
-        FontAwesomeIcons.b,
-        size: 22,
-      ),
+      leading: Icon(FontAwesomeIcons.b, size: 22),
       setKey: SettingBoxKey.biliSendCommAntifraud,
       defaultVal: false,
     ),
@@ -214,10 +211,7 @@ Future<void> _showReplyAtBlockDialog(
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
       actions: [
-        PiliButton.text(
-          onPressed: onChanged,
-          child: const Text('禁用'),
-        ),
+        PiliButton.text(onPressed: onChanged, child: const Text('禁用')),
         PiliButton.text(
           onPressed: Get.back,
           child: Text(

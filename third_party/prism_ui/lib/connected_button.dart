@@ -3,12 +3,10 @@ import 'dart:ui' show lerpDouble;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
-import 'package:prism_ui/metrics.dart';
 import 'package:prism_ui/navigation_dock.dart';
 import 'package:prism_ui/press_region.dart';
 import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
-import 'package:prism_ui/typography.dart';
 
 const _selectDuration = Duration(milliseconds: 240);
 
@@ -172,6 +170,7 @@ class ConnectedButton extends StatelessWidget {
             return FocusRing(
               shape: shape,
               standsOff: selected,
+              fill: selected ? colorScheme.primary : null,
               child: Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: ShapeDecoration(
@@ -191,65 +190,6 @@ class ConnectedButton extends StatelessWidget {
             selected ? colorScheme.onPrimary : colorScheme.onSurfaceVariant,
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// [ConnectedButton]s that carry only a label each and share the width, to
-/// switch a page between its views.
-class ConnectedButtonBar<T> extends StatelessWidget {
-  const ConnectedButtonBar({
-    super.key,
-    required this.segments,
-    required this.value,
-    required this.onChanged,
-  });
-
-  static const double _inner = 10;
-
-  final List<(T, String)> segments;
-  final T value;
-  final ValueChanged<T> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final background = context.raisedSurfaceLevel.colorOf(context.colorScheme);
-    final style = AppTextStyle.subheadline.of(context, emphasized: true);
-    return SizedBox(
-      height: viewSwitcherHeight,
-      child: ConnectedButtonGroup(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (index, (option, label)) in segments.indexed)
-            Expanded(
-              child: ConnectedButton(
-                selected: option == value,
-                first: index == 0,
-                last: index == segments.length - 1,
-                outer: viewSwitcherHeight / 2,
-                inner: _inner,
-                background: background,
-                semanticLabel: label,
-                onTap: () {
-                  if (option != value) {
-                    onChanged(option);
-                  }
-                },
-                builder: (foreground) => Center(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: style.copyWith(color: foreground),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }

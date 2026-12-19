@@ -2,6 +2,7 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
+import 'package:PiliPlus/common/widgets/animated_height.dart';
 import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
@@ -63,7 +64,8 @@ class SavePanel extends StatefulWidget {
   }
 }
 
-class _SavePanelState extends State<SavePanel> {
+class _SavePanelState extends State<SavePanel>
+    with SingleTickerProviderStateMixin {
   final boundaryKey = GlobalKey();
 
   bool showBottom = true;
@@ -82,6 +84,16 @@ class _SavePanelState extends State<SavePanel> {
   String? uname;
 
   String uri = '';
+
+  late EdgeInsets padding;
+  late ColorScheme colorScheme;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    colorScheme = ColorScheme.of(context);
+    padding = MediaQuery.viewPaddingOf(context);
+  }
 
   @override
   void initState() {
@@ -344,15 +356,11 @@ class _SavePanelState extends State<SavePanel> {
     replyItem: i,
     replyLevel: 0,
     upMid: widget.upMid,
-    needDivider: divider,
+    needsDivider: divider,
   );
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final padding = MediaQuery.viewPaddingOf(context);
-    final maxWidth = MediaQuery.sizeOf(context).shortestSide;
     late final coverSize = MediaQuery.textScalerOf(context).scale(65);
 
     final Widget child;
@@ -374,7 +382,7 @@ class _SavePanelState extends State<SavePanel> {
             _handleReply(first, false),
             PiliDivider(
               height: 20,
-              color: theme.dividerColor.withValues(alpha: 0.1),
+              color: colorScheme.outline.withValues(alpha: 0.1),
               thickness: 3.5,
             ),
             ...chain.skip(1).map(_handleReply),
@@ -393,13 +401,10 @@ class _SavePanelState extends State<SavePanel> {
       children: [
         SingleChildScrollView(
           hitTestBehavior: .deferToChild,
-          padding: .only(
-            top: 12 + padding.top,
-            bottom: 80 + padding.bottom,
-          ),
+          padding: .only(top: 12 + padding.top, bottom: 80 + padding.bottom),
           child: Container(
-            width: maxWidth,
             padding: const .symmetric(horizontal: 12),
+            constraints: const BoxConstraints(maxWidth: 525),
             child: RepaintBoundary(
               key: boundaryKey,
               child: DecoratedBox(
@@ -407,9 +412,10 @@ class _SavePanelState extends State<SavePanel> {
                   color: colorScheme.surface,
                   borderRadius: const .all(.circular(12)),
                 ),
-                child: AnimatedSize(
+                child: AnimatedHeight(
+                  vsync: this,
+                  expand: showBottom,
                   curve: Curves.easeInOut,
-                  alignment: .topCenter,
                   duration: const Duration(milliseconds: 255),
                   child: Column(
                     mainAxisSize: .min,

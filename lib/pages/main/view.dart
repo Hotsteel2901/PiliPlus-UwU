@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/destinations.dart';
 import 'package:PiliPlus/common/prism/overlay.dart';
+import 'package:PiliPlus/common/prism/preferences.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
@@ -72,7 +73,7 @@ class _MainAppState extends State<MainApp>
       }
     }
     if (!_mainController.useSideBar) {
-      _mainController.useBottomNav = MediaQuery.isPortraitOf(context);
+      _mainController.isPortrait = MediaQuery.isPortraitOf(context);
     }
   }
 
@@ -151,12 +152,14 @@ class _MainAppState extends State<MainApp>
   Widget? get _bottomNav {
     Widget? bottomNav;
     if (_mainController.navigationBars.length > 1) {
+      final floating = PrismOption.floating.of(context);
       bottomNav = Obx(
         () => PiliNavigation(
           selectedIndex: _mainController.selectedIndex.value,
           destinations: _destinations,
           onSelected: _mainController.setIndex,
-          floating: _mainController.floatingNavBar,
+          floating: floating,
+          onSearch: () => Get.toNamed('/search'),
           compact: !_mainController.enableMYBar,
         ),
       );

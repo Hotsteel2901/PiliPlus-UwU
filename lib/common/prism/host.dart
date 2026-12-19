@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/prism/navigation.dart';
+import 'package:PiliPlus/common/prism/preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart' as m;
 import 'package:prism_ui/measure.dart' as measure;
@@ -16,7 +17,6 @@ m.ColorScheme harmonizePiliColors(m.ColorScheme source) {
     surface: prism.surface,
     onSurface: prism.onSurface,
     onSurfaceVariant: prism.onSurfaceVariant,
-    surfaceDim: prism.surfaceDim,
     surfaceBright: prism.surfaceBright,
     surfaceContainerLowest: prism.surfaceContainerLowest,
     surfaceContainerLow: prism.surfaceContainerLow,
@@ -28,55 +28,45 @@ m.ColorScheme harmonizePiliColors(m.ColorScheme source) {
   );
 }
 
-p.ColorScheme prismColors(m.ColorScheme c) => p.ColorScheme(
-  brightness: c.brightness,
-  primary: c.primary,
-  onPrimary: c.onPrimary,
-  primaryContainer: c.primaryContainer,
-  onPrimaryContainer: c.onPrimaryContainer,
-  primaryFixed: c.primaryFixed,
-  primaryFixedDim: c.primaryFixedDim,
-  onPrimaryFixed: c.onPrimaryFixed,
-  onPrimaryFixedVariant: c.onPrimaryFixedVariant,
-  secondary: c.secondary,
-  onSecondary: c.onSecondary,
-  secondaryContainer: c.secondaryContainer,
-  onSecondaryContainer: c.onSecondaryContainer,
-  secondaryFixed: c.secondaryFixed,
-  secondaryFixedDim: c.secondaryFixedDim,
-  onSecondaryFixed: c.onSecondaryFixed,
-  onSecondaryFixedVariant: c.onSecondaryFixedVariant,
-  tertiary: c.tertiary,
-  onTertiary: c.onTertiary,
-  tertiaryContainer: c.tertiaryContainer,
-  onTertiaryContainer: c.onTertiaryContainer,
-  tertiaryFixed: c.tertiaryFixed,
-  tertiaryFixedDim: c.tertiaryFixedDim,
-  onTertiaryFixed: c.onTertiaryFixed,
-  onTertiaryFixedVariant: c.onTertiaryFixedVariant,
-  error: c.error,
-  onError: c.onError,
-  errorContainer: c.errorContainer,
-  onErrorContainer: c.onErrorContainer,
-  surface: c.surface,
-  onSurface: c.onSurface,
-  onSurfaceVariant: c.onSurfaceVariant,
-  surfaceDim: c.surfaceDim,
-  surfaceBright: c.surfaceBright,
-  surfaceContainerLowest: c.surfaceContainerLowest,
-  surfaceContainerLow: c.surfaceContainerLow,
-  surfaceContainer: c.surfaceContainer,
-  surfaceContainerHigh: c.surfaceContainerHigh,
-  surfaceContainerHighest: c.surfaceContainerHighest,
-  outline: c.outline,
-  outlineVariant: c.outlineVariant,
-  shadow: c.shadow,
-  scrim: c.scrim,
-  inverseSurface: c.inverseSurface,
-  onInverseSurface: c.onInverseSurface,
-  inversePrimary: c.inversePrimary,
-  surfaceTint: c.surfaceTint,
-);
+p.ColorScheme prismColors(m.ColorScheme c) =>
+    p.ColorScheme.fromSeed(
+      seedColor: c.primary,
+      brightness: c.brightness,
+      style: p.ColorStyle.tinted,
+    ).copyWith(
+      brightness: c.brightness,
+      primary: c.primary,
+      onPrimary: c.onPrimary,
+      primaryContainer: c.primaryContainer,
+      onPrimaryContainer: c.onPrimaryContainer,
+      primaryFixed: c.primaryFixed,
+      secondary: c.secondary,
+      secondaryContainer: c.secondaryContainer,
+      onSecondaryContainer: c.onSecondaryContainer,
+      tertiary: c.tertiary,
+      tertiaryContainer: c.tertiaryContainer,
+      onTertiaryContainer: c.onTertiaryContainer,
+      error: c.error,
+      onError: c.onError,
+      errorContainer: c.errorContainer,
+      onErrorContainer: c.onErrorContainer,
+      surface: c.surface,
+      onSurface: c.onSurface,
+      onSurfaceVariant: c.onSurfaceVariant,
+      surfaceBright: c.surfaceBright,
+      surfaceContainerLowest: c.surfaceContainerLowest,
+      surfaceContainerLow: c.surfaceContainerLow,
+      surfaceContainer: c.surfaceContainer,
+      surfaceContainerHigh: c.surfaceContainerHigh,
+      surfaceContainerHighest: c.surfaceContainerHighest,
+      outline: c.outline,
+      outlineVariant: c.outlineVariant,
+      shadow: c.shadow,
+      scrim: c.scrim,
+      inverseSurface: c.inverseSurface,
+      onInverseSurface: c.onInverseSurface,
+      inversePrimary: c.inversePrimary,
+    );
 
 p.ThemeData _themeData(m.ThemeData host, bool highContrast) {
   final source = host.colorScheme;
@@ -94,9 +84,7 @@ p.ThemeData _themeData(m.ThemeData host, bool highContrast) {
   final font = host.textTheme.bodyMedium;
   return p.ThemeData(
     colorScheme: colors,
-    elevatedColorScheme: p.ElevatedSurfaceExt(colors).elevated,
     scaffoldBackgroundColor: host.scaffoldBackgroundColor,
-    platform: host.platform,
     fontFamily: font?.fontFamily,
     fontFamilyFallback: font?.fontFamilyFallback,
   );
@@ -154,16 +142,17 @@ class _HostState extends m.State<PiliPrismHost> {
 
   @override
   m.Widget build(m.BuildContext context) {
+    return PrismPreferences(child: m.Builder(builder: _buildHost));
+  }
+
+  m.Widget _buildHost(m.BuildContext context) {
     final host = m.Theme.of(context);
     final size = m.MediaQuery.sizeOf(context);
     final mobile =
         host.platform == TargetPlatform.android ||
         host.platform == TargetPlatform.iOS;
     final glass =
-        mobile &&
-        !m.MediaQuery.disableAnimationsOf(context) &&
-        !m.MediaQuery.highContrastOf(context) &&
-        !m.MediaQuery.accessibleNavigationOf(context);
+        mobile && PrismOption.glass.of(context) && prismMotionAllowed(context);
     return p.Theme(
       data: _themeData(host, m.MediaQuery.highContrastOf(context)),
       child: p.ViewScope(
@@ -177,7 +166,9 @@ class _HostState extends m.State<PiliPrismHost> {
             ),
             child: p.LiquidGlassScope(
               enabled: glass,
-              quality: p.LiquidGlassQuality.standard,
+              quality: PrismOption.ultra.of(context)
+                  ? p.LiquidGlassQuality.ultra
+                  : p.LiquidGlassQuality.standard,
               child: p.LiquidGlassHost(
                 enabled: glass,
                 child: p.SurfaceScope(

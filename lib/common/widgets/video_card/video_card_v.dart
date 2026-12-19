@@ -101,35 +101,27 @@ class VideoCardV extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                AspectRatio(
-                  aspectRatio: Style.aspectRatio,
-                  child: LayoutBuilder(
-                    builder: (context, boxConstraints) {
-                      double maxWidth = boxConstraints.maxWidth;
-                      double maxHeight = boxConstraints.maxHeight;
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          NetworkImgLayer(
-                            src: videoItem.cover,
-                            width: maxWidth,
-                            height: maxHeight,
-                            borderRadius: const .vertical(top: .circular(12)),
-                          ),
-                          if (videoItem.duration > 0)
-                            PBadge(
-                              bottom: 6,
-                              right: 7,
-                              size: .small,
-                              type: .gray,
-                              text: DurationUtils.formatDuration(
-                                videoItem.duration,
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    AspectRatio(
+                      aspectRatio: Style.aspectRatio,
+                      child: NetworkImgLayer.adaptive(
+                        src: videoItem.cover,
+                        borderRadius: const .vertical(top: .circular(12)),
+                      ),
+                    ),
+                    if (videoItem.duration > 0)
+                      PBadge(
+                        bottom: 6,
+                        right: 7,
+                        size: .small,
+                        type: .gray,
+                        text: DurationUtils.formatDuration(
+                          videoItem.duration,
+                        ),
+                      ),
+                  ],
                 ),
                 content(context),
               ],
@@ -231,30 +223,45 @@ class VideoCardV extends StatelessWidget {
   Widget videoStat(ThemeData theme) {
     return Row(
       children: [
-        StatWidget(
-          type: .play,
-          value: videoItem.stat.view,
-        ),
-        if (videoItem.goto != 'picture') ...[
-          const SizedBox(width: 4),
-          StatWidget(
-            type: .danmaku,
-            value: videoItem.stat.danmu,
+        Flexible(
+          flex: 3,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                StatWidget(
+                  type: .play,
+                  value: videoItem.stat.view,
+                ),
+                if (videoItem.goto != 'picture') ...[
+                  const SizedBox(width: 4),
+                  StatWidget(
+                    type: .danmaku,
+                    value: videoItem.stat.danmu,
+                  ),
+                ],
+              ],
+            ),
           ),
-        ],
+        ),
         if (videoItem is RcmdVideoItemModel) ...[
-          const Spacer(),
-          Text.rich(
-            maxLines: 1,
-            TextSpan(
-              style: TextStyle(
-                fontSize: theme.textTheme.labelSmall!.fontSize,
-                color: theme.colorScheme.outline.withValues(alpha: 0.8),
-              ),
-              text: DateFormatUtils.dateFormat(
-                videoItem.pubdate,
-                short: shortFormat,
-                long: longFormat,
+          Expanded(
+            flex: 2,
+            child: Text.rich(
+              textAlign: TextAlign.end,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+              TextSpan(
+                style: TextStyle(
+                  fontSize: theme.textTheme.labelSmall!.fontSize,
+                  color: theme.colorScheme.outline.withValues(alpha: 0.8),
+                ),
+                text: DateFormatUtils.dateFormat(
+                  videoItem.pubdate,
+                  short: shortFormat,
+                  long: longFormat,
+                ),
               ),
             ),
           ),

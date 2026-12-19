@@ -1,4 +1,7 @@
 import 'dart:io';
+import 'dart:typed_data';
+
+import 'harness.dart';
 
 import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/common/prism/controls.dart';
@@ -8,23 +11,29 @@ import 'package:PiliPlus/common/prism/host.dart';
 import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/prism/notices.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/prism/preferences.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
+import 'package:PiliPlus/common/prism/video_motion.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/models/common/setting_type.dart';
 import 'package:PiliPlus/models/user/info.dart';
 import 'package:PiliPlus/pages/login/view.dart';
 import 'package:PiliPlus/pages/search/view.dart';
+import 'package:PiliPlus/pages/setting/common_setting.dart';
+import 'package:PiliPlus/pages/setting/models/model.dart';
+import 'package:PiliPlus/pages/setting/models/prism_settings.dart';
 import 'package:PiliPlus/pages/setting/view.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/accounts/account.dart';
+import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as prism;
-
-import 'harness.dart';
 
 const _destinations = [
   (label: '首页', icon: Icon(Icons.home_rounded)),
@@ -39,7 +48,7 @@ void main() {
     temp = await Directory.systemTemp.createTemp('pili-prism-ui');
     Hive.init(temp.path);
     GStorage.regAdapter();
-    GStorage.setting = await Hive.openBox('settings');
+    GStorage.setting = await Hive.openBox('settings', bytes: Uint8List(0));
     GStorage.localCache = await Hive.openBox('cache');
     GStorage.video = await Hive.openBox('video');
     GStorage.historyWord = await Hive.openBox('historyWord');
@@ -56,6 +65,205 @@ void main() {
     await Hive.close();
     await temp.delete(recursive: true);
   });
+
+  test('Prism preferences preserve legacy values and toggle independently', () {
+    const options = PrismOption.values;
+    final stored = <String, Object>{SettingBoxKey.floatingNavBar: true};
+    PrismOption.load((key) => stored[key]);
+    expect(PrismOption.enabled.value, {
+      PrismOption.floating,
+      PrismOption.glass,
+    });
+    expect(options.map((o) => o.key).toSet(), hasLength(options.length));
+    for (final item in prismSettings.cast<SwitchModel>()) {
+      final option = options.singleWhere((o) => o.key == item.setKey);
+      final before = PrismOption.enabled.value;
+      final next = !before.contains(option);
+      item.onChanged!(next);
+      expect(
+        PrismOption.enabled.value
+            .difference(before)
+            .union(before.difference(PrismOption.enabled.value)),
+        {option},
+      );
+      stored[item.setKey] = next;
+      final updated = PrismOption.enabled.value;
+      PrismOption.load((key) => stored[key]);
+      expect(PrismOption.enabled.value, updated);
+    }
+    PrismOption.load((_) => null);
+  });
+
+  testWidgets('Prism switches update the real dock and save to Hive', (
+    tester,
+  ) async {
+    await loadFonts(tester);
+    addTearDown(() => PrismOption.load((_) => null));
+    await mount(
+      tester,
+      const CommonSetting(settingType: SettingType.prismSetting),
+    );
+    Future<void> toggle(String title) async {
+      final before = PrismOption.enabled.value;
+      await tester.tap(find.text(title));
+      await tester.pumpAndSettle();
+      expect(PrismOption.enabled.value, isNot(before));
+    }
+
+    expect(find.byType(prism.NavigationDock), findsNothing);
+    await toggle('悬浮底栏');
+    expect(find.byType(prism.NavigationDock), findsOneWidget);
+    await toggle('超清折射');
+    await toggle('底栏快捷搜索');
+    final dock = tester.element(find.byType(prism.NavigationDock));
+    expect(
+      prism.LiquidGlassScope.qualityOf(dock),
+      prism.LiquidGlassQuality.ultra,
+    );
+    expect(prism.LiquidGlassScope.of(dock), isTrue);
+    await tester.tap(find.byIcon(Icons.explore_rounded).first);
+    await tester.pumpAndSettle();
+    expect(find.text('底栏预览 · 动态'), findsOneWidget);
+    await capture(tester, 'prism-settings');
+    await tester.tap(find.byIcon(Icons.search_rounded).first);
+    await tester.pumpAndSettle();
+    expect(find.text('底栏预览 · 搜索'), findsOneWidget);
+    expect(
+      tester.widget<PiliNavigation>(find.byType(PiliNavigation)).selectedIndex,
+      1,
+    );
+    await toggle('液态玻璃');
+    expect(prism.LiquidGlassScope.of(dock), isFalse);
+    expect(GStorage.setting.get(SettingBoxKey.floatingNavBar), true);
+    expect(GStorage.setting.get(PrismOption.glass.key), false);
+    await closeApp(tester);
+  });
+
+  testWidgets(
+    'dock keeps reselect and actions separate, including animated icons',
+    (tester) async {
+      addTearDown(() => PrismOption.load((_) => null));
+      PrismOption.load((_) => true);
+      final taps = <int>[];
+      await mount(
+        tester,
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: PiliNavigation(
+            destinations: _destinations,
+            selectedIndex: 1,
+            onSelected: taps.add,
+            onSearch: () => taps.add(-1),
+            floating: true,
+            compact: false,
+          ),
+        ),
+      );
+      for (final icon in [
+        Icons.bolt_rounded,
+        Icons.search_rounded,
+        Icons.home_rounded,
+      ]) {
+        await tester.tap(find.byIcon(icon).first);
+        await tester.pumpAndSettle();
+      }
+      expect(taps, [1, -1, 0]);
+      await closeApp(tester);
+    },
+  );
+
+  testWidgets('Prism effects fall back on narrow high-contrast screens', (
+    tester,
+  ) async {
+    addTearDown(() => PrismOption.load((_) => null));
+    PrismOption.load((_) => true);
+    await mount(
+      tester,
+      const CommonSetting(settingType: SettingType.prismSetting),
+      reduce: true,
+      contrast: true,
+      scale: 1.5,
+      size: const Size(320, 720),
+    );
+    expect(find.byType(prism.NavigationDock), findsNothing);
+    expect(
+      prism.LiquidGlassScope.of(tester.element(find.byType(PiliNavigation))),
+      isFalse,
+    );
+    await tester.drag(
+      find.byType(CustomScrollView).first,
+      const Offset(0, -530),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await closeApp(tester);
+  });
+
+  testWidgets(
+    'card effects follow contact and reset on release without losing taps',
+    (tester) async {
+      addTearDown(() => PrismOption.load((_) => null));
+      PrismOption.halo.update(true);
+      PrismOption.tilt.update(true);
+      PrismOption.aurora.update(true);
+      PrismOption.tactile.update(true);
+      final feedback = enableFeedback;
+      enableFeedback = true;
+      final impacts = <Object?>[];
+      final messenger = tester.binding.defaultBinaryMessenger
+        ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
+          if (call.method == 'HapticFeedback.vibrate') {
+            impacts.add(call.arguments);
+          }
+          return null;
+        });
+      addTearDown(() {
+        enableFeedback = feedback;
+        messenger.setMockMethodCallHandler(SystemChannels.platform, null);
+      });
+      var taps = 0;
+      await mount(
+        tester,
+        PiliPageSurface(
+          child: Center(
+            child: VideoPress(
+              identity: 'sample',
+              onTap: () => taps++,
+              child: const SizedBox(width: 240, height: 120),
+            ),
+          ),
+        ),
+      );
+      final card = find.byType(VideoPress);
+      Finder gradient(Type type) => find.byWidgetPredicate(
+        (w) =>
+            w is DecoratedBox &&
+            w.decoration is BoxDecoration &&
+            (w.decoration as BoxDecoration).gradient?.runtimeType == type,
+      );
+      expect(gradient(LinearGradient), findsWidgets);
+      final press = await tester.startGesture(
+        tester.getCenter(card) + const Offset(80, 10),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(gradient(RadialGradient), findsOneWidget);
+      final rotation = find.descendant(
+        of: card,
+        matching: find.byWidgetPredicate(
+          (w) => w is Transform && w.transform.entry(0, 2).abs() > .001,
+        ),
+      );
+      expect(rotation, findsOneWidget);
+      await press.up();
+      await tester.pumpAndSettle();
+      expect(gradient(RadialGradient), findsNothing);
+      expect(rotation, findsNothing);
+      expect(taps, 1);
+      expect(impacts, ['HapticFeedbackType.lightImpact']);
+      await closeApp(tester);
+    },
+  );
 
   for (final landscape in [false, true]) {
     testWidgets(

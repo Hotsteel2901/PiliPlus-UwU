@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/http/member.dart';
 import 'package:PiliPlus/models/member/tags.dart';
@@ -160,12 +161,10 @@ class _GroupPanelState extends State<GroupPanel> {
           height: 1,
           color: theme.disabledColor.withValues(alpha: 0.08),
         ),
-        Padding(
-          padding: .only(
-            right: 20,
-            top: 12,
-            bottom: MediaQuery.viewPaddingOf(context).bottom + 12,
-          ),
+        ViewSafeArea.bottom(
+          minTop: 12,
+          minRight: 20,
+          minBottom: 12,
           child: PiliButton.tonal(
             onPressed: onSave,
             style: const ButtonStyle(visualDensity: .compact),

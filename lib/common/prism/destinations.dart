@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/prism/preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as p;
 
@@ -14,6 +15,7 @@ class PiliNavigation extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelected,
     required this.floating,
+    this.onSearch,
     required this.compact,
   });
 
@@ -21,12 +23,63 @@ class PiliNavigation extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
   final bool floating;
+  final VoidCallback? onSearch;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final count = destinations.length;
+    final items = [
+      ...destinations,
+      if (onSearch != null && PrismOption.quickSearch.of(context))
+        (label: '搜索', icon: const Icon(Icons.search_rounded)),
+    ];
+    final count = items.length;
+    void select(int index) {
+      if (index == destinations.length) {
+        onSearch?.call();
+      } else {
+        onSelected(index);
+      }
+    }
+
+    final theme = p.Theme.of(context);
+    final colors = theme.colorScheme;
+    final tint = !media.highContrast && PrismOption.colorTrail.of(context)
+        ? [colors.primary, colors.secondary, colors.tertiary][selectedIndex % 3]
+        : colors.primary;
+    final bounce =
+        prismMotionAllowed(context) && PrismOption.bounce.of(context);
+    Widget icon(int i) {
+      final child = items[i].icon;
+      if (!bounce || selectedIndex != i) return child;
+      return TweenAnimationBuilder<double>(
+        key: ValueKey(i),
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 360),
+        builder: (_, t, child) => Transform.translate(
+          offset: Offset(0, -4 * math.sin(t * math.pi * 2) * (1 - t)),
+          child: child,
+        ),
+        child: child,
+      );
+    }
+
+    return p.Theme(
+      data: theme.copyWith(colorScheme: colors.copyWith(primary: tint)),
+      child: _bar(context, media, count, items, select, icon, tint),
+    );
+  }
+
+  Widget _bar(
+    BuildContext context,
+    MediaQueryData media,
+    int count,
+    List<PiliDestination> items,
+    ValueChanged<int> select,
+    Widget Function(int) icon,
+    Color tint,
+  ) {
     final fits =
         count <= 5 &&
         media.size.width - media.padding.horizontal >= 48 * count + 40;
@@ -40,12 +93,13 @@ class PiliNavigation extends StatelessWidget {
         bottom: false,
         child: p.NavigationDock(
           selectedIndex: selectedIndex,
-          onSelected: onSelected,
+          onSelected: select,
           destinations: [
-            for (final target in destinations)
+            for (final (i, target) in items.indexed)
               p.NavigationDockDestination.custom(
                 label: target.label,
-                icon: target.icon,
+                isAction: i == destinations.length,
+                icon: icon(i),
               ),
           ],
         ),
@@ -54,10 +108,10 @@ class PiliNavigation extends StatelessWidget {
     if (!compact && fits && media.textScaler.scale(12) <= 17) {
       return p.NavigationBar(
         selectedIndex: selectedIndex,
-        onDestinationSelected: onSelected,
+        onDestinationSelected: select,
         destinations: [
-          for (final target in destinations)
-            p.NavigationDestination(label: target.label, icon: target.icon),
+          for (final (i, target) in items.indexed)
+            p.NavigationDestination(label: target.label, icon: icon(i)),
         ],
       );
     }
@@ -77,7 +131,7 @@ class PiliNavigation extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                for (final (index, target) in destinations.indexed)
+                for (final (index, target) in items.indexed)
                   SizedBox(
                     width: width,
                     height: height,
@@ -86,7 +140,7 @@ class PiliNavigation extends StatelessWidget {
                       button: true,
                       label: target.label,
                       child: p.PressRegion(
-                        onTap: () => onSelected(index),
+                        onTap: () => select(index),
                         shape: p.AppShape.all(16),
                         child: ExcludeSemantics(
                           child: Column(
@@ -96,10 +150,10 @@ class PiliNavigation extends StatelessWidget {
                                 data: IconThemeData(
                                   size: 22,
                                   color: selectedIndex == index
-                                      ? colors.primary
+                                      ? tint
                                       : colors.onSurfaceVariant,
                                 ),
-                                child: target.icon,
+                                child: icon(index),
                               ),
                               const SizedBox(height: 3),
                               Text(
@@ -109,7 +163,7 @@ class PiliNavigation extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: selectedIndex == index
-                                      ? colors.primary
+                                      ? tint
                                       : colors.onSurfaceVariant,
                                 ),
                               ),

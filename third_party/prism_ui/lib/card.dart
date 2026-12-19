@@ -6,6 +6,7 @@ import 'package:prism_ui/color.dart';
 import 'package:prism_ui/common_button.dart';
 import 'package:prism_ui/context.dart';
 import 'package:prism_ui/icons/icons.dart';
+import 'package:prism_ui/list_leading_space.dart';
 import 'package:prism_ui/measure.dart';
 import 'package:prism_ui/metrics.dart';
 import 'package:prism_ui/shape.dart';
@@ -29,20 +30,39 @@ class InfoHeader extends StatelessWidget {
   final Info info;
   final List<Widget> actions;
   final EdgeInsets? padding;
-  final double? space;
 
   const InfoHeader({
     super.key,
     required this.info,
     this.padding,
-    this.space,
     List<Widget>? actions,
   }) : actions = actions ?? const [];
+
+  /// Where a header set over a page's grouped lists starts: its glyph's ink
+  /// on the lists' inner inset, as a row's leading glyph, and its end where
+  /// a [ListHeader]'s does.
+  EdgeInsetsGeometry _pagePaddingOf(BuildContext context, Widget? glyph) {
+    final insets = ListInsets.of(context);
+    final inner = insets.margin + insets.leading;
+    final vertical = baseInfoEdgeInsetsOf(context).vertical / 2;
+    return EdgeInsetsDirectional.fromSTEB(
+      inner - listLeadingFitOf(glyph, context).ink,
+      vertical,
+      inner,
+      vertical,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final actionInset = 8.mAp(context);
-    EdgeInsetsGeometry nextPadding = (padding ?? baseInfoEdgeInsetsOf(context));
+    final glyph = info.glyph == null
+        ? null
+        : GlyphIcon(
+            info.glyph!,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          );
+    EdgeInsetsGeometry nextPadding = padding ?? _pagePaddingOf(context, glyph);
     if (actions.isNotEmpty) {
       nextPadding = nextPadding.subtract(
         EdgeInsets.symmetric(vertical: actionInset),
@@ -63,12 +83,9 @@ class InfoHeader extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.max,
               children: [
-                if (info.glyph case final glyph?) ...[
-                  GlyphIcon(
-                    glyph,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: 12),
+                if (glyph != null) ...[
+                  glyph,
+                  const SizedBox(width: infoHeaderGlyphGap),
                 ],
                 Flexible(
                   flex: 1,
@@ -91,7 +108,7 @@ class InfoHeader extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.end,
-                spacing: space ?? appBarActionSpace,
+                spacing: appBarActionSpace,
                 children: [...actions],
               ),
             ),
@@ -143,45 +160,17 @@ class Card extends StatelessWidget {
   final OutlinedBorder? shape;
   final WidgetStatesController? statesController;
 
-  static const _minimumSize = Size(64, 40);
+  static const minimumSize = Size(64, 40);
   static const _minimumTapTarget = 48.0;
-
-  /// The smallest a card draws, which a compact visual density shrinks.
-  static BoxConstraints minimumOf(BuildContext context) =>
-      Theme.of(context).visualDensity.effectiveConstraints(
-        BoxConstraints(
-          minWidth: _minimumSize.width,
-          minHeight: _minimumSize.height,
-        ),
-      );
-
-  /// [padding] as a card lays it out: a visual density can shorten it, but
-  /// never narrow it.
-  static EdgeInsets paddingOf(BuildContext context, EdgeInsets padding) {
-    final adjustment = Theme.of(context).visualDensity.baseSizeAdjustment;
-    final dx = math.max(0.0, adjustment.dx);
-    return EdgeInsets.fromLTRB(
-      math.max(0, padding.left + dx),
-      math.max(0, padding.top + adjustment.dy),
-      math.max(0, padding.right + dx),
-      math.max(0, padding.bottom + adjustment.dy),
-    );
-  }
 
   /// The least a card takes up, whatever it draws.
   static Size tapTargetOf(BuildContext context) =>
       _tapTargetOf(Theme.of(context));
 
-  static Size _tapTargetOf(ThemeData theme) {
-    if (theme.tapTargetSize != TapTargetSize.padded) {
-      return Size.zero;
-    }
-    final adjustment = theme.visualDensity.baseSizeAdjustment;
-    return Size(
-      _minimumTapTarget + adjustment.dx,
-      _minimumTapTarget + adjustment.dy,
-    );
-  }
+  static Size _tapTargetOf(ThemeData theme) =>
+      theme.tapTargetSize == TapTargetSize.padded
+      ? const Size.square(_minimumTapTarget)
+      : Size.zero;
 
   bool get _filled => isSelected && fillsSelection;
 
@@ -217,8 +206,11 @@ class Card extends StatelessWidget {
       shape: shape ?? AppShape.all(radius ?? AppCorner.md),
       inkColor: _filled ? content.text : null,
       ringColor: isError ? colorScheme.error : null,
-      padding: paddingOf(context, padding ?? EdgeInsets.zero),
-      minimum: minimumOf(context),
+      padding: padding ?? EdgeInsets.zero,
+      minimum: BoxConstraints(
+        minWidth: minimumSize.width,
+        minHeight: minimumSize.height,
+      ),
       tapTarget: _tapTargetOf(theme),
       onPressed: onPressed,
       inert: inert,

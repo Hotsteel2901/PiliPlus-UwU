@@ -20,6 +20,29 @@ Widget _opener({required ValueSetter<BuildContext> onPressed}) {
 }
 
 void main() {
+  testWidgets('a side width cap follows smaller windows', (tester) async {
+    tester.view.physicalSize = const Size(1440, 840);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _opener(
+        onPressed: (context) {
+          showModalSideSheet<void>(
+            context: context,
+            maxWidth: 400,
+            builder: (_) => const Text('Content'),
+          );
+        },
+      ),
+    );
+    await tester.tap(find.text('Open sheet'));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(SideSheet)).width, 400);
+    tester.view.physicalSize = const Size(820, 840);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(SideSheet)).width, 360);
+  });
+
   testWidgets('SideSheet paints the given background', (tester) async {
     final controller = SideSheet.createAnimationController(tester);
     addTearDown(controller.dispose);
@@ -90,7 +113,6 @@ void main() {
 
     await tester.pumpWidget(
       HostApp(
-        theme: ThemeData(platform: TargetPlatform.iOS),
         home: HostScaffold(
           body: Builder(
             builder: (context) {
@@ -122,7 +144,7 @@ void main() {
     expect(completed, isTrue);
     expect(find.text('Dismiss me'), findsNothing);
     expect(tester.takeException(), isNull);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   testWidgets('a screen reader reaches the barrier beside the side sheet', (
     tester,

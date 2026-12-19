@@ -7,6 +7,7 @@ import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo, MainListReply;
 import 'package:PiliPlus/http/loading_state.dart';
@@ -120,11 +121,9 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
           ),
           fab: SlideTransition(
             position: fabAnimation,
-            child: Padding(
-              padding: .only(
-                right: kFloatingActionButtonMargin,
-                bottom: kFloatingActionButtonMargin + padding.bottom,
-              ),
+            child: ViewSafeArea.bottom(
+              minRight: kFloatingActionButtonMargin,
+              minBottom: kFloatingActionButtonMargin,
               child: PiliFab(
                 heroTag: null,
                 onPressed: () {
@@ -195,10 +194,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                   ),
                 );
                 if (item.id == controller.targetRootRpId) {
-                  return controller.colorAnimWrapper(
-                    colorScheme,
-                    child,
-                  );
+                  return controller.colorAnimWrapper(colorScheme, child);
                 }
                 return child;
               }
@@ -220,10 +216,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         }
         return child;
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: controller.onReload);
     }
   }
 }

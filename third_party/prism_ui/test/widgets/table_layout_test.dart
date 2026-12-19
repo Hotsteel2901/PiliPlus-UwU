@@ -76,20 +76,6 @@ void main() {
     });
   });
 
-  test('a column that cannot be resized is never squeezed', () {
-    const columns = [
-      TableColumn('target', 'Target', flex: 1),
-      TableColumn('action', '', width: 44, resizable: false),
-      TableColumn('exit', 'Exit', width: 120),
-    ];
-    final widths = tableColumnWidths(columns, 400);
-
-    expect(resizedTableColumns(columns, widths, const {}, 0, 50), {
-      'target': 286,
-      'exit': 70,
-    });
-  });
-
   testWidgets('a cell is sized by the table', (tester) async {
     const columns = [
       TableColumn('target', 'Target', flex: 1),

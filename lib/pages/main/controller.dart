@@ -37,7 +37,8 @@ class MainController extends GetxController
   RxBool? showBottomBar;
   late final bool hideBottomBar;
   late final barHideType = Pref.barHideType;
-  bool useBottomNav = true;
+  bool isPortrait = true;
+  bool get useBottomNav => !useSideBar && isPortrait;
   late dynamic controller;
   final RxInt selectedIndex = 0.obs;
 
@@ -59,7 +60,6 @@ class MainController extends GetxController
   late int lastCheckUnreadAt = 0;
 
   final enableMYBar = Pref.enableMYBar;
-  final floatingNavBar = Pref.floatingNavBar;
   final useSideBar = Pref.useSideBar;
   final hideSideBarLabel = Pref.hideSideBarLabel;
   final mainTabBarView = Pref.mainTabBarView;
@@ -282,7 +282,7 @@ class MainController extends GetxController
     } else {
       PiliRoute.open(
         const Material(
-          child: ViewSafeArea(
+          child: ViewSafeArea.horizontal(
             top: true,
             child: MinePage(showBackBtn: true),
           ),

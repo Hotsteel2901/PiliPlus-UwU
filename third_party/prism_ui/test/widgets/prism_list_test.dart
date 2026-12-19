@@ -190,6 +190,229 @@ void main() {
     expect(find.text('199'), findsOneWidget);
   });
 
+  testWidgets('a keyed move across an end-anchored list skips the gap '
+      'and preserves the reordered rows', (tester) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    final ids = List.generate(1000, (i) => i);
+    final built = <int>{};
+    Widget list() => Directionality(
+      textDirection: TextDirection.ltr,
+      child: PrismListView(
+        controller: controller,
+        anchorAtEnd: true,
+        estimatedItemExtent: 50,
+        itemCount: ids.length,
+        findChildIndexCallback: (key) =>
+            ids.indexOf((key as ValueKey<int>).value),
+        itemBuilder: (_, index) {
+          built.add(index);
+          final id = ids[index];
+          return StatefulBuilder(
+            key: ValueKey(id),
+            builder: (_, _) =>
+                SizedBox(height: id.isEven ? 40 : 60, child: Text('row $id')),
+          );
+        },
+      ),
+    );
+
+    await tester.pumpWidget(list());
+    controller.jumpTo(controller.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    final row = find.byKey(const ValueKey(999));
+    final state = tester.state(row);
+    final mounted = tester
+        .widgetList(find.byType(StatefulBuilder, skipOffstage: false))
+        .length;
+
+    built.clear();
+    ids[497] = 997;
+    ids[997] = 497;
+    ids[998] = 999;
+    ids[999] = 998;
+    await tester.pumpWidget(list());
+    await tester.pumpAndSettle();
+
+    expect(tester.state(row), same(state));
+    expect(find.text('row 497'), findsOneWidget);
+    expect(
+      tester.getTopLeft(row).dy,
+      lessThan(tester.getTopLeft(find.text('row 998')).dy),
+    );
+    expect(controller.offset, controller.position.maxScrollExtent);
+    expect(built.length, lessThanOrEqualTo(mounted * 2));
+
+    final position = tester.getRect(row);
+    ids[0] = 996;
+    ids[996] = 0;
+    await tester.pumpWidget(list());
+    await tester.pumpAndSettle();
+
+    expect(tester.state(row), same(state));
+    expect(controller.offset, controller.position.maxScrollExtent);
+    expect(tester.getRect(row), position);
+
+    controller.jumpTo(controller.position.maxScrollExtent / 2);
+    await tester.pumpAndSettle();
+    final middle = find.byKey(const ValueKey(502));
+    final middleState = tester.state(middle);
+    final middleOffset = controller.offset;
+    built.clear();
+    ids[100] = 500;
+    ids[500] = 100;
+    await tester.pumpWidget(list());
+    await tester.pumpAndSettle();
+
+    expect(tester.state(middle), same(middleState));
+    expect(controller.offset, middleOffset);
+    expect(built.length, lessThanOrEqualTo(mounted * 2));
+
+    controller.jumpTo(0);
+    await tester.pumpAndSettle();
+    final moving = find.byKey(const ValueKey(1));
+    final movingState = tester.state(moving);
+    ids[1] = ids.last;
+    ids.last = 1;
+    controller.jumpTo(controller.position.maxScrollExtent);
+    await tester.pumpWidget(list());
+    await tester.pumpAndSettle();
+
+    expect(tester.state(moving), same(movingState));
+    expect(controller.offset, controller.position.maxScrollExtent);
+  });
+
+  for (final shrink in [true, false]) {
+    final scenario = shrink ? 'shrinking at the end' : 'crossing a kept row';
+    testWidgets('a keyed row keeps its state when $scenario', (tester) async {
+      final controller = ScrollController();
+      addTearDown(controller.dispose);
+      final ids = List.generate(100, (i) => i);
+      Widget list() => Directionality(
+        textDirection: TextDirection.ltr,
+        child: PrismListView(
+          controller: controller,
+          scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+          anchorAtEnd: true,
+          estimatedItemExtent: 50,
+          itemCount: ids.length,
+          findChildIndexCallback: (key) {
+            final index = ids.indexOf((key as ValueKey<int>).value);
+            return index < 0 ? null : index;
+          },
+          itemBuilder: (_, index) => _KeyedRow(key: ValueKey(ids[index])),
+        ),
+      );
+      void swap(int i, int j) {
+        final value = ids[i];
+        ids[i] = ids[j];
+        ids[j] = value;
+      }
+
+      await tester.pumpWidget(list());
+      final kept = find.byKey(const ValueKey(25), skipOffstage: false);
+      if (!shrink) {
+        controller.jumpTo(1250);
+        await tester.pumpAndSettle();
+      }
+      final cached = shrink ? null : tester.state(kept);
+      controller.jumpTo(shrink ? 4400 : 3000);
+      await tester.pumpAndSettle();
+      if (cached != null) expect(tester.state(kept), same(cached));
+
+      final row = find.byKey(ValueKey(shrink ? 89 : 61));
+      final state = tester.state(row);
+      expect(tester.getTopLeft(row).dy, 50);
+      if (shrink) {
+        swap(89, 85);
+        swap(90, 0);
+        ids.length = 96;
+        controller.jumpTo(4200);
+      } else {
+        swap(60, 24);
+        swap(61, 26);
+        controller.jumpTo(1301);
+      }
+      await tester.pumpWidget(list());
+
+      expect(tester.getTopLeft(row).dy, shrink ? 50 : -1);
+      expect(tester.state(row), same(state));
+      if (cached != null) expect(tester.state(kept), same(cached));
+    });
+  }
+
+  Widget variableList(
+    ScrollController controller,
+    List<int> ids,
+    double Function(int) heightAt,
+  ) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: PrismListView(
+      controller: controller,
+      scrollCacheExtent: const ScrollCacheExtent.pixels(0),
+      anchorAtEnd: true,
+      estimatedItemExtent: 50,
+      itemCount: ids.length,
+      findChildIndexCallback: (key) =>
+          ids.indexOf((key as ValueKey<int>).value),
+      itemBuilder: (_, index) => StatefulBuilder(
+        key: ValueKey(ids[index]),
+        builder: (_, _) => SizedBox(height: heightAt(index)),
+      ),
+    ),
+  );
+
+  testWidgets('a row moved before the tail stays mounted when a preceding '
+      'row grows', (tester) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    final ids = List.generate(100, (i) => i);
+    await tester.pumpWidget(variableList(controller, ids, (_) => 50));
+    controller.jumpTo(4400);
+    await tester.pumpAndSettle();
+    final row = find.byKey(const ValueKey(89));
+    final state = tester.state(row);
+    expect(tester.getTopLeft(row).dy, 50);
+
+    ids[86] = 89;
+    ids[89] = 86;
+    ids[0] = 90;
+    ids[90] = 0;
+    await tester.pumpWidget(
+      variableList(controller, ids, (index) => index == 0 ? 150 : 50),
+    );
+
+    expect(state.mounted, isTrue);
+    expect(tester.state(row), same(state));
+    expect(tester.getTopLeft(row).dy, 0);
+    controller.jumpTo(4300);
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(row).dy, 100);
+    expect(tester.state(row), same(state));
+  });
+
+  testWidgets('moving a tall row out of the tail preserves its neighbors', (
+    tester,
+  ) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    final ids = List.generate(100, (i) => i);
+    Widget list() =>
+        variableList(controller, ids, (index) => ids[index] == 90 ? 350 : 50);
+    await tester.pumpWidget(list());
+    controller.jumpTo(controller.position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    final row = find.byKey(const ValueKey(91));
+    final state = tester.state(row);
+    ids[0] = 90;
+    ids[90] = 0;
+    await tester.pumpWidget(list());
+    await tester.pumpAndSettle();
+
+    expect(tester.getTopLeft(row).dy, 150);
+    expect(tester.state(row), same(state));
+  });
+
   testWidgets('a fixed row extent places a jump exactly', (tester) async {
     final controller = ScrollController();
     addTearDown(controller.dispose);
@@ -249,4 +472,23 @@ void main() {
 
     expect(moves, [(0, 2)]);
   });
+}
+
+class _KeyedRow extends StatefulWidget {
+  const _KeyedRow({required super.key});
+
+  @override
+  State<_KeyedRow> createState() => _KeyedRowState();
+}
+
+class _KeyedRowState extends State<_KeyedRow>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => widget.key == const ValueKey(25);
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return const SizedBox(height: 50);
+  }
 }

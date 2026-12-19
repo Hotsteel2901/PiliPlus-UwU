@@ -12,7 +12,6 @@ import 'package:PiliPlus/pages/dynamics/widgets/live_panel.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/live_panel_sub.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/live_rcmd_panel.dart';
 import 'package:PiliPlus/pages/dynamics/widgets/video_panel.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
@@ -22,15 +21,8 @@ import 'package:material_ui/material_ui.dart';
 Widget noneWidget(ThemeData theme, String? tips) => Row(
   spacing: 5,
   children: [
-    Icon(
-      Icons.error,
-      size: 18,
-      color: theme.colorScheme.outline,
-    ),
-    Text(
-      tips ?? '已失效',
-      style: TextStyle(color: theme.colorScheme.outline),
-    ),
+    Icon(Icons.error, size: 18, color: theme.colorScheme.outline),
+    Text(tips ?? '已失效', style: TextStyle(color: theme.colorScheme.outline)),
   ],
 );
 
@@ -150,7 +142,6 @@ Widget module(
                         width: 45,
                         height: 45,
                         fit: BoxFit.cover,
-                        memCacheWidth: 45.cacheSize(context),
                         imageUrl: ImageUtils.safeThumbnailUrl(common.cover),
                       ),
                     ),
@@ -214,9 +205,7 @@ Widget module(
                   width: 45,
                   height: 45,
                   src: music.cover,
-                  borderRadius: const BorderRadius.all(
-                    Radius.circular(8),
-                  ),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
                 ),
                 Expanded(
                   child: Column(
@@ -224,9 +213,7 @@ Widget module(
                     children: [
                       Text(
                         music.title!,
-                        style: TextStyle(
-                          color: theme.colorScheme.primary,
-                        ),
+                        style: TextStyle(color: theme.colorScheme.primary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -265,11 +252,7 @@ Widget module(
                     src: major.medialist!.cover,
                   ),
                 ),
-                PBadge(
-                  right: 6,
-                  top: 6,
-                  text: major.medialist!.badge?.text,
-                ),
+                PBadge(right: 6, top: 6, text: major.medialist!.badge?.text),
               ],
             ),
             const SizedBox(width: 14),

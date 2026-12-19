@@ -5,6 +5,8 @@ import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
+import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/pages/webdav/webdav.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
@@ -13,10 +15,7 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
 class WebDavSettingPage extends StatefulWidget {
-  const WebDavSettingPage({
-    super.key,
-    this.showAppBar = true,
-  });
+  const WebDavSettingPage({super.key, this.showAppBar = true});
 
   final bool showAppBar;
 
@@ -43,93 +42,97 @@ class _WebDavSettingPageState extends State<WebDavSettingPage> {
   @override
   Widget build(BuildContext context) {
     final showAppBar = widget.showAppBar;
-    final padding = MediaQuery.viewPaddingOf(context);
     return SimpleScaffold(
       appBar: showAppBar ? const PiliAppBar(title: Text('WebDAV 设置')) : null,
       body: ViewInsetsSafeArea(
-        child: ListView(
-          padding: padding.copyWith(
-            top: 20,
-            left: 20 + (showAppBar ? padding.left : 0),
-            right: 20 + (showAppBar ? padding.right : 0),
-            bottom: padding.bottom + 100,
-          ),
-          children: [
-            PiliTextField(
-              controller: _uriCtr,
-              decoration: const InputDecoration(
-                labelText: '地址',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 20),
-            PiliTextField(
-              controller: _usernameCtr,
-              decoration: const InputDecoration(
-                labelText: '用户',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 20),
-            PiliTextField(
-              controller: _passwordCtr,
-              autofillHints: const [AutofillHints.password],
-              decoration: InputDecoration(
-                labelText: '密码',
-                border: const OutlineInputBorder(),
-                suffixIcon: PiliIconButton(
-                  onPressed: () => setState(() => _obscureText = !_obscureText),
-                  icon: _obscureText
-                      ? const Icon(Icons.visibility)
-                      : const Icon(Icons.visibility_off),
-                ),
-              ),
-              obscureText: _obscureText,
-            ),
-            const SizedBox(height: 20),
-            PiliTextField(
-              controller: _directoryCtr,
-              decoration: const InputDecoration(
-                labelText: '路径',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: PiliButton.tonal(
-                    style: FilledButton.styleFrom(
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: Style.mdRadius,
+        child: CustomScrollView(
+          slivers: [
+            ViewSliverSafeArea.bottom(
+              minTop: 20,
+              minLeft: 20,
+              minRight: 20,
+              left: showAppBar,
+              right: showAppBar,
+              sliver: SliverList.list(
+                children: [
+                  PiliTextField(
+                    controller: _uriCtr,
+                    decoration: const InputDecoration(
+                      labelText: '地址',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  PiliTextField(
+                    controller: _usernameCtr,
+                    decoration: const InputDecoration(
+                      labelText: '用户',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  PiliTextField(
+                    controller: _passwordCtr,
+                    autofillHints: const [AutofillHints.password],
+                    decoration: InputDecoration(
+                      labelText: '密码',
+                      border: const OutlineInputBorder(),
+                      suffixIcon: PiliIconButton(
+                        onPressed: () =>
+                            setState(() => _obscureText = !_obscureText),
+                        icon: _obscureText
+                            ? const Icon(Icons.visibility)
+                            : const Icon(Icons.visibility_off),
                       ),
                     ),
-                    onPressed: WebDav().backup,
-                    child: const Text('备份设置'),
+                    obscureText: _obscureText,
                   ),
-                ),
-                const SizedBox(width: 20),
-                Expanded(
-                  child: PiliButton.tonal(
-                    style: FilledButton.styleFrom(
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: Style.mdRadius,
-                      ),
+                  const SizedBox(height: 20),
+                  PiliTextField(
+                    controller: _directoryCtr,
+                    decoration: const InputDecoration(
+                      labelText: '路径',
+                      border: OutlineInputBorder(),
                     ),
-                    onPressed: WebDav().restore,
-                    child: const Text('恢复设置'),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: PiliButton.tonal(
+                          style: FilledButton.styleFrom(
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: Style.mdRadius,
+                            ),
+                          ),
+                          onPressed: WebDav().backup,
+                          child: const Text('备份设置'),
+                        ),
+                      ),
+                      const SizedBox(width: 20),
+                      Expanded(
+                        child: PiliButton.tonal(
+                          style: FilledButton.styleFrom(
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: Style.mdRadius,
+                            ),
+                          ),
+                          onPressed: WebDav().restore,
+                          child: const Text('恢复设置'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ],
         ),
       ),
-      fab: Padding(
-        padding: .only(
-          right: kFloatingActionButtonMargin + (showAppBar ? padding.right : 0),
-          bottom: kFloatingActionButtonMargin + padding.bottom,
-        ),
+      fab: ViewSafeArea.bottom(
+        right: showAppBar,
+        minRight: kFloatingActionButtonMargin,
+        minBottom: kFloatingActionButtonMargin,
         child: ViewInsetsSafeArea(
           child: PiliFab(
             child: const Icon(Icons.save),

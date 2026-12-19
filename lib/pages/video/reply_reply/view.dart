@@ -83,7 +83,7 @@ class VideoReplyReplyPanel extends CommonSlidePage {
             ),
           ],
         ),
-        body: ViewSafeArea(
+        body: ViewSafeArea.horizontal(
           child: VideoReplyReplyPanel(
             enableSlide: false,
             oid: oid,
@@ -213,9 +213,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
               }),
             _sortWidget(theme.colorScheme),
           ],
-          Obx(
-            () => _buildBody(controller.loadingState.value),
-          ),
+          Obx(() => _buildBody(controller.loadingState.value)),
         ],
       ),
     );
@@ -228,7 +226,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
           child: ReplyItemGrpc(
             replyItem: firstFloor,
             replyLevel: 2,
-            needDivider: false,
+            needsDivider: false,
             onReply: (replyItem) => controller.onReply(replyItem, index: -1),
             upMid: widget.upMid ?? controller.upMid,
             onCheckReply: controller.onCheckReply,
@@ -253,17 +251,15 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
         child: Row(
           spacing: 6,
           children: [
-            Obx(
-              () {
-                final count = controller.count.value;
-                return count != -1
-                    ? Text(
-                        '相关回复共${NumUtils.numFormat(count)}条',
-                        style: const TextStyle(fontSize: 13),
-                      )
-                    : const SizedBox.shrink();
-              },
-            ),
+            Obx(() {
+              final count = controller.count.value;
+              return count != -1
+                  ? Text(
+                      '相关回复共${NumUtils.numFormat(count)}条',
+                      style: const TextStyle(fontSize: 13),
+                    )
+                  : const SizedBox.shrink();
+            }),
             PiliIconButton(
               visualDensity: .compact,
               onPressed: () {
@@ -300,23 +296,26 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                   );
                 }
               },
-              icon: const Icon(
-                Icons.view_comfortable_outlined,
-                size: 22,
-              ),
+              icon: const Icon(Icons.view_comfortable_outlined, size: 22),
               color: colorScheme.outline,
               tooltip: '线程化展示',
             ),
             Expanded(
-              child: Obx(
-                () => PiliLinearProgress(
+              child: Obx(() {
+                final progress = controller.progress.value;
+                if (controller.replyTree.rawValue != null ||
+                    progress == 0.0 ||
+                    progress == 1.0) {
+                  return const SizedBox.shrink();
+                }
+                return PiliLinearProgress(
                   // ignore: deprecated_member_use
                   year2023: true,
                   borderRadius: const .all(.circular(4)),
-                  value: controller.progress.value,
+                  value: progress,
                   stopIndicatorColor: Colors.transparent,
-                ),
-              ),
+                );
+              }),
             ),
             PiliButton.textIcon(
               style: Style.buttonStyle,
@@ -363,7 +362,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
                 replyLevel: 2,
                 upMid: controller.upMid,
                 onCheckReply: controller.onCheckReply,
-                needDivider: false,
+                needsDivider: false,
                 depth: node.depth,
                 reason: node.reason,
                 onReply: (reply) => controller.onReplyByTreeNode(index, reply),
@@ -401,10 +400,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
           );
         }
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: controller.onReload);
     }
   }
 

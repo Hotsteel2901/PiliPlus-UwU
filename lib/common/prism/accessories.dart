@@ -84,8 +84,6 @@ class PiliTabs extends StatelessWidget implements PreferredSizeWidget {
           child: ListenableBuilder(
             listenable: binding,
             builder: (context, _) => p.SegmentedControl<int>(
-              size: p.TonalButtonSize.compact,
-              stretches: true,
               value: binding.index,
               onChanged: binding.animateTo,
               segments: [

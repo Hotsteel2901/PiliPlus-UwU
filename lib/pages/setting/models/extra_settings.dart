@@ -4,12 +4,12 @@ import 'package:PiliPlus/common/prism/accessories.dart';
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/fields.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
 import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicator, displacement, refreshDragExtent;
 import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
     show deviceTouchSlop, touchSlopH;
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart'
     show ImageGridView, ImageModel;
 import 'package:PiliPlus/http/fav.dart';
@@ -319,12 +319,14 @@ void _showDownPathDialog(BuildContext context, VoidCallback setState) {
         DialogOption(
           onPressed: () async {
             Get.back();
-            final path = await FilePicker.getDirectoryPath(
+            final uri = await FilePicker.pickDirectory(
               initialDirectory: Directory(downloadPath).existsSync()
                   ? downloadPath
                   : null,
             );
-            if (path == null || path == downloadPath) return;
+            if (uri == null) return;
+            final path = uri.toFilePath();
+            if (path == downloadPath) return;
             downloadPath = path;
             setState();
             Get.find<DownloadService>().initDownloadList();

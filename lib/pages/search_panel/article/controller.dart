@@ -1,6 +1,7 @@
-import 'dart:math';
 
 import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/widgets/modal_bottom_sheet_layout.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/models/common/search/article_search_type.dart';
 import 'package:PiliPlus/models/search/result.dart';
 import 'package:PiliPlus/pages/article/view.dart';
@@ -43,30 +44,26 @@ class SearchArticleController
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
-      constraints: BoxConstraints(
-        maxWidth: min(640, MediaQuery.shortestSideOf(context)),
-      ),
+      constraints: const BoxConstraints(),
       builder: (context) {
         final theme = Theme.of(context);
-        return SingleChildScrollView(
-          padding: EdgeInsets.only(
-            top: 20,
-            left: 16,
-            right: 16,
-            bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 10),
-              const Text('排序', style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: ArticleOrderType.values.map(
-                  (e) {
+        final child = SingleChildScrollView(
+          child: ViewSafeArea.bottom(
+            minTop: 20,
+            minLeft: 16,
+            minRight: 16,
+            minBottom: 100,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 10),
+                const Text('排序', style: TextStyle(fontSize: 16)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: ArticleOrderType.values.map((e) {
                     final isCurr = e == articleOrderType.value;
                     return SearchText(
                       text: e.label,
@@ -82,17 +79,15 @@ class SearchArticleController
                           ? theme.colorScheme.onSecondaryContainer
                           : null,
                     );
-                  },
-                ).toList(),
-              ),
-              const SizedBox(height: 20),
-              const Text('分区', style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: ArticleZoneType.values.map(
-                  (e) {
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+                const Text('分区', style: TextStyle(fontSize: 16)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: ArticleZoneType.values.map((e) {
                     final isCurr = e == articleZoneType!.value;
                     return SearchText(
                       text: e.label,
@@ -107,12 +102,13 @@ class SearchArticleController
                           ? theme.colorScheme.onSecondaryContainer
                           : null,
                     );
-                  },
-                ).toList(),
-              ),
-            ],
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
         );
+        return ModalBottomSheetLayout.width(child: child);
       },
     );
   }

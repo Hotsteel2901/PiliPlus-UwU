@@ -145,6 +145,8 @@ class EmojiFont extends InheritedWidget {
   });
 
   final String family;
+
+  /// Matches only non-ASCII sequences; [EmojiText] skips matching pure ASCII.
   final Pattern pattern;
 
   static EmojiFont? of(BuildContext context) =>
@@ -169,15 +171,28 @@ class EmojiText extends StatelessWidget {
     this.style,
   });
 
+  static bool _isAscii(String text) {
+    for (var i = 0; i < text.length; i++) {
+      if (text.codeUnitAt(i) > 0x7F) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   static TextSpan _spanOf(String text, TextStyle? style, EmojiFont? emojiFont) {
-    if (emojiFont == null) {
+    if (emojiFont == null || _isAscii(text)) {
+      return TextSpan(text: text, style: style);
+    }
+    final matches = emojiFont.pattern.allMatches(text);
+    final iterator = matches.iterator;
+    if (!iterator.moveNext()) {
       return TextSpan(text: text, style: style);
     }
     final List<TextSpan> spans = [];
-    final matches = emojiFont.pattern.allMatches(text);
-
     int lastMatchEnd = 0;
-    for (final match in matches) {
+    do {
+      final match = iterator.current;
       if (match.start > lastMatchEnd) {
         spans.add(
           TextSpan(
@@ -195,7 +210,7 @@ class EmojiText extends StatelessWidget {
         ),
       );
       lastMatchEnd = match.end;
-    }
+    } while (iterator.moveNext());
     if (lastMatchEnd < text.length) {
       spans.add(TextSpan(text: text.substring(lastMatchEnd), style: style));
     }

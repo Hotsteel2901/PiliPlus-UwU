@@ -186,7 +186,7 @@ Commit Hash: ${BuildConfig.commitHash}''',
             ),
             leading: const Icon(Icons.balance_rounded),
             title: const Text('Prism UI · 开源许可'),
-            subtitle: Text('FlClash · prism_ui 0.1.3', style: subTitleStyle),
+            subtitle: Text('prism_ui 0.1.3 · 56c7cde', style: subTitleStyle),
           ),
           if (Platform.isAndroid)
             PiliListTile(

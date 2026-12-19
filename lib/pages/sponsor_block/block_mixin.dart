@@ -224,7 +224,7 @@ mixin BlockMixin on GetxController {
     }
   }
 
-  Future<void>? seekTo(Duration duration);
+  Future<void>? onSeek(Duration duration);
 
   void _skipToast(SegmentModel item) {
     if (autoPlay && Pref.blockToast) {
@@ -237,7 +237,7 @@ mixin BlockMixin on GetxController {
 
   Future<void> onSkip(SegmentModel item, {bool isSkip = true}) async {
     try {
-      await seekTo(Duration(milliseconds: item.segment.$2));
+      await onSeek(Duration(milliseconds: item.segment.$2));
       if (isSkip) {
         _skipToast(item);
       } else {

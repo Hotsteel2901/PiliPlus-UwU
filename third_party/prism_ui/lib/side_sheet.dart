@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/l10n.dart';
@@ -18,8 +19,9 @@ const double _minWidth = 360;
 const double _maxWidth = 560;
 const double _widthFactor = 0.4;
 
-double _widthFor(double viewWidth) {
-  return (viewWidth * _widthFactor).clamp(_minWidth, _maxWidth);
+double _widthFor(double viewWidth, double? maxWidth) {
+  final cap = maxWidth?.clamp(_minWidth, _maxWidth) ?? _maxWidth;
+  return (viewWidth * _widthFactor).clamp(_minWidth, cap);
 }
 
 class SideSheet extends StatefulWidget {
@@ -248,7 +250,7 @@ class _ModalSideSheet<T> extends StatefulWidget {
 
 class _ModalSideSheetState<T> extends State<_ModalSideSheet<T>> {
   String _getRouteLabel(UiLocalizations localizations) {
-    switch (Theme.of(context).platform) {
+    switch (defaultTargetPlatform) {
       case TargetPlatform.iOS:
       case TargetPlatform.macOS:
         return '';
@@ -269,9 +271,8 @@ class _ModalSideSheetState<T> extends State<_ModalSideSheet<T>> {
     assert(debugCheckHasMediaQuery(context));
     final localizations = UiLocalizations.of(context);
     final String routeLabel = _getRouteLabel(localizations);
-    final width = _widthFor(MediaQuery.sizeOf(context).width);
-
     final route = widget.route;
+    final width = _widthFor(MediaQuery.sizeOf(context).width, route.maxWidth);
     return AnimatedBuilder(
       animation: route.animation!,
       child: route.dragBackDetector(
@@ -314,9 +315,12 @@ class ModalSideSheetRoute<T> extends PopupRoute<T>
     this.barrierOnTapHint,
     this.backgroundColor,
     this.modalBarrierColor,
+    this.maxWidth,
   });
 
   final WidgetBuilder builder;
+
+  final double? maxWidth;
 
   final Color? backgroundColor;
 
@@ -418,6 +422,7 @@ Future<T?> showModalSideSheet<T>({
   required WidgetBuilder builder,
   Color? backgroundColor,
   Color? barrierColor,
+  double? maxWidth,
 }) {
   assert(debugCheckHasMediaQuery(context));
 
@@ -430,6 +435,7 @@ Future<T?> showModalSideSheet<T>({
       barrierOnTapHint: localizations.close,
       backgroundColor: backgroundColor,
       modalBarrierColor: barrierColor,
+      maxWidth: maxWidth,
     ),
   );
 }

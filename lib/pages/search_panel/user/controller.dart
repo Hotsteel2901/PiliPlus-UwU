@@ -1,6 +1,7 @@
-import 'dart:math';
 
 import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/widgets/modal_bottom_sheet_layout.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/models/common/search/user_search_type.dart';
 import 'package:PiliPlus/models/search/result.dart';
 import 'package:PiliPlus/pages/search/widgets/search_text.dart';
@@ -28,30 +29,26 @@ class SearchUserController
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
-      constraints: BoxConstraints(
-        maxWidth: min(640, MediaQuery.shortestSideOf(context)),
-      ),
+      constraints: const BoxConstraints(),
       builder: (context) {
         final theme = Theme.of(context);
-        return SingleChildScrollView(
-          padding: EdgeInsets.only(
-            top: 20,
-            left: 16,
-            right: 16,
-            bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 10),
-              const Text('用户粉丝数及等级排序顺序', style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: UserOrderType.values.map(
-                  (e) {
+        final child = SingleChildScrollView(
+          child: ViewSafeArea.bottom(
+            minTop: 20,
+            minLeft: 16,
+            minRight: 16,
+            minBottom: 100,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 10),
+                const Text('用户粉丝数及等级排序顺序', style: TextStyle(fontSize: 16)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: UserOrderType.values.map((e) {
                     final isCurr = e == userOrderType!.value;
                     return SearchText(
                       text: e.label,
@@ -67,17 +64,15 @@ class SearchUserController
                           ? theme.colorScheme.onSecondaryContainer
                           : null,
                     );
-                  },
-                ).toList(),
-              ),
-              const SizedBox(height: 20),
-              const Text('用户分类', style: TextStyle(fontSize: 16)),
-              const SizedBox(height: 10),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: UserType.values.map(
-                  (e) {
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+                const Text('用户分类', style: TextStyle(fontSize: 16)),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: UserType.values.map((e) {
                     final isCurr = e == userType!.value;
                     return SearchText(
                       text: e.label,
@@ -92,12 +87,13 @@ class SearchUserController
                           ? theme.colorScheme.onSecondaryContainer
                           : null,
                     );
-                  },
-                ).toList(),
-              ),
-            ],
+                  }).toList(),
+                ),
+              ],
+            ),
           ),
         );
+        return ModalBottomSheetLayout.width(child: child);
       },
     );
   }

@@ -1,6 +1,7 @@
 import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,8 +52,7 @@ class HttpError extends StatelessWidget {
               style: TextStyle(color: theme.colorScheme.primary),
             ),
           ),
-        if (safeArea)
-          SizedBox(height: 40 + MediaQuery.viewPaddingOf(context).bottom),
+        if (safeArea) const ViewSafeArea.bottom(minBottom: 40),
       ],
     );
 

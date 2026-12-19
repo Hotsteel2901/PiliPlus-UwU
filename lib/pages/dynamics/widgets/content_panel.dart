@@ -1,6 +1,6 @@
 // 内容
 import 'package:PiliPlus/common/prism/panels.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart';
 import 'package:PiliPlus/common/widgets/selection_text.dart';
@@ -47,10 +47,7 @@ Widget content(
           GestureDetector(
             onTap: () => Get.toNamed(
               '/dynTopic',
-              parameters: {
-                'id': topic.id!.toString(),
-                'name': topic.name!,
-              },
+              parameters: {'id': topic.id!.toString(), 'name': topic.name!},
             ),
             child: Text.rich(
               TextSpan(

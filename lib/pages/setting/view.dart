@@ -2,7 +2,7 @@ import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/navigation.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/login.dart';
@@ -83,6 +83,11 @@ class _SettingPageState extends State<SettingPage> {
       icon: Icon(CustomIcons.motion_photos_on_outlined),
     ),
     _SettingsModel(
+      type: .prismSetting,
+      subtitle: '液态玻璃、悬浮底栏、卡片动效',
+      icon: Icon(Icons.auto_awesome_outlined),
+    ),
+    _SettingsModel(
       type: .styleSetting,
       subtitle: '横屏适配（平板）、侧栏、列宽、首页、动态红点、主题、字号、图片、帧率等',
       icon: Icon(Icons.style_outlined),
@@ -115,7 +120,7 @@ class _SettingPageState extends State<SettingPage> {
       appBar: PiliAppBar(
         title: _isPortrait ? const Text('设置') : Text(_type.title),
       ),
-      body: ViewSafeArea(
+      body: ViewSafeArea.horizontal(
         child: _isPortrait
             ? _buildList(theme)
             : Row(
@@ -219,7 +224,7 @@ class _SettingPageState extends State<SettingPage> {
         ),
         prism.generateSection(
           title: '界面与数据',
-          items: _items.skip(7).take(3).map(row),
+          items: _items.skip(7).take(4).map(row),
         ),
         Obx(
           () => prism.generateSection(

@@ -32,8 +32,8 @@ def package_roots():
     sdk = result["flutter"].parents[1]
     material = result["material_ui"]
     version = json.loads((sdk / "bin/cache/flutter.version.json").read_text(encoding="utf-8"))
-    if version.get("frameworkVersion") != "3.47.9" or material.name != "material_ui-1.11.0":
-        raise SystemExit("Expected Flutter 3.47.9 and material_ui 1.11.0 from pubspec.lock.")
+    if version.get("frameworkVersion") != "3.50.3" or material.name != "material_ui-1.14.0":
+        raise SystemExit("Expected Flutter 3.50.3 and material_ui 1.14.0 from pubspec.lock.")
     return sdk, material
 
 

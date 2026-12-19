@@ -43,7 +43,211 @@ Future<Color> _pixelAt(WidgetTester tester, Offset point) async {
   return Color.fromARGB(a, r, g, b);
 }
 
+typedef _Replaceable = ({NavigatorState navigator, ModalRoute<void> route});
+
+Future<_Replaceable> _pushOverHome(
+  WidgetTester tester,
+  ModalRoute<void> route,
+) async {
+  final navigatorKey = GlobalKey<NavigatorState>();
+  await tester.pumpWidget(
+    HostApp(
+      navigatorKey: navigatorKey,
+      home: const HostScaffold(body: Text('home')),
+    ),
+  );
+  navigatorKey.currentState!.push(route);
+  await tester.pumpAndSettle();
+  return (navigator: navigatorKey.currentState!, route: route);
+}
+
+Widget _dragged(BuildContext _) =>
+    const SizedBox(height: 400, child: Center(child: Text('dragged')));
+
+Widget _draggedPage(BuildContext context) =>
+    HostScaffold(body: _dragged(context));
+
+final _replaceable =
+    <String, Future<_Replaceable> Function(WidgetTester tester)>{
+      'a card page': (tester) =>
+          _pushOverHome(tester, CardPageRoute<void>(builder: _draggedPage)),
+      'a fade page': (tester) =>
+          _pushOverHome(tester, FadePageRoute<void>(builder: _draggedPage)),
+      'a side sheet': (tester) =>
+          _pushOverHome(tester, ModalSideSheetRoute<void>(builder: _dragged)),
+      'a paged sheet page': (tester) async {
+        final navigatorKey = GlobalKey<NavigatorState>();
+        final route = PagedSheetRoute<void>(builder: _dragged);
+        await tester.pumpWidget(
+          HostApp(
+            home: SheetProvider(
+              type: SheetType.bottomSheet,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: PagedSheet(
+                  child: Navigator(
+                    key: navigatorKey,
+                    onGenerateInitialRoutes: (_, _) => [
+                      PagedSheetRoute<void>(builder: _dragged),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        navigatorKey.currentState!.push(route);
+        await tester.pumpAndSettle();
+        return (navigator: navigatorKey.currentState!, route: route);
+      },
+      'a zooming container': (tester) async {
+        await tester.pumpWidget(
+          HostApp(
+            home: HostScaffold(
+              body: Center(
+                child: SizedBox(
+                  width: 160,
+                  height: 80,
+                  child: OpenContainer<void>(
+                    transition: OpenContainerTransition.zoom,
+                    closedBuilder: (_, open) =>
+                        TextButton(onPressed: open, child: const Text('tile')),
+                    openBuilder: (context, _) => _draggedPage(context),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('tile'));
+        await tester.pumpAndSettle();
+        final context = tester.element(find.text('dragged'));
+        return (
+          navigator: Navigator.of(context),
+          route: ModalRoute.of(context)! as ModalRoute<void>,
+        );
+      },
+    };
+
+// Outlasts the spring back, which keeps the replaced route in the navigator.
+void _replaceSlowly(NavigatorState navigator) {
+  navigator.pushReplacement(
+    PageRouteBuilder<void>(
+      transitionDuration: const Duration(seconds: 30),
+      pageBuilder: (_, _, _) => const SizedBox(),
+    ),
+  );
+}
+
+Future<void> _expectReplacedStays(
+  WidgetTester tester,
+  _Replaceable page,
+  Offset rest, {
+  required AnimationStatus status,
+}) async {
+  final (:navigator, :route) = page;
+  for (var frame = 0; frame < 120; frame++) {
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(tester.takeException(), isNull);
+    expect(route.animation!.status.isForwardOrCompleted, isTrue);
+  }
+  expect(route.isActive, isFalse);
+  expect(route.animation!.status, status);
+  expect(
+    tester.getCenter(find.text('dragged', skipOffstage: false).last),
+    offsetMoreOrLessEquals(rest, epsilon: 0.5),
+  );
+  expect(navigator.userGestureInProgress, isFalse);
+
+  navigator.pop();
+  await tester.pumpAndSettle();
+  expect(tester.takeException(), isNull);
+}
+
 void main() {
+  for (final MapEntry(key: name, value: open) in _replaceable.entries) {
+    // A zoom drags apart from its controller, and gives it back only to a
+    // route that is still current.
+    final replacedStatus = name == 'a zooming container'
+        ? AnimationStatus.forward
+        : AnimationStatus.completed;
+
+    testWidgets('$name replaced while it springs back does not pop out', (
+      tester,
+    ) async {
+      final page = await open(tester);
+      final rest = tester.getCenter(find.text('dragged').last);
+      await _dragRight(tester, find.text('dragged').last, 60);
+      await tester.pump(const Duration(milliseconds: 16));
+      expect(page.navigator.userGestureInProgress, isTrue);
+
+      _replaceSlowly(page.navigator);
+
+      await _expectReplacedStays(tester, page, rest, status: replacedStatus);
+    });
+
+    testWidgets('$name replaced while held past rest does not pop out', (
+      tester,
+    ) async {
+      final page = await open(tester);
+      final rest = tester.getCenter(find.text('dragged').last);
+      final gesture = await tester.startGesture(rest);
+      await gesture.moveBy(const Offset(31, 0));
+      await gesture.moveBy(const Offset(-200, 0));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(page.navigator.userGestureInProgress, isTrue);
+
+      _replaceSlowly(page.navigator);
+
+      await _expectReplacedStays(tester, page, rest, status: replacedStatus);
+      await gesture.up();
+    });
+
+    testWidgets('$name popped while it springs back still leaves', (
+      tester,
+    ) async {
+      final page = await open(tester);
+      await _dragRight(tester, find.text('dragged').last, 60);
+      await tester.pump(const Duration(milliseconds: 16));
+
+      page.navigator.pop();
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(page.route.isActive, isFalse);
+      expect(page.route.navigator, isNull);
+      expect(page.navigator.userGestureInProgress, isFalse);
+    });
+  }
+
+  testWidgets('a pop that finishes at once is not sprung back over', (
+    tester,
+  ) async {
+    final route = CardPageRoute<void>(builder: _draggedPage);
+    final (:navigator, route: _) = await _pushOverHome(tester, route);
+    final gesture = await tester.startGesture(const Offset(10, 300));
+    await gesture.moveBy(const Offset(31, 0));
+    await gesture.moveBy(const Offset(1100, 0));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    for (var i = 1; i <= 5; i++) {
+      await gesture.moveBy(
+        const Offset(-40, 0),
+        timeStamp: Duration(milliseconds: 8 * i),
+      );
+    }
+    await gesture.up(timeStamp: const Duration(milliseconds: 48));
+    expect(navigator.userGestureInProgress, isTrue);
+
+    navigator.pop();
+
+    expect(route.animation!.status, AnimationStatus.dismissed);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(navigator.userGestureInProgress, isFalse);
+  });
+
   group('controls that take a horizontal drag', () {
     var sliderValue = 0.5;
 

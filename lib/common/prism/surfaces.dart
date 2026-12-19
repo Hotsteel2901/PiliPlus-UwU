@@ -1,4 +1,5 @@
 import 'package:PiliPlus/common/prism/controls.dart';
+import 'package:PiliPlus/common/prism/preferences.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/prism_ui.dart' as p;
@@ -14,7 +15,30 @@ class PiliPageSurface extends StatelessWidget {
     level: p.SurfaceLevel.page,
     child: p.Surface(
       color: color ?? Theme.of(context).scaffoldBackgroundColor,
-      child: Material(type: MaterialType.transparency, child: child),
+      child: Material(
+        type: MaterialType.transparency,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient:
+                color != null ||
+                    MediaQuery.highContrastOf(context) ||
+                    !PrismOption.aurora.of(context)
+                ? null
+                : LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: const Alignment(.3, -.25),
+                    colors: [
+                      Theme.of(context).colorScheme.primary
+                          .withValues(alpha: .10),
+                      Theme.of(context).colorScheme.tertiary
+                          .withValues(alpha: .055),
+                      Colors.transparent,
+                    ],
+                  ),
+          ),
+          child: child,
+        ),
+      ),
     ),
   );
 }

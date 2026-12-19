@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -73,15 +74,9 @@ class FloatingNavigationBar extends StatelessWidget {
         navigationBarTheme.labelBehavior ??
         defaults.labelBehavior!;
 
-    final padding = MediaQuery.viewPaddingOf(context);
-
-    return Padding(
-      padding: .fromLTRB(
-        padding.left,
-        0,
-        padding.right,
-        bottomPadding + padding.bottom,
-      ),
+    return ViewSafeArea.horizontal(
+      bottom: true,
+      minBottom: bottomPadding,
       child: SizedBox(
         height: _kNavigationHeight,
         width: destinations.length * _kIndicatorWidth,
@@ -539,10 +534,7 @@ class _NavigationDestinationLayoutDelegate extends MultiChildLayoutDelegate {
 
     positionChild(
       iconId,
-      Offset(
-        halfWidth(size) - halfWidth(iconSize),
-        iconYPosition,
-      ),
+      Offset(halfWidth(size) - halfWidth(iconSize), iconYPosition),
     );
 
     positionChild(

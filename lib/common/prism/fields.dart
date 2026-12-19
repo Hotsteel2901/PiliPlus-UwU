@@ -18,11 +18,18 @@ p.InputBorder? _border(InputBorder? source) {
 p.InputDecoration? _decoration(InputDecoration? source) {
   if (source == null) return null;
   return p.InputDecoration(
-    hint: source.hint,
+    hint:
+        source.hint ??
+        (source.hintStyle != null && source.hintText != null
+            ? Text(
+                source.hintText!,
+                style: source.hintStyle,
+                maxLines: source.hintMaxLines,
+                overflow: TextOverflow.ellipsis,
+              )
+            : null),
     hintText: source.hintText,
-    hintStyle: source.hintStyle,
     hintMaxLines: source.hintMaxLines,
-    helperText: source.helperText,
     error: source.error,
     errorText: source.errorText,
     errorStyle: source.errorStyle,
@@ -32,17 +39,14 @@ p.InputDecoration? _decoration(InputDecoration? source) {
     counterStyle: source.counterStyle,
     prefix: source.prefix,
     prefixText: source.prefixText,
-    prefixStyle: source.prefixStyle,
     suffix: source.suffix,
     suffixText: source.suffixText,
-    suffixStyle: source.suffixStyle,
     prefixIcon: source.prefixIcon,
     suffixIcon: source.suffixIcon,
     prefixIconConstraints: source.prefixIconConstraints,
     suffixIconConstraints: source.suffixIconConstraints,
     constraints: source.constraints,
     contentPadding: source.contentPadding,
-    isDense: source.isDense,
     isCollapsed: source.isCollapsed,
     filled: source.filled,
     fillColor: source.fillColor,

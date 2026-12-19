@@ -1,7 +1,7 @@
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/http/user.dart';
 import 'package:PiliPlus/http/video.dart';
 import 'package:PiliPlus/models/home/rcmd/result.dart';
@@ -117,9 +117,7 @@ class VideoPopupMenu extends StatelessWidget {
                           return;
                         }
                         if (tp.dislikeReasons == null && tp.feedbacks == null) {
-                          SmartDialog.showToast(
-                            "未能获取dislikeReasons或feedbacks",
-                          );
+                          SmartDialog.showToast("未能获取dislikeReasons或feedbacks");
                           return;
                         }
                         Widget actionButton(Reason? r, Reason? f) {
@@ -136,9 +134,7 @@ class VideoPopupMenu extends StatelessWidget {
                               );
                               SmartDialog.dismiss();
                               if (res.isSuccess) {
-                                SmartDialog.showToast(
-                                  r?.toast ?? f!.toast!,
-                                );
+                                SmartDialog.showToast(r?.toast ?? f!.toast!);
                                 onRemove?.call();
                               } else {
                                 res.toast();
@@ -180,9 +176,7 @@ class VideoPopupMenu extends StatelessWidget {
                                 Center(
                                   child: PiliButton.tonal(
                                     onPressed: () async {
-                                      SmartDialog.showLoading(
-                                        msg: '正在提交',
-                                      );
+                                      SmartDialog.showLoading(msg: '正在提交');
                                       final res =
                                           await VideoHttp.feedDislikeCancel(
                                             id: item.param!,

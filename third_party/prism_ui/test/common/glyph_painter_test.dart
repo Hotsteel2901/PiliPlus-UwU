@@ -42,4 +42,19 @@ void main() {
       isTrue,
     );
   });
+
+  test('a glyph shape caches its path across reads', () {
+    const shapes = <GlyphShape>[
+      GlyphBox(2, 2, 22, 22, 4),
+      GlyphCircle(12, 12, 8),
+      GlyphOval(3, 5, 21, 19),
+      GlyphArc(12, 12, 8, 0, 1.5),
+      GlyphLink(Offset(4, 12), Offset(20, 12), 2),
+      GlyphPath('M 4 12 L 20 12'),
+      GlyphPolyline([GlyphVertex(4, 4), GlyphVertex(20, 20)]),
+    ];
+    for (final shape in shapes) {
+      expect(identical(shape.path, shape.path), isTrue);
+    }
+  });
 }

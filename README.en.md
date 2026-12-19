@@ -15,7 +15,7 @@
 
 <div align="center">
     <p>A third-party Bilibili client built with Flutter</p>
-<p><strong>PiliPlus-UwU · Prism UI</strong> · <a href="docs/prism/STATUS.zh-CN.md">Current previews, build and verification notes (Chinese)</a> · <a href="docs/prism/COVERAGE.zh-CN.md">Route inventory</a><br/>The original screenshots and upstream download links below predate this debug build.</p>
+<p><strong>PiliPlus-UwU · Prism UI</strong> · <a href="docs/prism/STATUS.zh-CN.md">Current previews, build and verification notes (Chinese)</a> · <a href="docs/prism/COVERAGE.zh-CN.md">Route inventory</a><br/>Preview the dock in Settings → Prism UI. The screenshots and download links below are from upstream.</p>
 
 <img src="assets/screenshots/510shots_so.png" width="32%" alt="PiliPlus mobile screenshot" />
 <img src="assets/screenshots/174shots_so.png" width="32%" alt="PiliPlus mobile screenshot" />

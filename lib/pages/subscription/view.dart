@@ -30,7 +30,7 @@ class _SubPageState extends State<SubPage> with GridMixin {
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            ViewSliverSafeArea(
+            ViewSliverSafeArea.all(
               sliver: Obx(
                 () => _buildBody(_subController.loadingState.value),
               ),

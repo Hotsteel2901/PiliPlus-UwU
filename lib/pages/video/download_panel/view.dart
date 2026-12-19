@@ -9,6 +9,7 @@ import 'package:PiliPlus/common/widgets/button/icon_button.dart';
 import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/stat/stat.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/models/common/badge_type.dart';
 import 'package:PiliPlus/models/common/stat_type.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
@@ -134,12 +135,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                       (context as Element).markNeedsBuild();
                     },
                     itemBuilder: (context) => VideoQuality.values
-                        .map(
-                          (e) => PiliMenuItem(
-                            value: e,
-                            child: Text(e.desc),
-                          ),
-                        )
+                        .map((e) => PiliMenuItem(value: e, child: Text(e.desc)))
                         .toList(),
                     child: _buildPopupMenuChild(_quality.desc),
                   ),
@@ -153,12 +149,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                       (context as Element).markNeedsBuild();
                     },
                     itemBuilder: (context) => AudioQuality.values
-                        .map(
-                          (e) => PiliMenuItem(
-                            value: e,
-                            child: Text(e.desc),
-                          ),
-                        )
+                        .map((e) => PiliMenuItem(value: e, child: Text(e.desc)))
                         .toList(),
                     child: _buildPopupMenuChild(_audioQuality.desc),
                   ),
@@ -207,11 +198,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           else if (kDebugMode)
             Padding(
               padding: const .only(left: 6),
-              child: Icon(
-                Icons.wifi,
-                size: 20,
-                color: colorScheme.primary,
-              ),
+              child: Icon(Icons.wifi, size: 20, color: colorScheme.primary),
             ),
         ],
       ),
@@ -397,7 +384,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
     int? cid;
 
     String? cover;
-    bool? cacheWidth;
+    bool? isCacheWidth;
 
     switch (episode) {
       case Part part:
@@ -406,7 +393,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
         title = part.part ?? widget.videoDetail!.title!;
         duration = part.duration;
         pubdate = part.ctime;
-        cacheWidth = part.dimension?.cacheWidth;
+        isCacheWidth = part.dimension?.isCacheWidth;
         break;
       case ugc.EpisodeItem item:
         cid = item.cid;
@@ -419,7 +406,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
             view = stat.view;
             danmaku = stat.danmaku;
           }
-          cacheWidth = arc.dimension?.cacheWidth;
+          isCacheWidth = arc.dimension?.isCacheWidth;
         }
         if (item.attribute == 8) {
           isCharging = true;
@@ -436,7 +423,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
           duration = item.duration == null ? null : item.duration! ~/ 1000;
         }
         pubdate = item.pubTime;
-        cacheWidth = item.dimension?.cacheWidth;
+        isCacheWidth = item.dimension?.isCacheWidth;
         break;
     }
     late final primary = colorScheme.primary;
@@ -475,7 +462,7 @@ class _DownloadPanelState extends State<DownloadPanel> {
                               src: cover,
                               width: 160,
                               height: 100,
-                              cacheWidth: cacheWidth,
+                              isCacheWidth: isCacheWidth ?? true,
                             ),
                             if (duration != null && duration > 0)
                               PBadge(
@@ -590,64 +577,52 @@ class _DownloadPanelState extends State<DownloadPanel> {
   Widget _buildFooter(Color dividerColor) {
     return Ink(
       color: colorScheme.surfaceContainer,
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      child: Row(
-        children: [
-          _buildBottomBtn(
-            text: '缓存全部',
-            onTap: () {
-              showConfirmDialog(
-                context: context,
-                title: const Text('确定缓存全部？'),
-                onConfirm: () {
-                  for (int i = 0; i < widget.episodes.length; i++) {
-                    _onDownload(
-                      indexInSeason: i,
-                      episode: widget.episodes[i],
-                      isDownloadAll: true,
-                    );
-                  }
-                  if (mounted) setState(() {});
-                },
-              );
-            },
-          ),
-          SizedBox(
-            height: 20,
-            child: VerticalDivider(
-              width: 1,
-              color: dividerColor,
+      child: ViewSafeArea.bottom(
+        child: Row(
+          children: [
+            _buildBottomBtn(
+              text: '缓存全部',
+              onTap: () {
+                showConfirmDialog(
+                  context: context,
+                  title: const Text('确定缓存全部？'),
+                  onConfirm: () {
+                    for (int i = 0; i < widget.episodes.length; i++) {
+                      _onDownload(
+                        indexInSeason: i,
+                        episode: widget.episodes[i],
+                        isDownloadAll: true,
+                      );
+                    }
+                    if (mounted) setState(() {});
+                  },
+                );
+              },
             ),
-          ),
-          _buildBottomBtn(
-            text: '查看缓存',
-            onTap: () => Navigator.of(context).push(
-              PiliRoute(page: () => const DownloadPage()),
+            SizedBox(
+              height: 20,
+              child: VerticalDivider(width: 1, color: dividerColor),
             ),
-          ),
-        ],
+            _buildBottomBtn(
+              text: '查看缓存',
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(PiliRoute(page: () => const DownloadPage())),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildBottomBtn({
-    required String text,
-    required VoidCallback onTap,
-  }) {
+  Widget _buildBottomBtn({required String text, required VoidCallback onTap}) {
     return Expanded(
       child: PiliPress(
         onTap: onTap,
         child: SizedBox(
           height: 40,
           width: double.infinity,
-          child: Center(
-            child: Text(
-              text,
-              textAlign: TextAlign.center,
-            ),
-          ),
+          child: Center(child: Text(text, textAlign: TextAlign.center)),
         ),
       ),
     );

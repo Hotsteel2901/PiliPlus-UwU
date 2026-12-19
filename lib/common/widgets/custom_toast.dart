@@ -1,7 +1,7 @@
 import 'package:PiliPlus/common/prism/accessories.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:prism_ui/prism_ui.dart' as prism;
 
 class CustomToast extends StatelessWidget {
   const CustomToast(this.msg, {super.key});
@@ -13,20 +13,17 @@ class CustomToast extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return Container(
-      margin: .only(
-        bottom: MediaQuery.viewPaddingOf(context).bottom + 30,
-      ),
-      padding: const .symmetric(horizontal: 17, vertical: 10),
-      decoration: ShapeDecoration(
-        color: colorScheme.primaryContainer.withValues(alpha: toastOpacity),
-        shape: prism.AppShape.all(20),
-      ),
-      child: Text(
-        msg,
-        style: TextStyle(
-          fontSize: 13,
-          color: colorScheme.onPrimaryContainer,
+    return ViewSafeArea.bottom(
+      minBottom: 30,
+      child: Container(
+        padding: const .symmetric(horizontal: 17, vertical: 10),
+        decoration: BoxDecoration(
+          color: colorScheme.primaryContainer.withValues(alpha: toastOpacity),
+          borderRadius: const .all(.circular(20)),
+        ),
+        child: Text(
+          msg,
+          style: TextStyle(fontSize: 13, color: colorScheme.onPrimaryContainer),
         ),
       ),
     );
@@ -45,9 +42,9 @@ class LoadingWidget extends StatelessWidget {
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
       padding: const .symmetric(horizontal: 30, vertical: 20),
-      decoration: ShapeDecoration(
+      decoration: BoxDecoration(
         color: theme.dialogTheme.backgroundColor,
-        shape: prism.AppShape.all(15),
+        borderRadius: const .all(.circular(15)),
       ),
       child: Column(
         spacing: 20,
@@ -76,8 +73,8 @@ class NotifyWarning extends StatelessWidget {
     final theme = Theme.of(context);
     final onSurfaceVariant = theme.colorScheme.onSurfaceVariant;
     return Container(
-      decoration: ShapeDecoration(
-        shape: prism.AppShape.all(8),
+      decoration: BoxDecoration(
+        borderRadius: const .all(.circular(8)),
         color: theme.dialogTheme.backgroundColor,
       ),
       padding: const .symmetric(horizontal: 20, vertical: 10),
@@ -85,11 +82,7 @@ class NotifyWarning extends StatelessWidget {
         spacing: 5,
         mainAxisSize: .min,
         children: [
-          Icon(
-            Icons.warning_amber_rounded,
-            size: 22,
-            color: onSurfaceVariant,
-          ),
+          Icon(Icons.warning_amber_rounded, size: 22, color: onSurfaceVariant),
           Text(msg, style: TextStyle(color: onSurfaceVariant)),
         ],
       ),

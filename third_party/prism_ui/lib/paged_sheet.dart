@@ -76,11 +76,7 @@ class PagedSheetRoute<T> extends PageRoute<T>
       (lifted: false, moving: false, shown: true, tracking: null);
 
   @override
-  Widget buildPage(
-    BuildContext context,
-    Animation<double> animation,
-    Animation<double> secondaryAnimation,
-  ) {
+  Widget buildCardPage(BuildContext context) {
     final createSheetScroll = SheetScrollScope.of(context);
     if (createSheetScroll != null) {
       _sheetScroll ??= createSheetScroll();
@@ -140,18 +136,6 @@ class PagedSheet extends StatelessWidget {
           : pages,
     );
   }
-}
-
-/// Pushes the page into the sheet [context] is a page of, and opens a sheet
-/// for it anywhere else.
-Future<T?> showInSheet<T>(
-  BuildContext context, {
-  required WidgetBuilder builder,
-}) {
-  if (isSheetPage(context)) {
-    return Navigator.of(context).push(PagedSheetRoute<T>(builder: builder));
-  }
-  return showSheet<T>(context: context, builder: builder);
 }
 
 const nestedPagedSheetProps = SheetProps(backgroundColor: Colors.transparent);

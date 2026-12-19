@@ -885,7 +885,7 @@ class _RenderPopupMorph extends RenderProxyBox {
           context,
           (merged ? platter : shape).shift(offset),
           shape: merged
-              ? LiquidGlassCorners.circular(radius)
+              ? LiquidGlassCorners.circular(radius, rim: rim)
               : LiquidGlassGoo(
                   outline.shift(-shape.topLeft),
                   [
@@ -904,7 +904,6 @@ class _RenderPopupMorph extends RenderProxyBox {
               .expandToInclude(_dropAnchor)
               .inflate(size.longestSide * _overshootPerLongestSide)
               .shift(offset),
-          rim: rim,
         ),
       );
     }
@@ -3121,11 +3120,13 @@ class _RenderPopupMenuCard extends RenderProxyBox {
       _pane.paint(
         context,
         rect.shift(offset),
-        shape: LiquidGlassCorners.circular(radius),
+        shape: LiquidGlassCorners.circular(
+          radius,
+          shadows: _shadows,
+          rim: _rim,
+        ),
         style: glass,
-        shadows: _shadows,
         hold: (Offset.zero & size).shift(offset),
-        rim: _rim,
       );
       _rim?.paintLine(context.canvas, rect.shift(offset), radius);
     }

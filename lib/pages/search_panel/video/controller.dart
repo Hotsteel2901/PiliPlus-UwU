@@ -1,6 +1,7 @@
-import 'dart:math';
 
 import 'package:PiliPlus/common/prism/panels.dart';
+import 'package:PiliPlus/common/widgets/modal_bottom_sheet_layout.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/search/video_search_type.dart';
 import 'package:PiliPlus/models/search/result.dart';
@@ -90,9 +91,7 @@ class SearchVideoController
       context: context,
       useSafeArea: true,
       isScrollControlled: true,
-      constraints: BoxConstraints(
-        maxWidth: min(640, MediaQuery.shortestSideOf(context)),
-      ),
+      constraints: const BoxConstraints(),
       builder: (context) => StatefulBuilder(
         builder: (context, setState) {
           final theme = Theme.of(context);
@@ -156,25 +155,23 @@ class SearchVideoController
             );
           }
 
-          return SingleChildScrollView(
-            padding: EdgeInsets.only(
-              top: 20,
-              left: 16,
-              right: 16,
-              bottom: 100 + MediaQuery.viewPaddingOf(context).bottom,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 10),
-                const Text('发布时间', style: TextStyle(fontSize: 16)),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: VideoPubTimeType.values.map(
-                    (e) {
+          final child = SingleChildScrollView(
+            child: ViewSafeArea.bottom(
+              minTop: 20,
+              minLeft: 16,
+              minRight: 16,
+              minBottom: 100,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 10),
+                  const Text('发布时间', style: TextStyle(fontSize: 16)),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: VideoPubTimeType.values.map((e) {
                       final isCurr = e == pubTimeType;
                       return SearchText(
                         text: e.label,
@@ -220,26 +217,24 @@ class SearchVideoController
                             ? theme.colorScheme.onSecondaryContainer
                             : null,
                       );
-                    },
-                  ).toList(),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  spacing: 8,
-                  children: [
-                    Expanded(child: dateWidget()),
-                    const Text('至', style: TextStyle(fontSize: 13)),
-                    Expanded(child: dateWidget(false)),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                const Text('内容时长', style: TextStyle(fontSize: 16)),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: VideoDurationType.values.map(
-                    (e) {
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    spacing: 8,
+                    children: [
+                      Expanded(child: dateWidget()),
+                      const Text('至', style: TextStyle(fontSize: 13)),
+                      Expanded(child: dateWidget(false)),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('内容时长', style: TextStyle(fontSize: 16)),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: VideoDurationType.values.map((e) {
                       final isCurr = e == videoDurationType;
                       return SearchText(
                         text: e.label,
@@ -254,17 +249,15 @@ class SearchVideoController
                             ? theme.colorScheme.onSecondaryContainer
                             : null,
                       );
-                    },
-                  ).toList(),
-                ),
-                const SizedBox(height: 20),
-                const Text('内容分区', style: TextStyle(fontSize: 16)),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: VideoZoneType.values.map(
-                    (e) {
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text('内容分区', style: TextStyle(fontSize: 16)),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: VideoZoneType.values.map((e) {
                       final isCurr = e == videoZoneType;
                       return SearchText(
                         text: e.label,
@@ -279,12 +272,13 @@ class SearchVideoController
                             ? theme.colorScheme.onSecondaryContainer
                             : null,
                       );
-                    },
-                  ).toList(),
-                ),
-              ],
+                    }).toList(),
+                  ),
+                ],
+              ),
             ),
           );
+          return ModalBottomSheetLayout.width(child: child);
         },
       ),
     );

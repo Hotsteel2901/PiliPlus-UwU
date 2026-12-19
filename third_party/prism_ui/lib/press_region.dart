@@ -1,3 +1,4 @@
+// Modified for PiliPlus-UwU, 2026-12-19: honor per-control feedback preferences.
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/context.dart';
 
@@ -8,24 +9,28 @@ class PressRegion extends StatefulWidget {
   const PressRegion({
     super.key,
     this.onTap,
+    this.enableFeedback = true,
     this.onHover,
-    this.onPressedChanged,
     this.onFocusChange,
+    this.onPressChange,
     this.shape,
     this.fill,
     this.overlay,
     this.hoverColor,
     this.canRequestFocus = true,
     this.excludeFromSemantics = false,
-    this.enableFeedback = true,
     this.mouseCursor,
     required this.child,
   });
 
   final VoidCallback? onTap;
+  final bool enableFeedback;
   final ValueChanged<bool>? onHover;
-  final ValueChanged<bool>? onPressedChanged;
   final ValueChanged<bool>? onFocusChange;
+
+  /// Hears whether a press is down, as long as [overlay] would show it. A
+  /// region removed while pressed reports the release as the tree unmounts it.
+  final ValueChanged<bool>? onPressChange;
   final ShapeBorder? shape;
   final Color? fill;
   final WidgetStateProperty<Color?>? overlay;
@@ -34,7 +39,6 @@ class PressRegion extends StatefulWidget {
   final Color? hoverColor;
   final bool canRequestFocus;
   final bool excludeFromSemantics;
-  final bool enableFeedback;
 
   /// Defaults to a click cursor while [onTap] is set.
   final MouseCursor? mouseCursor;
@@ -95,22 +99,21 @@ class _PressRegionState extends State<PressRegion> {
   bool get _enabled => widget.onTap != null;
 
   void _activate() {
-    if (widget.enableFeedback) {
-      Feedback.forTap(context);
-    }
+    if (widget.enableFeedback) Feedback.forTap(context);
     widget.onTap?.call();
   }
 
   void _setState(WidgetState state, bool on) {
     final changed = on ? _states.add(state) : _states.remove(state);
-    if (changed && widget.overlay != null) {
+    if (!changed) {
+      return;
+    }
+    if (state == WidgetState.pressed) {
+      widget.onPressChange?.call(on);
+    }
+    if (widget.overlay != null) {
       setState(() {});
     }
-  }
-
-  void _setPressed(bool pressed) {
-    _setState(WidgetState.pressed, pressed);
-    widget.onPressedChanged?.call(pressed);
   }
 
   Color? _overlayColor(BuildContext context) {
@@ -178,9 +181,13 @@ class _PressRegionState extends State<PressRegion> {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         excludeFromSemantics: true,
-        onTapDown: _enabled ? (_) => _setPressed(true) : null,
-        onTapUp: _enabled ? (_) => _setPressed(false) : null,
-        onTapCancel: _enabled ? () => _setPressed(false) : null,
+        onTapDown: _enabled
+            ? (_) => _setState(WidgetState.pressed, true)
+            : null,
+        onTapUp: _enabled ? (_) => _setState(WidgetState.pressed, false) : null,
+        onTapCancel: _enabled
+            ? () => _setState(WidgetState.pressed, false)
+            : null,
         onTap: _enabled ? _activate : null,
         child: _painted(context),
       ),

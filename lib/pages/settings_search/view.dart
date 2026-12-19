@@ -11,6 +11,7 @@ import 'package:PiliPlus/pages/setting/models/dyn_settings.dart';
 import 'package:PiliPlus/pages/setting/models/extra_settings.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/models/play_settings.dart';
+import 'package:PiliPlus/pages/setting/models/prism_settings.dart';
 import 'package:PiliPlus/pages/setting/models/privacy_settings.dart';
 import 'package:PiliPlus/pages/setting/models/recommend_settings.dart';
 import 'package:PiliPlus/pages/setting/models/reply_settings.dart';
@@ -42,6 +43,7 @@ class _SettingsSearchPageState
     ...recommendSettings,
     ...videoSettings,
     ...playSettings,
+    ...prismSettings,
     ...styleSettings,
   ];
 
@@ -101,7 +103,7 @@ class _SettingsSearchPageState
       body: ViewInsetsSafeArea(
         child: CustomScrollView(
           slivers: [
-            ViewSliverSafeArea(
+            ViewSliverSafeArea.all(
               sliver: Obx(
                 () => _list.isEmpty
                     ? const HttpError()

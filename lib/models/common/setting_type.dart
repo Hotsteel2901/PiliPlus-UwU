@@ -3,6 +3,7 @@ import 'package:PiliPlus/pages/setting/models/dyn_settings.dart';
 import 'package:PiliPlus/pages/setting/models/extra_settings.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
 import 'package:PiliPlus/pages/setting/models/play_settings.dart';
+import 'package:PiliPlus/pages/setting/models/prism_settings.dart';
 import 'package:PiliPlus/pages/setting/models/privacy_settings.dart';
 import 'package:PiliPlus/pages/setting/models/recommend_settings.dart';
 import 'package:PiliPlus/pages/setting/models/reply_settings.dart';
@@ -17,6 +18,7 @@ enum SettingType {
   dmSetting('弹幕设置'),
   replySetting('评论设置'),
   dynSetting('动态设置'),
+  prismSetting('Prism UI'),
   styleSetting('外观设置'),
   extraSetting('其它设置'),
   webdavSetting('WebDAV 设置'),
@@ -34,6 +36,7 @@ enum SettingType {
     .dmSetting => dmSettings,
     .dynSetting => dynSettings,
     .replySetting => replySettings,
+    .prismSetting => prismSettings,
     .styleSetting => styleSettings,
     .extraSetting => extraSettings,
     .webdavSetting || .about => throw UnimplementedError(),

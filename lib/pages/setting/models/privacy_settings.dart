@@ -1,7 +1,7 @@
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/fields.dart';
 import 'package:PiliPlus/common/prism/panels.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
+import 'package:PiliPlus/common/widgets/icon/custom_icons.dart';
 import 'package:PiliPlus/common/widgets/stateful_builder.dart';
 import 'package:PiliPlus/models/common/account_type.dart';
 import 'package:PiliPlus/pages/setting/models/model.dart';
@@ -32,15 +32,10 @@ List<SettingsModel> get privacySettings => [
         builder: (context) => PiliAlert(
           title: const Text('账号模式详情'),
           content: SelectionArea(
-            child: SingleChildScrollView(
-              child: _getAccountDetail(context),
-            ),
+            child: SingleChildScrollView(child: _getAccountDetail(context)),
           ),
           actions: [
-            PiliButton.text(
-              onPressed: Get.back,
-              child: const Text('确认'),
-            ),
+            PiliButton.text(onPressed: Get.back, child: const Text('确认')),
           ],
         ),
       );
@@ -77,10 +72,7 @@ void _showBuvidDialog(BuildContext context, VoidCallback setState) {
     ),
   ];
   final controllers = [
-    (
-      AnonymousAccount(),
-      TextEditingController(text: AnonymousAccount().buvid),
-    ),
+    (AnonymousAccount(), TextEditingController(text: AnonymousAccount().buvid)),
     ...Accounts.account.values.map(
       (i) => (i, TextEditingController(text: i.buvid)),
     ),

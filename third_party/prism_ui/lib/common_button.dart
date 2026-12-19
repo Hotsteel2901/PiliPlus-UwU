@@ -6,6 +6,7 @@ import 'package:prism_ui/card.dart';
 import 'package:prism_ui/card_surface.dart';
 import 'package:prism_ui/press_surface.dart';
 import 'package:prism_ui/shape.dart';
+import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/theme_data.dart';
 import 'package:prism_ui/tooltip.dart';
 import 'package:prism_ui/typography.dart';
@@ -17,6 +18,18 @@ typedef ButtonLayerBuilder =
       Set<WidgetState> states,
       Widget? child,
     );
+
+/// The layer behind a button's padded content, with the fill it paints.
+@immutable
+class ButtonBackground {
+  const ButtonBackground(this.builder, {this.fill});
+
+  final ButtonLayerBuilder builder;
+
+  /// What [builder] fills the button with, resolving to null for clear glass.
+  /// Unset, the fill is [ButtonStyle.backgroundColor].
+  final WidgetStateProperty<Color?>? fill;
+}
 
 /// How a button looks: each property comes from the button's own style, then
 /// [ButtonTheme], then the defaults, as on a Material button.
@@ -34,9 +47,8 @@ class ButtonStyle {
     this.fixedSize,
     this.maximumSize,
     this.iconSize,
-    this.visualDensity,
     this.tapTargetSize,
-    this.backgroundBuilder,
+    this.backgroundLayer,
     this.pressLook,
     this.ringStandsOff,
   });
@@ -54,9 +66,8 @@ class ButtonStyle {
     Size? fixedSize,
     Size? maximumSize,
     double? iconSize,
-    VisualDensity? visualDensity,
     TapTargetSize? tapTargetSize,
-    ButtonLayerBuilder? backgroundBuilder,
+    ButtonBackground? backgroundLayer,
     PressLook? pressLook,
     bool? ringStandsOff,
   }) => ButtonStyle(
@@ -69,9 +80,8 @@ class ButtonStyle {
     fixedSize: fixedSize,
     maximumSize: maximumSize,
     iconSize: iconSize,
-    visualDensity: visualDensity,
     tapTargetSize: tapTargetSize,
-    backgroundBuilder: backgroundBuilder,
+    backgroundLayer: backgroundLayer,
     pressLook: pressLook,
     ringStandsOff: ringStandsOff,
   );
@@ -104,9 +114,8 @@ class ButtonStyle {
   final Size? fixedSize;
   final Size? maximumSize;
   final double? iconSize;
-  final VisualDensity? visualDensity;
   final TapTargetSize? tapTargetSize;
-  final ButtonLayerBuilder? backgroundBuilder;
+  final ButtonBackground? backgroundLayer;
   final PressLook? pressLook;
   final bool? ringStandsOff;
 
@@ -127,9 +136,8 @@ class ButtonStyle {
       fixedSize: fixedSize ?? other.fixedSize,
       maximumSize: maximumSize ?? other.maximumSize,
       iconSize: iconSize ?? other.iconSize,
-      visualDensity: visualDensity ?? other.visualDensity,
       tapTargetSize: tapTargetSize ?? other.tapTargetSize,
-      backgroundBuilder: backgroundBuilder ?? other.backgroundBuilder,
+      backgroundLayer: backgroundLayer ?? other.backgroundLayer,
       pressLook: pressLook ?? other.pressLook,
       ringStandsOff: ringStandsOff ?? other.ringStandsOff,
     );
@@ -293,7 +301,6 @@ class IconButton extends StatelessWidget {
       minimumSize: const Size.square(minimumSize),
       maximumSize: Size.infinite,
       iconSize: 24,
-      visualDensity: VisualDensity.standard,
       tapTargetSize: theme.tapTargetSize,
       pressLook: PressLook.tint,
       ringStandsOff: false,
@@ -372,7 +379,6 @@ abstract class _LabelButton extends StatelessWidget {
       minimumSize: const Size(64, 40),
       maximumSize: Size.infinite,
       iconSize: 18,
-      visualDensity: theme.visualDensity,
       tapTargetSize: theme.tapTargetSize,
       pressLook: PressLook.tint,
       ringStandsOff: colors.ringStandsOff,
@@ -646,16 +652,14 @@ class _StyledButtonState extends State<_StyledButton> {
     return overlay != null && overlay.a > 0;
   }
 
-  BoxConstraints _constraintsOf(VisualDensity density) {
+  BoxConstraints _constraintsOf() {
     final minimum = _resolve((style) => style?.minimumSize)!;
     final maximum = _resolve((style) => style?.maximumSize)!;
-    var constraints = density.effectiveConstraints(
-      BoxConstraints(
-        minWidth: minimum.width,
-        minHeight: minimum.height,
-        maxWidth: maximum.width,
-        maxHeight: maximum.height,
-      ),
+    var constraints = BoxConstraints(
+      minWidth: minimum.width,
+      minHeight: minimum.height,
+      maxWidth: maximum.width,
+      maxHeight: maximum.height,
     );
     if (_resolve((style) => style?.fixedSize) case final fixed?) {
       final size = constraints.constrain(fixed);
@@ -677,35 +681,33 @@ class _StyledButtonState extends State<_StyledButton> {
 
   @override
   Widget build(BuildContext context) {
-    final density = _resolve((style) => style?.visualDensity)!;
-    final adjustment = density.baseSizeAdjustment;
-    // A density may shorten a button but never narrow its padding.
-    final dx = math.max(0.0, adjustment.dx);
-    final padding = _resolve((style) => style?.padding)!
-        .add(EdgeInsets.fromLTRB(dx, adjustment.dy, dx, adjustment.dy))
-        .clamp(EdgeInsets.zero, EdgeInsetsGeometry.infinity)
-        .resolve(Directionality.of(context));
+    final padding = _resolve(
+      (style) => style?.padding,
+    )!.resolve(Directionality.of(context));
     final tapTarget = switch (_resolve((style) => style?.tapTargetSize)!) {
-      TapTargetSize.padded => Size(
-        kMinInteractiveDimension + adjustment.dx,
-        kMinInteractiveDimension + adjustment.dy,
-      ),
+      TapTargetSize.padded => const Size.square(kMinInteractiveDimension),
       TapTargetSize.shrinkWrap => Size.zero,
     };
     final background = _resolveFor((style) => style?.backgroundColor);
+    final layer = _resolve((style) => style?.backgroundLayer);
+    final colorScheme = Theme.of(context).colorScheme;
+    // Not [fill], which an overlay shifts off primary.
+    final filled = switch (layer?.fill) {
+      final painted? => painted.resolve(_states.value),
+      null => background,
+    };
     final overlay = _resolveFor((style) => style?.overlayColor);
     final fill = overlay == null || overlay.a == 0
         ? background ?? Colors.transparent
         : Color.alphaBlend(overlay, background ?? Colors.transparent);
-    final backgroundBuilder = _resolve((style) => style?.backgroundBuilder);
     // Laid out inside the surface as a Material button lays it out inside its
     // ink, so a background and the tooltip's hover span the button.
     Widget content = Padding(
       padding: padding,
       child: Align(widthFactor: 1, heightFactor: 1, child: widget.child),
     );
-    if (backgroundBuilder != null) {
-      content = backgroundBuilder(context, _states.value, content);
+    if (layer != null) {
+      content = layer.builder(context, _states.value, content);
     }
     if (widget.tooltip case final tooltip?) {
       content = Tooltip(message: tooltip, child: content);
@@ -715,11 +717,12 @@ class _StyledButtonState extends State<_StyledButton> {
       shape: _resolve((style) => style?.shape)!,
       look: _resolve((style) => style?.pressLook)!,
       side: _resolveFor((style) => style?.side) ?? BorderSide.none,
+      ringColor: focusRingSide(colorScheme, fill: filled).color,
       ringStandsOff: _resolve((style) => style?.ringStandsOff)!,
       foreground: _resolveFor((style) => style?.foregroundColor),
       iconSize: _resolve((style) => style?.iconSize),
       textStyle: _resolve((style) => style?.textStyle),
-      minimum: _constraintsOf(density),
+      minimum: _constraintsOf(),
       tapTarget: tapTarget,
       onPressed: widget.onPressed,
       selected: widget.selected,
@@ -727,7 +730,7 @@ class _StyledButtonState extends State<_StyledButton> {
       reportsHover: true,
       showsHover: !_stylesHover,
       childFills: true,
-      clipsChild: backgroundBuilder != null,
+      clipsChild: layer != null,
       child: content,
     );
   }

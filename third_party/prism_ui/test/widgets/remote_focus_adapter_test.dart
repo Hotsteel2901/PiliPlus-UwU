@@ -322,6 +322,29 @@ void main() {
     expect(controller.offset, 0);
   });
 
+  testWidgets('space counts as a key on a control but types in a field', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_buildApp(enabled: false, home: _buildForm()));
+    await tester.tap(find.byKey(const ValueKey('name')));
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(_hasFocus(tester, const ValueKey('name')), isTrue);
+    expect(FocusMovedByKey.instance.value, isFalse);
+
+    final submit = find.descendant(
+      of: find.byKey(const ValueKey('submit')),
+      matching: find.byType(Text),
+    );
+    Focus.of(tester.element(submit)).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+    expect(FocusMovedByKey.instance.value, isTrue);
+  });
+
   testWidgets('arrows stay in the field when disabled', (tester) async {
     await tester.pumpWidget(_buildApp(enabled: false, home: _buildForm()));
     await tester.tap(find.byKey(const ValueKey('url')));

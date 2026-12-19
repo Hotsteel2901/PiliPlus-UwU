@@ -9,43 +9,12 @@ import 'package:prism_ui/inherited.dart';
 import 'package:prism_ui/shape.dart';
 import 'package:prism_ui/surface.dart';
 
-import 'card.dart';
 import 'card_surface.dart';
 import 'common_button.dart';
 import 'goo.dart';
 import 'liquid_glass.dart';
-import 'list_row.dart';
 import 'navigation_dock.dart';
 import 'package:prism_ui/theme_data.dart';
-
-class MoreActionButton extends StatelessWidget {
-  final VoidCallback? onPressed;
-  final String label;
-  final Widget? trailing;
-
-  const MoreActionButton({
-    super.key,
-    this.onPressed,
-    required this.label,
-    this.trailing,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Card(
-        radius: AppCorner.xl,
-        onPressed: onPressed,
-        child: ListRow(
-          title: Text(label),
-          trailing:
-              trailing ?? const GlyphIcon(Glyphs.chevronForward, size: 18),
-        ),
-      ),
-    );
-  }
-}
 
 enum TonalButtonSize {
   bar(button: 44, icon: 24),
@@ -410,6 +379,8 @@ class TonalButtonTheme extends StatelessWidget {
     required this.child,
   });
 
+  static const filledHorizontalPadding = 14.0;
+
   final bool grouped;
   final bool glass;
   final TonalButtonSize size;
@@ -430,23 +401,21 @@ class TonalButtonTheme extends StatelessWidget {
         : context.raisedSurfaceLevel.colorOf(colorScheme);
     final foreground = colorScheme.onSurface;
     final disabledForeground = foreground.withValues(alpha: 0.38);
-    ButtonLayerBuilder? paneOf(bool Function(Set<WidgetState> states) tinted) {
+    ButtonBackground? paneOf(bool Function(Set<WidgetState> states) tinted) {
       if (!paned) {
         return null;
       }
-      final regularGlass = LiquidGlassStyle.regular(colorScheme);
-      final tintedGlass = LiquidGlassStyle.tinted(
-        colorScheme,
-        colorScheme.primary,
-      );
       return LiquidGlass.buttonBackground(
-        (states) => tinted(states) ? tintedGlass : regularGlass,
+        colorScheme,
+        (states) => tinted(states) ? colorScheme.primary : null,
       );
     }
 
-    ButtonLayerBuilder feedback(ButtonLayerBuilder? pane) {
-      return (context, states, child) {
-        final content = pane == null ? child! : pane(context, states, child);
+    ButtonBackground feedback(ButtonBackground? pane) {
+      return ButtonBackground((context, states, child) {
+        final content = pane == null
+            ? child!
+            : pane.builder(context, states, child);
         final mark = _HoverMarkScope.maybeOf(context);
         return mark == null
             ? ElasticHover(child: content)
@@ -455,11 +424,11 @@ class TonalButtonTheme extends StatelessWidget {
                 enabled: !states.contains(WidgetState.disabled),
                 child: content,
               );
-      };
+      }, fill: pane?.fill);
     }
 
     final iconPane = goo
-        ? GooSurface.buttonBackground
+        ? const ButtonBackground(GooSurface.buttonBackground)
         : paneOf((states) => states.contains(WidgetState.selected));
     final filledPane = paneOf(
       (states) => !states.contains(WidgetState.disabled),
@@ -480,9 +449,8 @@ class TonalButtonTheme extends StatelessWidget {
           minimumSize: Size.square(size.button),
           padding: EdgeInsets.zero,
           iconSize: size.icon,
-          visualDensity: VisualDensity.standard,
           tapTargetSize: TapTargetSize.shrinkWrap,
-          backgroundBuilder: feedback(iconPane),
+          backgroundLayer: feedback(iconPane),
           pressLook: PressLook.none,
           ringStandsOff: paned,
         ),
@@ -496,10 +464,11 @@ class TonalButtonTheme extends StatelessWidget {
               : null,
           disabledForegroundColor: grouped ? disabledForeground : null,
           minimumSize: Size.square(size.button),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          visualDensity: VisualDensity.standard,
+          padding: const EdgeInsets.symmetric(
+            horizontal: filledHorizontalPadding,
+          ),
           tapTargetSize: TapTargetSize.shrinkWrap,
-          backgroundBuilder: feedback(filledPane),
+          backgroundLayer: feedback(filledPane),
           pressLook: PressLook.none,
           ringStandsOff: !grouped,
         ),

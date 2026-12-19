@@ -38,7 +38,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
     return fabAnimWrapper(
       child: SimpleScaffold(
         appBar: const PiliAppBar(title: Text('比赛详情')),
-        body: ViewSafeArea(
+        body: ViewSafeArea.horizontal(
           child: refreshIndicator(
             onRefresh: controller.onRefresh,
             child: CustomScrollView(
@@ -51,10 +51,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
             ),
           ),
         ).constraintWidth(),
-        fab: SlideTransition(
-          position: fabAnimation,
-          child: fabButton,
-        ),
+        fab: SlideTransition(position: fabAnimation, child: fabButton),
       ),
     );
   }
@@ -87,7 +84,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
             ),
           ),
         ),
-        body: ViewSafeArea(
+        body: ViewSafeArea.horizontal(
           child: VideoReplyReplyPanel(
             enableSlide: false,
             id: id,

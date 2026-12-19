@@ -1,7 +1,5 @@
-// Modified for PiliPlus-UwU, 2026-12-12: import ScrollCacheExtent explicitly on Flutter 3.47.
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/widgets.dart';
 import 'package:prism_ui/list.dart';
 import 'package:prism_ui/sliver_list/super_sliver_list.dart';
@@ -123,7 +121,6 @@ class PrismListView extends BoxScrollView {
     super.shrinkWrap,
     super.padding,
     super.scrollCacheExtent,
-    super.keyboardDismissBehavior,
     super.clipBehavior,
     required this.itemCount,
     required this.itemBuilder,

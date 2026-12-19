@@ -12,6 +12,7 @@ import 'package:flutter/rendering.dart'
         RenderBoxContainerDefaultsMixin,
         BoxHitTestResult;
 import 'package:material_ui/material_ui.dart';
+import 'package:piliplus_share/resize_image/image.dart';
 
 class SliverHotKeyword extends StatelessWidget {
   final List<SearchTrendingItemModel> hotSearchList;
@@ -28,9 +29,6 @@ class SliverHotKeyword extends StatelessWidget {
       fontSize: 14,
       color: ColorScheme.of(context).outline,
     );
-
-    late final cacheHeight = (MediaQuery.devicePixelRatioOf(context) * 15.0)
-        .round();
 
     return SliverToBoxAdapter(
       child: _HotKeywordGrid(
@@ -67,19 +65,17 @@ class SliverHotKeyword extends StatelessWidget {
                               padding: const .only(left: 4),
                               child: CachedNetworkImage(
                                 height: 15,
-                                memCacheHeight: cacheHeight,
+                                isCacheWidth: false,
                                 imageUrl: ImageUtils.thumbnailUrl(i.icon!),
-                                placeholder: (_, _) => const SizedBox.shrink(),
                               ),
                             )
                           else if (i.showLiveIcon == true)
                             Padding(
                               padding: const .only(left: 4),
-                              child: Image.asset(
+                              child: ResizedImage.asset(
                                 Assets.livingRect,
                                 width: 48,
                                 height: 15,
-                                cacheHeight: cacheHeight,
                               ),
                             )
                           else if (i.recommendReason?.isNotEmpty == true)

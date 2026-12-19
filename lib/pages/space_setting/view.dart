@@ -1,9 +1,8 @@
-import 'dart:math';
-
 import 'package:PiliPlus/common/prism/controls.dart';
 import 'package:PiliPlus/common/prism/surfaces.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models_new/space_setting/privacy.dart';
 import 'package:PiliPlus/pages/space_setting/controller.dart';
@@ -43,10 +42,8 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
             ? scrollErrorWidget(onReload: _controller.onReload)
             : Builder(
                 builder: (context) {
-                  final padding = MediaQuery.viewPaddingOf(context);
                   final divider = PiliDivider(
                     height: 1,
-                    indent: max(16, padding.left),
                     color: theme.colorScheme.outline.withValues(alpha: 0.1),
                   );
                   final dividerL = SliverToBoxAdapter(
@@ -83,9 +80,7 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
                         separatorBuilder: (context, index) => divider,
                       ),
                       dividerL,
-                      SliverToBoxAdapter(
-                        child: SizedBox(height: padding.bottom + 100),
-                      ),
+                      const ViewSliverSafeArea.bottom(),
                     ],
                   );
                 },
@@ -117,17 +112,11 @@ class _SpaceSettingPageState extends State<SpaceSettingPage> {
         return PiliListTile(
           dense: true,
           onTap: onChanged,
-          title: Text(
-            item.name,
-            style: const TextStyle(fontSize: 14),
-          ),
+          title: Text(item.name, style: const TextStyle(fontSize: 14)),
           trailing: Transform.scale(
             alignment: Alignment.centerRight,
             scale: 0.8,
-            child: PiliSwitch(
-              value: item.boolVal,
-              onChanged: onChanged,
-            ),
+            child: PiliSwitch(value: item.boolVal, onChanged: onChanged),
           ),
         );
       },

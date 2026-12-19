@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:prism_ui/icons/icons.dart';
 import 'package:prism_ui/prism_ui.dart';
 
 import '../helpers/host_scaffold.dart';
@@ -243,4 +244,248 @@ void main() {
       findsNothing,
     );
   });
+
+  group('a leading glyph', () {
+    Future<void> pumpGlyphRow(
+      WidgetTester tester, {
+      Widget leading = const GlyphIcon(Glyphs.check, key: Key('glyph')),
+      GlyphTone Function(Glyph glyph)? toneOf,
+      double? iconSize,
+      bool useItemIcon = false,
+    }) async {
+      tester.view.physicalSize = const Size(420, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const SizedBox.shrink());
+      Widget row = SizedBox(
+        width: 420,
+        child: ListRow(
+          padding: EdgeInsets.zero,
+          leading: leading,
+          useItemIcon: useItemIcon,
+          title: const Text('title', key: Key('title')),
+        ),
+      );
+      if (iconSize != null) {
+        row = IconTheme(
+          data: IconThemeData(size: iconSize, color: const Color(0xFF000000)),
+          child: row,
+        );
+      }
+      await tester.pumpWidget(
+        TestApp(
+          child: HostScaffold(
+            body: ListLeadingStyle(toneOf: toneOf, child: row),
+          ),
+        ),
+      );
+    }
+
+    for (final size in [20.0, 24.0, 28.0]) {
+      testWidgets('draws its ink on the inset and sets the title a gap past '
+          'its ink at $size', (tester) async {
+        await pumpGlyphRow(tester, iconSize: size);
+        final box = tester.getRect(find.byKey(const Key('glyph')));
+        final bare = listLeadingGlyphInkInset * size / Glyph.size;
+        expect(box.left, -bare);
+        expect(box.size, Size.square(size));
+        expect(
+          tester.getTopLeft(find.byKey(const Key('title'))).dx -
+              (box.right - bare),
+          closeTo(_titleGap, 0.001),
+        );
+      });
+    }
+
+    testWidgets('only a plain item glyph takes the line size and gap', (
+      tester,
+    ) async {
+      const plain = GlyphIcon(Glyphs.check, key: Key('glyph'));
+      for (final custom in const [
+        GlyphIcon(Glyphs.check, size: 22),
+        GlyphIcon(Glyphs.check, fill: 1),
+        GlyphIcon(Glyphs.check, color: Color(0xFF000000)),
+        SizedBox.square(dimension: 24),
+      ]) {
+        await pumpGlyphRow(tester, leading: custom, useItemIcon: true);
+        final context = tester.element(find.byWidget(custom));
+        final gap =
+            tester.getTopLeft(find.text('title')).dx -
+            tester.getTopRight(find.byWidget(custom)).dx +
+            listLeadingFitOf(custom, context).ink;
+        expect(gap, 16);
+      }
+      await pumpGlyphRow(tester, leading: plain, useItemIcon: true);
+      final box = tester.getRect(find.byKey(plain.key!));
+      expect(box.size, const Size.square(22));
+      expect(
+        tester.getTopLeft(find.text('title')).dx - box.right + 2.25 * 22 / 24,
+        14,
+      );
+    });
+
+    testWidgets('stays a line icon without a style', (tester) async {
+      await pumpGlyphRow(tester);
+      expect(find.byType(GlyphBadge), findsNothing);
+      expect(find.byKey(const Key('glyph')), findsOneWidget);
+    });
+
+    testWidgets('becomes a badge in the tone its style gives it, and the '
+        'title sits a badge gap past the plate', (tester) async {
+      await pumpGlyphRow(tester, toneOf: (_) => GlyphTone.data);
+      final badge = find.byType(GlyphBadge);
+      expect(badge, findsOneWidget);
+      expect(tester.getSize(badge), const Size.square(listBadgeSize));
+      expect(tester.getTopLeft(badge).dx, 0);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('title'))).dx,
+        listBadgeSize + listBadgeTitleGap,
+      );
+      final scheme = tester.element(badge).colorScheme;
+      final decoration =
+          tester
+                  .widget<DecoratedBox>(
+                    find.descendant(
+                      of: badge,
+                      matching: find.byType(DecoratedBox),
+                    ),
+                  )
+                  .decoration
+              as ShapeDecoration;
+      expect(decoration.color, scheme.glyphFills.of(GlyphTone.data).$1);
+    });
+
+    testWidgets('takes its plate and glyph colors from the theme by tone', (
+      tester,
+    ) async {
+      for (final tone in GlyphTone.values) {
+        await pumpGlyphRow(tester, toneOf: (_) => tone);
+        final badge = find.byType(GlyphBadge);
+        final scheme = tester.element(badge).colorScheme;
+        final (plate, glyph) = scheme.glyphFills.of(tone);
+        final decoration =
+            tester
+                    .widget<DecoratedBox>(
+                      find.descendant(
+                        of: badge,
+                        matching: find.byType(DecoratedBox),
+                      ),
+                    )
+                    .decoration
+                as ShapeDecoration;
+        expect(decoration.color, plate, reason: '$tone plate');
+        expect(
+          tester
+              .widget<GlyphIcon>(
+                find.descendant(of: badge, matching: find.byType(GlyphIcon)),
+              )
+              .color,
+          glyph,
+          reason: '$tone glyph',
+        );
+      }
+    });
+
+    testWidgets('keeps a colored glyph and a non-glyph leading as they '
+        'are under a style', (tester) async {
+      await pumpGlyphRow(
+        tester,
+        leading: const GlyphIcon(
+          Glyphs.check,
+          key: Key('glyph'),
+          color: Color(0xFFFF0000),
+        ),
+        toneOf: (_) => GlyphTone.connection,
+      );
+      expect(find.byType(GlyphBadge), findsNothing);
+      await pumpGlyphRow(
+        tester,
+        leading: const SizedBox.square(dimension: 8),
+        toneOf: (_) => GlyphTone.connection,
+      );
+      expect(find.byType(GlyphBadge), findsNothing);
+    });
+  });
+
+  group('a leading that declares its space', () {
+    Future<void> pumpLeading(WidgetTester tester, Widget leading) async {
+      tester.view.physicalSize = const Size(420, 600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpWidget(
+        TestApp(
+          child: HostScaffold(
+            body: SizedBox(
+              width: 420,
+              child: ListRow(
+                padding: EdgeInsets.zero,
+                leading: leading,
+                title: const Text('title', key: Key('title')),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    testWidgets('sets the title its own gap past its visible edge, whatever '
+        'it is', (tester) async {
+      await pumpLeading(
+        tester,
+        const _Declared(width: 30, fit: ListLeadingFit.ink(3)),
+      );
+      expect(tester.getTopLeft(find.byKey(const Key('declared'))).dx, -3);
+      expect(
+        tester.getTopLeft(find.byKey(const Key('title'))).dx,
+        30 - 6 + listLeadingTitleGap,
+      );
+      await pumpLeading(
+        tester,
+        const _Declared(width: 30, fit: ListLeadingFit.badge()),
+      );
+      expect(
+        tester.getTopLeft(find.byKey(const Key('title'))).dx,
+        30 + listBadgeTitleGap,
+      );
+    });
+
+    for (final width in [8.0, 16.0, 24.0, 40.0, 48.0]) {
+      testWidgets('a leading that declares nothing stands $width wide and '
+          'sets the title a default gap past its edge', (tester) async {
+        await pumpLeading(tester, SizedBox.square(dimension: width));
+        expect(
+          tester.getTopLeft(find.byKey(const Key('title'))).dx,
+          width + listLeadingTitleGap,
+        );
+      });
+    }
+
+    testWidgets('a selection mark, shown or not, stands its title a default '
+        'gap past what it shows', (tester) async {
+      for (final visible in [true, false]) {
+        await pumpLeading(tester, SelectionCheck(visible: visible));
+        const bare =
+            listLeadingGlyphInkInset * SelectionCheck.size / Glyph.size;
+        expect(
+          tester.getTopLeft(find.byKey(const Key('title'))).dx,
+          SelectionCheck.size - 2 * bare + listLeadingTitleGap,
+        );
+      }
+    });
+  });
+}
+
+class _Declared extends StatelessWidget implements ListLeadingSpace {
+  const _Declared({required this.width, required this.fit});
+
+  final double width;
+  final ListLeadingFit fit;
+
+  @override
+  ListLeadingFit leadingFitIn(BuildContext context) => fit;
+
+  @override
+  Widget build(BuildContext context) =>
+      SizedBox(key: const Key('declared'), width: width, height: 20);
 }

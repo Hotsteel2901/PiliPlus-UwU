@@ -21,6 +21,13 @@ class PiliRoute<T> extends GetPageRoute<T> with prism.CardRouteMixin<T> {
     this.liveFlight,
   });
 
+  @override
+  Widget buildCardPage(BuildContext context) => Semantics(
+    scopesRoute: true,
+    explicitChildNodes: true,
+    child: buildContent(context),
+  );
+
   final VideoFlight? liveFlight;
   late final VideoFlight? flight = switch (settings.arguments) {
     {VideoFlight.argument: final VideoFlight source} => source,

@@ -6,6 +6,7 @@ import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
 import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
+import 'package:PiliPlus/common/widgets/view_safe_area.dart';
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/image_type.dart';
 import 'package:PiliPlus/models_new/video/video_note_list/list.dart';
@@ -16,6 +17,7 @@ import 'package:PiliPlus/pages/webview/view.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/bili_utils.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -119,27 +121,19 @@ class _NoteListPageState extends State<NoteListPage>
         slivers: [
           SliverPadding(
             padding: const .only(bottom: 100),
-            sliver: Obx(
-              () => _buildBody(_controller.loadingState.value),
-            ),
+            sliver: Obx(() => _buildBody(_controller.loadingState.value)),
           ),
         ],
       ),
     );
-    if (!Accounts.main.isLogin) {
+    if (kReleaseMode && !Accounts.main.isLogin) {
       return child;
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(child: child),
-        Container(
-          padding: EdgeInsets.only(
-            left: 12,
-            right: 12,
-            top: 6,
-            bottom: MediaQuery.viewPaddingOf(context).bottom + 6,
-          ),
+        DecoratedBox(
           decoration: BoxDecoration(
             color: theme.hoverColor,
             border: Border(
@@ -149,17 +143,22 @@ class _NoteListPageState extends State<NoteListPage>
               ),
             ),
           ),
-          child: Builder(
-            builder: (context) => PiliButton.tonal(
-              style: FilledButton.styleFrom(
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                padding: EdgeInsets.zero,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(6)),
+          child: ViewSafeArea.bottom(
+            minLeft: 12,
+            minRight: 12,
+            minTop: 6,
+            child: Builder(
+              builder: (context) => PiliButton.tonal(
+                style: FilledButton.styleFrom(
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  padding: EdgeInsets.zero,
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(6)),
+                  ),
                 ),
+                onPressed: () => _onTakeNote(context),
+                child: const Text('开始记笔记'),
               ),
-              onPressed: () => _onTakeNote(context),
-              child: const Text('开始记笔记'),
             ),
           ),
         ),
@@ -167,9 +166,7 @@ class _NoteListPageState extends State<NoteListPage>
     );
   }
 
-  Widget _buildBody(
-    LoadingState<List<VideoNoteItemModel>?> loadingState,
-  ) {
+  Widget _buildBody(LoadingState<List<VideoNoteItemModel>?> loadingState) {
     switch (loadingState) {
       case Loading():
         return const SliverPrototypeExtentList(
@@ -198,10 +195,7 @@ class _NoteListPageState extends State<NoteListPage>
         }
         return HttpError(onReload: _controller.onReload);
       case Error(:final errMsg):
-        return HttpError(
-          errMsg: errMsg,
-          onReload: _controller.onReload,
-        );
+        return HttpError(errMsg: errMsg, onReload: _controller.onReload);
     }
   }
 
@@ -209,10 +203,8 @@ class _NoteListPageState extends State<NoteListPage>
     return Material(
       type: MaterialType.transparency,
       child: PiliPress(
-        onTap: () => ArticlePage.toArticlePage(
-          id: item.cvid!.toString(),
-          type: .read,
-        ),
+        onTap: () =>
+            ArticlePage.toArticlePage(id: item.cvid!.toString(), type: .read),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(

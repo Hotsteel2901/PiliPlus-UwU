@@ -2,7 +2,7 @@
 
 在根目录运行 `python3 tool/prism_coverage.py --check` 核对。所有文件路径相对于 `lib/`。
 
-命名路由 71 个，手动建栈 51 处；返回拦截 / 本地历史 13 处；视频按压接入 42 处；共享 UI、容器和转场挂点共 1680 处，分布在 321 个文件。
+命名路由 71 个，手动建栈 51 处；返回拦截 / 本地历史 13 处；视频按压接入 42 处；共享 UI、容器和转场挂点共 1685 处，分布在 321 个文件。
 
 统计扫描注释、字符串以外的显式调用，排除生成代码、SDK 脚本、共享层声明和第三方源码。一个挂点可能被数十个列表复用；同一页也可能有多个挂点。数量不等同于页面数或验证率。路由页列只计入口源文件，标为「继承 / 子组件」的页面依赖父类、子组件或根主题。所有命名路由均走 PiliRoute.generate；表中的手动构造目标是源码提示，以调用位置为准。静态覆盖不代表登录、网络、真实解码、横屏及硬件返回逐项通过。
 
@@ -13,7 +13,7 @@
 | `/` | MainApp | `pages/main/view.dart` | 4 | 源码映射 |
 | `/home` | HomePage | `pages/home/view.dart` | 5 | 源码映射 |
 | `/hot` | HotPage | `pages/hot/view.dart` | 2 | 源码映射 |
-| `/videoV` | VideoDetailPageV | `pages/video/view.dart` | 25 | 卡片入口 + 首帧夹具；真播放待测 |
+| `/videoV` | VideoDetailPageV | `pages/video/view.dart` | 26 | 卡片入口 + 首帧夹具；真播放待测 |
 | `/webview` | WebviewPage | `pages/webview/view.dart` | 12 | 源码映射 |
 | `/setting` | SettingPage | `pages/setting/view.dart` | 18 | 离线 Widget 实测 |
 | `/fav` | FavPage | `pages/fav/view.dart` | 6 | 源码映射 |
@@ -26,7 +26,7 @@
 | `/dynamicDetail` | DynamicDetailPage | `pages/dynamics_detail/view.dart` | 5 | 源码映射 |
 | `/follow` | FollowPage | `pages/follow/view.dart` | 11 | 源码映射 |
 | `/fan` | FansPage | `pages/fan/view.dart` | 1 | 源码映射 |
-| `/liveRoom` | LiveRoomPage | `pages/live_room/view.dart` | 15 | 源码映射 |
+| `/liveRoom` | LiveRoomPage | `pages/live_room/view.dart` | 14 | 源码映射 |
 | `/member` | MemberPage | `pages/member/view.dart` | 26 | 源码映射 |
 | `/memberSearch` | MemberSearchPage | `pages/member_search/view.dart` | 6 | 源码映射 |
 | `/blackListPage` | BlackListPage | `pages/blacklist/view.dart` | 8 | 源码映射 |
@@ -55,8 +55,8 @@
 | `/createFav` | CreateFavPage | `pages/fav_create/view.dart` | 12 | 源码映射 |
 | `/editProfile` | EditProfilePage | `pages/member_profile/view.dart` | 13 | 源码映射 |
 | `/settingsSearch` | SettingsSearchPage | `pages/settings_search/view.dart` | 4 | 源码映射 |
-| `/searchTrending` | SearchTrendingPage | `pages/search_trending/view.dart` | 3 | 源码映射 |
-| `/dynTopic` | DynTopicPage | `pages/dynamics_topic/view.dart` | 9 | 源码映射 |
+| `/searchTrending` | SearchTrendingPage | `pages/search_trending/view.dart` | 4 | 源码映射 |
+| `/dynTopic` | DynTopicPage | `pages/dynamics_topic/view.dart` | 8 | 源码映射 |
 | `/articleList` | ArticleListPage | `pages/article_list/view.dart` | 4 | 源码映射 |
 | `/barSetting` | BarSetPage | `pages/setting/pages/bar_set.dart` | 5 | 源码映射 |
 | `/upowerRank` | UpowerRankPage | `pages/member_upower_rank/view.dart` | 5 | 源码映射 |
@@ -69,7 +69,7 @@
 | `/musicDetail` | MusicDetailPage | `pages/music/view.dart` | 7 | 源码映射 |
 | `/popularSeries` | PopularSeriesPage | `pages/popular_series/view.dart` | 5 | 源码映射 |
 | `/popularPrecious` | PopularPreciousPage | `pages/popular_precious/view.dart` | 2 | 源码映射 |
-| `/audio` | AudioPage | `pages/audio/view.dart` | 27 | 源码映射 |
+| `/audio` | AudioPage | `pages/audio/view.dart` | 32 | 源码映射 |
 | `/mainReply` | MainReplyPage | `pages/main_reply/view.dart` | 6 | 源码映射 |
 | `/followed` | FollowedPage | `pages/follow_type/followed/view.dart` | 1 | 源码映射 |
 | `/sameFollowing` | FollowSamePage | `pages/follow_type/follow_same/view.dart` | 1 | 源码映射 |
@@ -87,55 +87,55 @@
 | 调用位置 | 首个可见构造器 | 路由实现 |
 |---|---|---|
 | `pages/about/view.dart:183` | PrismNoticesPage | PiliRoute |
-| `pages/common/dyn/common_dyn_page.dart:326` | PiliIconButton | PiliRoute |
+| `pages/common/dyn/common_dyn_page.dart:291` | PiliIconButton | PiliRoute |
 | `pages/contact/view.dart:54` | FollowSearchPage | PiliRoute |
-| `pages/download/detail/widgets/item.dart:181` | DownloadingPage | PiliRoute |
-| `pages/download/download/view.dart:189` | DownloadSearchPage | PiliRoute |
+| `pages/download/detail/widgets/item.dart:214` | DownloadingPage | PiliRoute |
+| `pages/download/download/view.dart:190` | DownloadSearchPage | PiliRoute |
 | `pages/download/download/widgets/page.dart:128` | DownloadDetailPage | PiliRoute |
 | `pages/download/download/widgets/season.dart:129` | DownloadPagePage | PiliRoute |
 | `pages/dynamics/widgets/up_panel.dart:35` | LiveFollowPage | PiliRoute |
 | `pages/dynamics_create/view.dart:658` | CreateVotePage | PiliRoute |
 | `pages/dynamics_create/view.dart:869` | CreateReservePage | PiliRoute |
 | `pages/fav/view.dart:94` | FavFolderSortPage | PiliRoute |
-| `pages/fav_detail/controller.dart:227` | FavSortPage | PiliRoute |
-| `pages/follow/view.dart:120` | FollowTagSortPage | PiliRoute |
-| `pages/hot/view.dart:90` | SimpleScaffold | PiliRoute |
+| `pages/fav_detail/controller.dart:216` | FavSortPage | PiliRoute |
+| `pages/follow/view.dart:114` | FollowTagSortPage | PiliRoute |
+| `pages/hot/view.dart:82` | SimpleScaffold | PiliRoute |
 | `pages/live/view.dart:181` | LiveAreaPage | PiliRoute |
 | `pages/live/view.dart:310` | LiveFollowPage | PiliRoute |
 | `pages/live/view.dart:342` | LiveFollowPage | PiliRoute |
-| `pages/live_area/view.dart:241` | LiveAreaDetailPage | PiliRoute |
-| `pages/live_area/view.dart:336` | LiveAreaDetailPage | PiliRoute |
-| `pages/live_area_detail/view.dart:57` | LiveSearchPage | PiliRoute |
+| `pages/live_area/view.dart:242` | LiveAreaDetailPage | PiliRoute |
+| `pages/live_area/view.dart:337` | LiveAreaDetailPage | PiliRoute |
+| `pages/live_area_detail/view.dart:65` | LiveSearchPage | PiliRoute |
 | `pages/main/controller.dart:283` | Material | PiliRoute |
-| `pages/main_reply/view.dart:206` | SimpleScaffold | PiliRoute |
-| `pages/match_info/view.dart:80` | SimpleScaffold | PiliRoute |
-| `pages/member/view.dart:475` | LoginDevicesPage | PiliRoute |
-| `pages/member/view.dart:486` | LogPage | PiliRoute |
-| `pages/member/view.dart:500` | LogPage | PiliRoute |
-| `pages/member/view.dart:514` | LogPage | PiliRoute |
-| `pages/member_home/view.dart:259` | MemberCoinArcPage | PiliRoute |
-| `pages/member_home/view.dart:269` | MemberLikeArcPage | PiliRoute |
-| `pages/member_season_series/view.dart:85` | SimpleScaffold | PiliRoute |
-| `pages/msg_feed_top/at_me/view.dart:42` | WhisperSettingsPage | PiliRoute |
-| `pages/msg_feed_top/like_me/view.dart:45` | WhisperSettingsPage | PiliRoute |
-| `pages/msg_feed_top/reply_me/view.dart:42` | WhisperSettingsPage | PiliRoute |
-| `pages/music/view.dart:571` | MusicRecommendPage | PiliRoute |
-| `pages/pgc/view.dart:246` | PgcIndexPage | PiliRoute |
-| `pages/pgc/view.dart:256` | SimpleScaffold | PiliRoute |
-| `pages/setting/models/play_settings.dart:302` | FullScreenSc | PiliRoute |
-| `pages/setting/view.dart:156` | WebDavSettingPage | PiliRoute |
-| `pages/share/view.dart:184` | ContactPage | PiliRoute |
-| `pages/video/download_panel/view.dart:627` | DownloadPage | PiliRoute |
+| `pages/main_reply/view.dart:187` | SimpleScaffold | PiliRoute |
+| `pages/match_info/view.dart:77` | SimpleScaffold | PiliRoute |
+| `pages/member/view.dart:457` | LoginDevicesPage | PiliRoute |
+| `pages/member/view.dart:468` | LogPage | PiliRoute |
+| `pages/member/view.dart:482` | LogPage | PiliRoute |
+| `pages/member/view.dart:496` | LogPage | PiliRoute |
+| `pages/member_home/view.dart:254` | MemberCoinArcPage | PiliRoute |
+| `pages/member_home/view.dart:264` | MemberLikeArcPage | PiliRoute |
+| `pages/member_season_series/view.dart:77` | SimpleScaffold | PiliRoute |
+| `pages/msg_feed_top/at_me/view.dart:43` | WhisperSettingsPage | PiliRoute |
+| `pages/msg_feed_top/like_me/view.dart:46` | WhisperSettingsPage | PiliRoute |
+| `pages/msg_feed_top/reply_me/view.dart:43` | WhisperSettingsPage | PiliRoute |
+| `pages/music/view.dart:501` | MusicRecommendPage | PiliRoute |
+| `pages/pgc/view.dart:216` | PgcIndexPage | PiliRoute |
+| `pages/pgc/view.dart:220` | SimpleScaffold | PiliRoute |
+| `pages/setting/models/play_settings.dart:303` | FullScreenSc | PiliRoute |
+| `pages/setting/view.dart:161` | WebDavSettingPage | PiliRoute |
+| `pages/share/view.dart:191` | ContactPage | PiliRoute |
+| `pages/video/download_panel/view.dart:610` | DownloadPage | PiliRoute |
 | `pages/video/reply_new/view.dart:287` | ReplySearchPage | PiliRoute |
 | `pages/video/reply_reply/view.dart:65` | SimpleScaffold | PiliRoute |
 | `pages/whisper/widgets/item.dart:220` | WhisperSecPage | PiliRoute |
 | `pages/whisper_detail/view.dart:114` | WhisperLinkSettingPage | PiliRoute |
-| `pages/whisper_settings/view.dart:74` | WhisperSettingsPage | PiliRoute |
-| `pages/whisper_settings/view.dart:143` | WhisperBlockPage | PiliRoute |
+| `pages/whisper_settings/view.dart:75` | WhisperSettingsPage | PiliRoute |
+| `pages/whisper_settings/view.dart:144` | WhisperBlockPage | PiliRoute |
+| `utils/app_scheme.dart:384` | SimpleScaffold | PiliRoute |
 | `utils/app_scheme.dart:392` | SimpleScaffold | PiliRoute |
-| `utils/app_scheme.dart:400` | SimpleScaffold | PiliRoute |
-| `utils/extension/three_dot_ext.dart:63` | WhisperSettingsPage | PiliRoute |
-| `utils/extension/three_dot_ext.dart:86` | ContactPage | PiliRoute |
+| `utils/extension/three_dot_ext.dart:60` | WhisperSettingsPage | PiliRoute |
+| `utils/extension/three_dot_ext.dart:89` | ContactPage | PiliRoute |
 | `utils/page_utils.dart:94` | ContactPage | PiliRoute |
 
 ## 返回拦截与本地历史
@@ -145,15 +145,15 @@
 | `common/widgets/scaffold/mini_scaffold.dart:122` | addLocalHistoryEntry | 当前 ModalRoute 的 LocalHistoryEntry 先收起嵌入面板。 |
 | `pages/common/search/common_search_page.dart:29` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/download/detail/view.dart:104` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
-| `pages/download/download/view.dart:169` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
+| `pages/download/download/view.dart:170` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/download/downloading/view.dart:40` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/download/page/view.dart:148` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
-| `pages/fav_detail/view.dart:63` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
-| `pages/history/view.dart:93` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
-| `pages/later/view.dart:73` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
-| `pages/live_room/view.dart:446` | popScope | 直播锁定、小窗和全屏；正常直播页回源。 |
-| `pages/main/view.dart:285` | popScope | 非首页提交时回首个 Tab；首页或直接退出交还 Android；旧平台保留原回退。 |
-| `pages/video/view.dart:1216` | popScope | 播放器锁定、桌面小窗、全屏及方向限制优先；正常页回源卡。 |
+| `pages/fav_detail/view.dart:62` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
+| `pages/history/view.dart:91` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
+| `pages/later/view.dart:72` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
+| `pages/live_room/view.dart:371` | popScope | 直播锁定、小窗和全屏；正常直播页回源。 |
+| `pages/main/view.dart:288` | popScope | 非首页提交时回首个 Tab；首页或直接退出交还 Android；旧平台保留原回退。 |
+| `pages/video/view.dart:1108` | popScope | 播放器锁定、桌面小窗、全屏及方向限制优先；正常页回源卡。 |
 | `pages/webview/view.dart:394` | PopScope | 优先网页历史；无历史才退路由。异步历史变化需设备复核。 |
 
 另有全局导航观察器、SmartDialog 的返回策略和系统预测性手势分派，详见验收说明。
@@ -162,15 +162,15 @@
 
 | 源码 | 绑定身份 | 证据 |
 |---|---|---|
-| `common/widgets/video_card/video_card_h.dart:46` | `videoItem` | 真实卡片 Widget 双向验证 |
+| `common/widgets/video_card/video_card_h.dart:47` | `videoItem` | 真实卡片 Widget 双向验证 |
 | `common/widgets/video_card/video_card_v.dart:94` | `videoItem` | 真实卡片 Widget 双向验证 |
-| `pages/download/detail/widgets/item.dart:177` | `entry` | 共享实现；静态挂点 |
+| `pages/download/detail/widgets/item.dart:210` | `entry` | 共享实现；静态挂点 |
 | `pages/download/download/widgets/page.dart:121` | `pageInfo` | 共享实现；静态挂点 |
 | `pages/download/download/widgets/season.dart:122` | `seasonInfo` | 共享实现；静态挂点 |
 | `pages/dynamics/widgets/additional_panel.dart:34` | `ugc` | 共享实现；静态挂点 |
 | `pages/dynamics/widgets/dynamic_panel.dart:68` | `item` | 共享实现；静态挂点 |
 | `pages/dynamics/widgets/forward_panel.dart:98` | `orig` | 共享实现；静态挂点 |
-| `pages/dynamics/widgets/module_panel.dart:120` | `common` | 共享实现；静态挂点 |
+| `pages/dynamics/widgets/module_panel.dart:112` | `common` | 共享实现；静态挂点 |
 | `pages/fav/pgc/widget/item.dart:43` | `item` | 共享实现；静态挂点 |
 | `pages/fav_detail/widget/fav_video_card.dart:89` | `item` | 共享实现；静态挂点 |
 | `pages/history/widgets/item.dart:48` | `item` | 真实卡片 Widget 双向验证 |
@@ -180,17 +180,17 @@
 | `pages/live_follow/widgets/live_item_follow.dart:26` | `liveItem` | 共享实现；静态挂点 |
 | `pages/live_search/widgets/live_search_room.dart:26` | `item` | 共享实现；静态挂点 |
 | `pages/live_search/widgets/live_search_user.dart:28` | `item` | 共享实现；静态挂点 |
-| `pages/member_cheese/widgets/item.dart:78` | `item` | 共享实现；静态挂点 |
+| `pages/member_cheese/widgets/item.dart:99` | `item` | 共享实现；静态挂点 |
 | `pages/member_coin_arc/widgets/item.dart:34` | `item` | 共享实现；静态挂点 |
-| `pages/member_home/view.dart:153` | `live` | 共享实现；静态挂点 |
-| `pages/member_home/widgets/video_card_v_member_home.dart:81` | `videoItem` | 共享实现；静态挂点 |
+| `pages/member_home/view.dart:148` | `live` | 共享实现；静态挂点 |
+| `pages/member_home/widgets/video_card_v_member_home.dart:86` | `videoItem` | 共享实现；静态挂点 |
 | `pages/member_pgc/widgets/pgc_card_v_member_pgc.dart:23` | `item` | 共享实现；静态挂点 |
 | `pages/member_search/child/widgets/search_archive_grpc.dart:49` | `item` | 共享实现；静态挂点 |
 | `pages/member_season_series/widget/season_series_card.dart:28` | `item` | 共享实现；静态挂点 |
 | `pages/member_video/widgets/video_card_h_member_video.dart:46` | `videoItem` | 共享实现；静态挂点 |
 | `pages/mine/widgets/history_item.dart:20` | `item` | 共享实现；静态挂点 |
 | `pages/mine/widgets/later_item.dart:20` | `item` | 共享实现；静态挂点 |
-| `pages/music/view.dart:494` | `item` | 共享实现；静态挂点 |
+| `pages/music/view.dart:425` | `item` | 共享实现；静态挂点 |
 | `pages/music/widget/music_video_card_h.dart:35` | `videoItem` | 共享实现；静态挂点 |
 | `pages/pgc/widgets/pgc_card_v.dart:28` | `item` | 共享实现；静态挂点 |
 | `pages/pgc/widgets/pgc_card_v_timeline.dart:28` | `item` | 共享实现；静态挂点 |
@@ -200,10 +200,10 @@
 | `pages/search_panel/live/widgets/item.dart:24` | `liveItem` | 共享实现；静态挂点 |
 | `pages/search_panel/pgc/widgets/item.dart:31` | `item` | 共享实现；静态挂点 |
 | `pages/subscription_detail/widget/sub_video_card.dart:37` | `videoItem` | 共享实现；静态挂点 |
-| `pages/whisper_detail/widget/chat_item.dart:205` | `item` | 共享实现；静态挂点 |
-| `pages/whisper_detail/widget/chat_item.dart:328` | `item` | 共享实现；静态挂点 |
-| `pages/whisper_detail/widget/chat_item.dart:427` | `item` | 共享实现；静态挂点 |
-| `pages/whisper_detail/widget/chat_item.dart:578` | `item` | 共享实现；静态挂点 |
+| `pages/whisper_detail/widget/chat_item.dart:204` | `item` | 共享实现；静态挂点 |
+| `pages/whisper_detail/widget/chat_item.dart:317` | `item` | 共享实现；静态挂点 |
+| `pages/whisper_detail/widget/chat_item.dart:414` | `item` | 共享实现；静态挂点 |
+| `pages/whisper_detail/widget/chat_item.dart:559` | `item` | 共享实现；静态挂点 |
 
 ## 直接调用旧控件的复核清单
 
@@ -255,8 +255,8 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/article/widgets/opus_content.dart` | 4 | PiliButton.tonal × 1、PiliDivider × 1、PiliPress × 2 |
 | `pages/article_list/view.dart` | 4 | PiliIconButton × 1、PiliMenuButton × 1、PiliMenuItem × 2 |
 | `pages/article_list/widgets/item.dart` | 1 | PiliPress × 1 |
-| `pages/audio/controller.dart` | 3 | PiliChoices × 1、showPiliDialog × 1、showPiliSheet × 1 |
-| `pages/audio/view.dart` | 27 | PiliAppBar × 1、PiliDivider × 1、PiliExpansion × 1、PiliIconButton × 8、PiliListTile × 5、PiliMenuButton × 1、PiliMenuItem × 1、PiliPress × 4、PiliSlider × 1、SimpleScaffold × 1、showPiliSheet × 3 |
+| `pages/audio/online_controller.dart` | 3 | PiliChoices × 1、showPiliDialog × 1、showPiliSheet × 1 |
+| `pages/audio/view.dart` | 32 | PiliAppBar × 1、PiliDivider × 2、PiliExpansion × 1、PiliIconButton × 8、PiliListTile × 6、PiliMenuButton × 1、PiliMenuItem × 1、PiliPress × 6、PiliSlider × 1、SimpleScaffold × 1、showPiliSheet × 4 |
 | `pages/audio/volume_button.dart` | 1 | PiliPress × 1 |
 | `pages/blacklist/view.dart` | 8 | PiliAppBar × 1、PiliButton.text × 1、PiliFab × 2、PiliListTile × 1、PiliTabs × 1、PiliTextField × 1、SimpleScaffold × 1 |
 | `pages/bubble/view.dart` | 7 | PiliAppBar × 1、PiliChoices × 1、PiliListTile × 2、PiliTabs × 1、SimpleScaffold × 1、showPiliDialog × 1 |
@@ -297,7 +297,7 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/dynamics_repost/view.dart` | 6 | PiliButton.text × 1、PiliButton.tonal × 1、PiliCard × 1、PiliDivider × 1、PiliIconButton × 1、PiliListTile × 1 |
 | `pages/dynamics_select_topic/view.dart` | 2 | PiliTextField × 1、showPiliSheet × 1 |
 | `pages/dynamics_select_topic/widgets/item.dart` | 1 | PiliListTile × 1 |
-| `pages/dynamics_topic/view.dart` | 9 | PiliButton.outlinedIcon × 2、PiliIconButton × 1、PiliMenuButton × 1、PiliMenuItem × 2、PiliPress × 1、SimpleScaffold × 1、prism.SegmentedControl × 1 |
+| `pages/dynamics_topic/view.dart` | 8 | PiliButton.outlinedIcon × 2、PiliIconButton × 1、PiliMenuButton × 1、PiliMenuItem × 2、PiliPress × 1、SimpleScaffold × 1 |
 | `pages/dynamics_topic_rcmd/view.dart` | 2 | PiliAppBar × 1、SimpleScaffold × 1 |
 | `pages/emote/view.dart` | 4 | PiliButton.textIcon × 1、PiliDivider × 1、PiliPress × 1、PiliTabs × 1 |
 | `pages/episode_panel/view.dart` | 2 | PiliPress × 1、PiliTabs × 1 |
@@ -350,7 +350,7 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/live_room/controller.dart` | 5 | PiliAlert × 1、PiliButton.text × 2、PiliLocalTheme × 1、showPiliDialog × 1 |
 | `pages/live_room/medal/medal_mixin.dart` | 4 | PiliAlert × 1、PiliListTile × 1、PiliLocalTheme × 1、showPiliDialog × 1 |
 | `pages/live_room/superchat/superchat_card.dart` | 5 | PiliMenuItem × 4、showPiliMenu × 1 |
-| `pages/live_room/view.dart` | 15 | PiliAppBar × 1、PiliButton.text × 2、PiliIconButton × 2、PiliLocalTheme × 1、PiliMenuButton × 1、PiliMenuItem × 5、PiliPress × 1、PlayerPoster × 1、showPiliSheet × 1 |
+| `pages/live_room/view.dart` | 14 | PiliAppBar × 1、PiliButton.text × 2、PiliIconButton × 2、PiliLocalTheme × 1、PiliMenuButton × 1、PiliMenuItem × 4、PiliPress × 1、PlayerPoster × 1、showPiliSheet × 1 |
 | `pages/live_room/widgets/bottom_control.dart` | 4 | PiliMenuButton × 2、PiliMenuItem × 2 |
 | `pages/live_room/widgets/chat_panel.dart` | 9 | PiliButton.elevatedIcon × 1、PiliButton.text × 2、PiliMenuItem × 5、showPiliMenu × 1 |
 | `pages/live_room/widgets/header_control.dart` | 7 | PiliListTile × 1、PiliMenuButton × 1、PiliMenuItem × 3、PiliPress × 1、showPiliSheet × 1 |
@@ -369,7 +369,7 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/member/controller.dart` | 5 | PiliAlert × 1、PiliButton.text × 3、showPiliDialog × 1 |
 | `pages/member/view.dart` | 26 | PiliAlert × 1、PiliButton.text × 1、PiliButton.tonal × 1、PiliIconButton × 2、PiliListTile × 1、PiliMenuButton × 1、PiliMenuItem × 14、PiliPress × 1、PiliTabs × 1、showPiliDialog × 2、showPiliSheet × 1 |
 | `pages/member/widget/medal_wall.dart` | 2 | PiliAlert × 1、PiliListTile × 1 |
-| `pages/member/widget/user_info_card.dart` | 3 | PiliButton.tonal × 1、PiliIconButton.outlined × 1、PiliLinearProgress × 1 |
+| `pages/member/widget/user_info_card.dart` | 2 | PiliButton.tonal × 1、PiliLinearProgress × 1 |
 | `pages/member_article/widget/item.dart` | 1 | PiliPress × 1 |
 | `pages/member_audio/view.dart` | 1 | PiliButton.textIcon × 1 |
 | `pages/member_audio/widgets/item.dart` | 1 | PiliPress × 1 |
@@ -444,8 +444,8 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/search_panel/video/controller.dart` | 1 | showPiliSheet × 1 |
 | `pages/search_panel/video/view.dart` | 1 | PiliIconButton × 1 |
 | `pages/search_result/view.dart` | 3 | PiliAppBar × 1、PiliTabs × 1、SimpleScaffold × 1 |
-| `pages/search_trending/view.dart` | 3 | PiliAppBar × 1、PiliDivider × 1、PiliListTile × 1 |
-| `pages/setting/common_setting.dart` | 5 | PiliAppBar × 1、PiliDivider × 1、SimpleScaffold × 1、prism.Surface × 1、prism.generateSliverSection × 1 |
+| `pages/search_trending/view.dart` | 4 | PiliAppBar × 1、PiliDivider × 1、PiliListTile × 1、SimpleScaffold × 1 |
+| `pages/setting/common_setting.dart` | 6 | PiliAppBar × 1、PiliDivider × 1、PiliNavigation × 1、SimpleScaffold × 1、prism.Surface × 1、prism.generateSliverSection × 1 |
 | `pages/setting/models/dm_settings.dart` | 5 | PiliAlert × 1、PiliButton.text × 2、piliTextFormField × 1、showPiliDialog × 1 |
 | `pages/setting/models/dyn_settings.dart` | 5 | PiliAlert × 1、PiliButton.text × 2、piliTextFormField × 1、showPiliDialog × 1 |
 | `pages/setting/models/extra_settings.dart` | 24 | PiliAlert × 4、PiliButton.text × 6、PiliChoices × 1、PiliRadioTile × 1、PiliTextField × 1、piliTextFormField × 3、showPiliDialog × 8 |
@@ -512,7 +512,7 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/video/reply_search_item/child/widgets/item.dart` | 1 | PiliPress × 1 |
 | `pages/video/reply_search_item/view.dart` | 6 | PiliAppBar × 1、PiliIconButton × 2、PiliTabs × 1、PiliTextField × 1、SimpleScaffold × 1 |
 | `pages/video/send_danmaku/view.dart` | 3 | PiliAlert × 1、PiliTextField × 1、showPiliDialog × 1 |
-| `pages/video/view.dart` | 25 | PiliButton.text × 1、PiliButton.tonal × 1、PiliDivider × 2、PiliIconButton × 6、PiliLocalTheme × 2、PiliMenuButton × 1、PiliMenuItem × 6、PiliPress × 1、PiliTabs × 1、PlayerPoster × 1、SimpleScaffold × 3 |
+| `pages/video/view.dart` | 26 | PiliButton.text × 1、PiliButton.tonal × 1、PiliDivider × 2、PiliFab × 1、PiliIconButton × 8、PiliLocalTheme × 2、PiliMenuButton × 1、PiliMenuItem × 6、PiliPress × 1、PiliTabs × 1、PlayerPoster × 1、SimpleScaffold × 1 |
 | `pages/video/view_point/view.dart` | 3 | PiliPress × 1、PiliSwitch × 1、SimpleScaffold × 1 |
 | `pages/video/widgets/header_control.dart` | 59 | PiliAlert × 1、PiliButton.text × 1、PiliChoices × 1、PiliIconButton × 12、PiliListTile × 32、PiliMenuButton × 1、PiliMenuItem × 1、PiliSlider × 7、showPiliDialog × 3 |
 | `pages/video/widgets/header_mixin.dart` | 12 | PiliButton.text × 1、PiliLocalTheme × 1、PiliSlider × 10 |
