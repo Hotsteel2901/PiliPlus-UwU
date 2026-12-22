@@ -141,6 +141,7 @@ class PiliNavigation extends StatelessWidget {
                       label: target.label,
                       child: p.PressRegion(
                         onTap: () => select(index),
+                        overlay: p.PressRegion.pressOverlay,
                         shape: p.AppShape.all(16),
                         child: ExcludeSemantics(
                           child: Column(
@@ -190,6 +191,7 @@ class PiliSidebar extends StatefulWidget {
     required this.onSelected,
     required this.expanded,
     required this.header,
+    this.topInset = 0,
   });
 
   final List<PiliDestination> destinations;
@@ -197,30 +199,54 @@ class PiliSidebar extends StatefulWidget {
   final ValueChanged<int> onSelected;
   final bool expanded;
   final Widget header;
+  final double topInset;
   @override
   State<PiliSidebar> createState() => _PiliSidebarState();
 }
 
 class _PiliSidebarState extends State<PiliSidebar> {
+  static const _compactWidth = 72.0;
+  static const _expandedWidth = 220.0;
+  static const _expandDuration = Duration(milliseconds: 250);
+
   bool? _override;
+
+  @override
+  void didUpdateWidget(PiliSidebar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.expanded != oldWidget.expanded) {
+      _override = null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 640;
     final expanded = (_override ?? widget.expanded) && wide;
     final colors = p.Theme.of(context).colorScheme;
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : _expandDuration;
     return p.Surface(
       color: p.SurfaceLevel.page.colorOf(colors),
       child: SafeArea(
         right: false,
-        child: SizedBox(
-          width: expanded ? 220 : 72,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: expanded ? _expandedWidth : _compactWidth),
+          duration: duration,
+          curve: Easing.standard,
+          builder: (context, width, child) =>
+              SizedBox(width: width, child: child),
           child: LayoutBuilder(
             builder: (context, constraints) => Column(
               children: [
+                if (widget.topInset > 0) SizedBox(height: widget.topInset),
                 ConstrainedBox(
                   constraints: BoxConstraints(
-                    maxHeight: constraints.maxHeight * .39,
+                    maxHeight: math.max(
+                      0,
+                      (constraints.maxHeight - widget.topInset) * .39,
+                    ),
                   ),
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(vertical: 12),
@@ -239,7 +265,7 @@ class _PiliSidebarState extends State<PiliSidebar> {
                     selectedIndex: widget.selectedIndex,
                     expanded: expanded,
                     onSelected: widget.onSelected,
-                    windowControls: const Size(72, 0),
+                    windowControls: const Size(_compactWidth, 0),
                     onToggle: wide
                         ? () => setState(() => _override = !expanded)
                         : null,

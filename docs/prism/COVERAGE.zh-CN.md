@@ -152,7 +152,7 @@
 | `pages/history/view.dart:91` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/later/view.dart:72` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/live_room/view.dart:371` | popScope | 直播锁定、小窗和全屏；正常直播页回源。 |
-| `pages/main/view.dart:288` | popScope | 非首页提交时回首个 Tab；首页或直接退出交还 Android；旧平台保留原回退。 |
+| `pages/main/view.dart:291` | popScope | 非首页提交时回首个 Tab；首页或直接退出交还 Android；旧平台保留原回退。 |
 | `pages/video/view.dart:1108` | popScope | 播放器锁定、桌面小窗、全屏及方向限制优先；正常页回源卡。 |
 | `pages/webview/view.dart:394` | PopScope | 优先网页历史；无历史才退路由。异步历史变化需设备复核。 |
 

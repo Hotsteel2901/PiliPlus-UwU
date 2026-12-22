@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- **Breaking changes** include the removal of `KeyedAnimatedList` and changes to button models. The package no longer depends on Freezed.
+- Add pull-to-refresh with `RefreshScrollView` and `SliverRefresh`. The refresh indicator stays visible until the task completes.
+- Add `ConnectedButtonGroup` for related actions and `ProportionBar` for showing parts of a whole.
+- Improve grouped list spacing, keyboard focus, sheet dismissal and popup transitions. Fix a liquid glass shader buffer limit on Metal.
+
 ## 0.1.3
 
 - Section headers take a caption under their title; success and warning fills get a content color; an alert route grows from a point it chooses; body text emphasizes a span without restating its size or color; a menu row names its widest label.

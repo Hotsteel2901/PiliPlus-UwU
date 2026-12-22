@@ -688,7 +688,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
   }
 
   Widget _buildOwnerInfo(bool isPortrait, VideoDetailData videoDetail) {
-    final mid = videoDetail.owner?.mid;
+    final mid =
+        videoDetail.owner?.mid ??
+        int.tryParse(introController.userStat.value.card?.mid ?? '');
     if (videoDetail.staff case final staff? when staff.isNotEmpty) {
       return SingleChildScrollView(
         scrollDirection: .horizontal,
@@ -844,9 +846,14 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     behavior: .opaque,
     onSecondaryTap:
         PlatformUtils.isDesktop && introController.horizontalMemberPage
-        ? () => Get.toNamed(
-            '/member?mid=${introController.userStat.value.card?.mid}&from_view_aid=${videoDetailCtr.aid}',
-          )
+        ? () {
+            final mid =
+                introController.userStat.value.card?.mid ??
+                introController.videoDetail.value.owner?.mid;
+            if (mid != null) {
+              Get.toNamed('/member?mid=$mid&from_view_aid=${videoDetailCtr.aid}');
+            }
+          }
         : null,
     child: Obx(() {
       final userStat = introController.userStat.value;

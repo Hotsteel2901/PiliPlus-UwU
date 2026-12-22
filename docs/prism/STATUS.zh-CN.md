@@ -18,7 +18,7 @@
 
 ## 上游与授权
 
-- [concord-net/FlClash · 3a20990](https://github.com/concord-net/FlClash/tree/3a209900f81149df978c3daa5052bc05b38975d1) 的 [子模块声明](https://github.com/concord-net/FlClash/blob/3a209900f81149df978c3daa5052bc05b38975d1/.gitmodules) 将 `plugins/prism_ui` 指向 [chen08209/prism_ui · cae9a43](https://github.com/chen08209/prism_ui/tree/cae9a43572bddb9b20b9350ef7fde3f434a758c7)，本次将内置库更新到 [56c7cde](https://github.com/chen08209/prism_ui/commit/56c7cded544e94a50071433107fa3757db9b00b3)，版本号仍为 **0.1.3**。
+- [concord-net/FlClash · 3a20990](https://github.com/concord-net/FlClash/tree/3a209900f81149df978c3daa5052bc05b38975d1) 的 [子模块声明](https://github.com/concord-net/FlClash/blob/3a209900f81149df978c3daa5052bc05b38975d1/.gitmodules) 将 `plugins/prism_ui` 指向 [chen08209/prism_ui · cae9a43](https://github.com/chen08209/prism_ui/tree/cae9a43572bddb9b20b9350ef7fde3f434a758c7)，本次将内置库更新到 [9e72834](https://github.com/chen08209/prism_ui/commit/9e728349ffc6c33b910be5fe602f8060d8cdc590)，版本号更新为 **0.2.0**。
 - 以本地路径引入 [third_party/prism_ui](../../third_party/prism_ui)。保留全部库、着色器、测试、许可证及原作者标注。PiliPlus 和 Prism 使用 GPL v3；合并版本继续按项目原 GPL v3 许可提供源码。其他原有条款仍适用于相应部分；再分发二进制时须提供版本对应源码和构建说明。
 - [NOTICE.pili](../../third_party/prism_ui/NOTICE.pili) 记录焦点透传、自定义图标、角标、底栏操作和触感开关等本地扩展。另含 Google HCT 的 Apache 2.0、Flutter 涟漪着色器的 BSD 3-Clause，以及形状、长列表、可调整导航区的 MIT 归属。许可已加入 LicenseRegistry 和「关于 → Prism UI · 开源许可」，离线可读。
 - 不引入 FlClash 的 VPN、配置、网络、账号逻辑、Logo、图标集或字体。没有把其产品功能当成 UI 依赖。演示 CJK 字体由测试宿主提供，不打进 APK 或源码。
@@ -55,9 +55,9 @@ Manifest 开启 `android:enableOnBackInvokedCallback`。GetX 默认的 Android �
 
 ## 本次验证
 
-- 常规 Flutter 测试共 669 项通过，另有 6 项要求着色器支持的玻璃测试跳过。
+- 常规 Flutter 测试共 694 项通过（应用测试 77 项 + Prism UI 测试 617 项），另有 6 项要求着色器支持的玻璃测试跳过。
 - 使用 Impeller 复跑，66 项应用测试和 32 项玻璃宿主测试通过，包括上述 6 项。仅跳过常规引擎已覆盖的无着色器分支。
-- 静态分析没有错误或警告，保留 65 条信息级提示。35 个 Android 框架和依赖补丁、路由清单与设备日志解析器自检通过。
+- 静态分析没有错误或警告，保留 64 条上游/历史信息级提示。Android（35 项）与桌面端（31 项）补丁、路由清单、设备日志解析器自检以及 Linux 桌面端构建（`flutter build linux --debug --no-pub`）均通过。
 
 应用测试覆盖设置键兼容、开关联动、快捷搜索、重复选择、窄屏与高对比度回退、按压效果复位和触感调用。上方设置页由 Impeller 渲染。设置测试使用 Hive 的内存后端。投屏回归测试验证 dlna_dart 0.1.4 的旧设备路径解析。
 
@@ -98,7 +98,7 @@ python3 tool/prism_prepare.py
 bash tool/prism_verify.sh
 ```
 
-`prism_prepare.py` 默认只读。写入必须显式指定同时包含 SDK 和包缓存的隔离目录。它读取上游 `lib/scripts/patch.ps1` 的 Android 清单，不运行 PowerShell，不重置或提交：Flutter 26 项、material_ui 9 项。`prism_verify.sh` 运行矩阵校验、设备解析器自检、非致命 info 分析、应用与 Prism 测试；省略最后的 APK 参数则只验证。在支持 Impeller 的测试宿主运行 `PILI_IMPELLER=1 bash tool/prism_verify.sh` 还会用该渲染器复跑迁移与 Prism 全套测试。
+`prism_prepare.py` 默认只读。写入必须显式指定同时包含 SDK 和包缓存的隔离目录。它读取上游 `lib/scripts/patch.ps1` 的 Android（默认，Flutter 26 项、material_ui 9 项）或桌面端（`--platform linux|windows|macos`，Flutter 23 项、material_ui 8 项）清单，不运行 PowerShell，不重置或提交。`prism_verify.sh` 运行矩阵校验、设备解析器自检、非致命 info 分析、应用与 Prism 测试；省略最后的构建参数则只验证，传入 `--linux` 可验证 Linux 补丁并构建 Linux 调试包。在支持 Impeller 的测试宿主运行 `PILI_IMPELLER=1 bash tool/prism_verify.sh` 还会用该渲染器复跑迁移与 Prism 全套测试。
 
 以下 Android 构建参数沿用上次记录，本次未生成 APK。资源紧张时可选用 `tool/prism_low_memory.init.gradle`，**仅供独立的 ARM64 调试构建**。测试环境采用项目指定的 AGP 9.1.0 / Kotlin 2.4.0 对齐插件构建脚本，JNI 和 app 只编 arm64-v8a。Gradle 9.5.0 使用同版本本地 bin 分发包，仓库 wrapper 保持官方 all URL。下例需使用全新的、独立的 GRADLE_USER_HOME；不适用于多架构构建，切换架构另用干净目录。Jetifier 仅略过不含 Java 字节码的 ARM64 Flutter 调试引擎 JAR。
 

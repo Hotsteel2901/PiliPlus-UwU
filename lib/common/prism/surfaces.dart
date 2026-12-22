@@ -238,12 +238,12 @@ class PiliAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: flexible == null
             ? Column(mainAxisSize: MainAxisSize.min, children: [bar, ?lower])
             : Stack(
-                fit: StackFit.expand,
+                fit: StackFit.passthrough,
                 children: [
                   flexible,
                   Align(alignment: Alignment.topCenter, child: bar),
                   if (lower != null)
-                    Align(alignment: Alignment.bottomCenter, child: lower),
+                    Positioned(left: 0, right: 0, bottom: 0, child: lower),
                 ],
               ),
       ),

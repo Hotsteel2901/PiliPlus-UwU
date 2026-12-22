@@ -55,7 +55,6 @@ class _CommonSettingState extends State<CommonSetting> {
     Widget section(List<SettingsModel> rows, {String? title}) =>
         prism.generateSliverSection<SettingsModel>(
           title: title,
-          atTop: true,
           items: rows,
           itemBuilder: (model) => _SettingRow(model: model),
         );
@@ -63,45 +62,48 @@ class _CommonSettingState extends State<CommonSetting> {
       appBar: showAppBar
           ? PiliAppBar(title: Text(widget.settingType.title))
           : null,
-      body: CustomScrollView(
-        key: ValueKey(widget.settingType),
-        slivers: [
-          if (widget.settingType == .prismSetting)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  12 + padding.left,
-                  12,
-                  12 + padding.right,
-                  0,
+      body: prism.TopInsetScope(
+        inset: 0,
+        child: CustomScrollView(
+          key: ValueKey(widget.settingType),
+          slivers: [
+            if (widget.settingType == .prismSetting)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    12 + (showAppBar ? padding.left : 0),
+                    12,
+                    12 + (showAppBar ? padding.right : 0),
+                    0,
+                  ),
+                  child: const PrismPreview(),
                 ),
-                child: const PrismPreview(),
+              ),
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                12 + (showAppBar ? padding.left : 0),
+                12,
+                12 + (showAppBar ? padding.right : 0),
+                padding.bottom + 100,
+              ),
+              sliver: prism.SliverSections(
+                padded: false,
+                slivers: widget.settingType == .prismSetting
+                    ? [
+                        section(
+                          settings.sublist(0, PrismOption.halo.index),
+                          title: '底栏与玻璃',
+                        ),
+                        section(
+                          settings.sublist(PrismOption.halo.index),
+                          title: '卡片与页面',
+                        ),
+                      ]
+                    : [section(settings)],
               ),
             ),
-          SliverPadding(
-            padding: EdgeInsets.fromLTRB(
-              12 + (showAppBar ? padding.left : 0),
-              12,
-              12 + (showAppBar ? padding.right : 0),
-              padding.bottom + 100,
-            ),
-            sliver: widget.settingType == .prismSetting
-                ? SliverMainAxisGroup(
-                    slivers: [
-                      section(
-                        settings.sublist(0, PrismOption.halo.index),
-                        title: '底栏与玻璃',
-                      ),
-                      const SliverToBoxAdapter(child: SizedBox(height: 16)),
-                      section(
-                        settings.sublist(PrismOption.halo.index),
-                        title: '卡片与页面',
-                      ),
-                    ],
-                  )
-                : section(settings),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -258,7 +258,11 @@ Future<T?> showPiliSheet<T>({
       ),
     ),
   );
-  if (enableDrag && !ownsDrag && isScrollControlled && useSafeArea) {
+  if (p.ViewScope.isMobileOf(context) &&
+      enableDrag &&
+      !ownsDrag &&
+      isScrollControlled &&
+      useSafeArea) {
     return p.showSheet<T>(
       context: context,
       builder: sheet,
@@ -268,8 +272,9 @@ Future<T?> showPiliSheet<T>({
       ),
     );
   }
-  // Download/mention sheets already own a DraggableScrollableController.
-  // Keep their transport, not a second detent recognizer competing for drags.
+  // Download/mention sheets already own a DraggableScrollableController, and
+  // desktop sheets rely on ModalBottomSheetLayout sizing rather than a tight
+  // full-height side sheet. Keep Flutter's modal sheet transport for both.
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: isScrollControlled,
@@ -500,6 +505,7 @@ class _ItemState<T> extends PopupMenuItemState<T, PiliMenuItem<T>> {
     enabled: widget.enabled,
     child: p.PressRegion(
       shape: p.AppShape.all(14),
+      overlay: p.PressRegion.pressOverlay,
       onTap: widget.enabled ? handleTap : null,
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: widget.height),

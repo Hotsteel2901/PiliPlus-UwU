@@ -567,7 +567,7 @@ class _VideoPageTransitionState extends State<VideoPageTransition> {
             )! +
             BorderRadius.circular(8 * lift);
         final reduced = MediaQuery.disableAnimationsOf(context);
-        final simple = _fallback || reduced;
+        final simple = _fallback || reduced || end.width <= 0;
         final showImage = !simple && t < 1;
         // Anchor the page content to the same moving player instead of
         // revealing controls/text at their final position under a floating image.

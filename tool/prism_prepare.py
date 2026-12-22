@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify/apply only PiliPlus' existing Android SDK patches. No network or git reset."""
+"""Verify/apply PiliPlus SDK patches for Android or desktop. No network or git reset."""
 from __future__ import annotations
 
 import argparse
@@ -15,6 +15,7 @@ from urllib.request import url2pathname
 PROJECT = Path(__file__).resolve().parents[1]
 SCRIPTS = PROJECT / "lib/scripts"
 CONFIG = PROJECT / ".dart_tool/package_config.json"
+PLATFORMS = ("android", "linux", "windows", "macos")
 
 
 def package_roots():
@@ -37,15 +38,17 @@ def package_roots():
     return sdk, material
 
 
-def android_patches():
+def platform_patches(platform: str):
     # Keep one source of truth, but never execute PowerShell or reset files.
     text = (SCRIPTS / "patch.ps1").read_text(encoding="utf-8")
     paths = dict(re.findall(r'\$(\w+)\s*=\s*"lib/scripts/([^"]+\.patch)"', text))
-    for group, expected in (("patches", 26), ("patches_material", 9)):
+    expected_counts = (26, 9) if platform == "android" else (23, 8)
+    for group, expected in zip(("patches", "patches_material"), expected_counts, strict=True):
         base = re.search(r'\$' + group + r'\s*=\s*@\(([^)]+)\)', text)
-        android = re.search(r'"android"\s*\{([^}]+)\}', text[base.end():])
         names = re.findall(r'\$(\w+)', base[1])
-        names += re.findall(r'\$' + group + r'\s*\+=\s*\$(\w+)', android[1])
+        branch = re.search(r'"' + re.escape(platform) + r'"\s*\{([^}]*)\}', text[base.end():])
+        if branch is not None:
+            names += re.findall(r'\$' + group + r'\s*\+=\s*\$(\w+)', branch[1])
         if len(names) != expected:
             raise SystemExit("Patch list changed. Review lib/scripts/patch.ps1.")
         patches = [(SCRIPTS / paths[name]).resolve() for name in names]
@@ -66,6 +69,8 @@ def git_apply(root, patch, *options):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--platform", choices=PLATFORMS, default="android",
+                        help="Target patch list from lib/scripts/patch.ps1 (default: android).")
     parser.add_argument("--apply-in", type=Path, metavar="ISOLATED_DIRECTORY",
                         help="Opt in to writing patches only inside an isolated SDK/cache directory.")
     args = parser.parse_args()
@@ -77,8 +82,10 @@ def main():
         ):
             raise SystemExit("Use an isolated directory containing BOTH the Flutter SDK and PUB_CACHE.")
     pending = []
-    for root, patches in zip(roots, android_patches(), strict=True):
+    total = 0
+    for root, patches in zip(roots, platform_patches(args.platform), strict=True):
         applied = 0
+        total += len(patches)
         for patch in patches:
             if not git_apply(root, patch, "--reverse", "--check").returncode:
                 applied += 1
@@ -96,7 +103,7 @@ def main():
         if write.returncode or git_apply(root, patch, "--reverse", "--check").returncode:
             raise SystemExit(f"Stopped while applying {patch.name}. Check the isolated SDK and retry.")
         print(f"Applied {patch.relative_to(SCRIPTS)}")
-    print("Verified 35 Android framework/package patches.")
+    print(f"Verified {total} {args.platform} framework/package patches.")
 
 
 if __name__ == "__main__":

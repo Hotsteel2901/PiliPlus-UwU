@@ -83,7 +83,7 @@ class _MemberPageState extends State<MemberPage> {
   @override
   void initState() {
     super.initState();
-    _mid = int.tryParse(Get.parameters['mid']!) ?? -1;
+    _mid = int.tryParse(Get.parameters['mid'] ?? '') ?? -1;
     _heroTag = Utils.makeHeroTag(_mid);
     _userController = Get.put(MemberController(mid: _mid), tag: _heroTag);
   }

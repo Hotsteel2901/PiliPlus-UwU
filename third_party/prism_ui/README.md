@@ -15,7 +15,7 @@ Start with one color. Choose a style. Every component follows, in light and dark
 
 ```yaml
 dependencies:
-  prism_ui: ^0.1.3
+  prism_ui: ^0.2.0
 ```
 
 ## Quick start

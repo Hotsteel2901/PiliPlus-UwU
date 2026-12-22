@@ -294,6 +294,8 @@ class PiliPress extends StatelessWidget {
   final WidgetStatesController? statesController;
   final InteractiveInkFeatureFactory? splashFactory;
 
+  static void _noop() {}
+
   @override
   Widget build(BuildContext context) {
     final detailed =
@@ -338,9 +340,10 @@ class PiliPress extends StatelessWidget {
                 return p.PressRegion.pressOverlay.resolve(set);
               })
             : p.PressRegion.pressOverlay);
+    final primaryInteractive = onTap != null || onTapUp != null || onTapDown != null;
     content = p.PressRegion(
-      enableFeedback: enableFeedback ?? true,
-      onTap: onTap,
+      enableFeedback: (enableFeedback ?? true) && onTap != null,
+      onTap: onTap ?? (primaryInteractive ? _noop : null),
       onFocusChange: externalFocus ? null : onFocusChange,
       shape: shape,
       overlay: overlay,

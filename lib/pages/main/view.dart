@@ -21,6 +21,7 @@ import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/mobile_observer.dart';
 import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
+import 'package:PiliPlus/utils/storage_pref.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -204,6 +205,7 @@ class _MainAppState extends State<MainApp>
   ];
 
   Widget _sideBar() {
+    final topInset = Platform.isMacOS && !Pref.showWindowTitleBar ? 28.0 : 0.0;
     if (_mainController.navigationBars.length > 1) {
       return Obx(
         () => PiliSidebar(
@@ -215,12 +217,13 @@ class _MainAppState extends State<MainApp>
               _mainController.optTabletNav &&
               !_mainController.hideSideBarLabel,
           header: userAndSearchVertical(),
+          topInset: topInset,
         ),
       );
     }
     return Container(
       width: 80,
-      margin: .only(top: 12 + _padding.top, left: _padding.left),
+      margin: .only(top: 12 + topInset + _padding.top, left: _padding.left),
       child: userAndSearchVertical(),
     );
   }

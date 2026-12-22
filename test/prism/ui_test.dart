@@ -395,7 +395,7 @@ void main() {
     PiliRoute.open(() => const PrismNoticesPage(), routeName: '/prismLicenses');
     for (
       var i = 0;
-      i < 20 && find.textContaining('Prism UI 0.1.3').evaluate().isEmpty;
+      i < 20 && find.textContaining('Prism UI 0.2.0').evaluate().isEmpty;
       i++
     ) {
       await tester.runAsync(
@@ -404,7 +404,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
     await tester.pumpAndSettle();
-    expect(find.textContaining('Prism UI 0.1.3'), findsOneWidget);
+    expect(find.textContaining('Prism UI 0.2.0'), findsOneWidget);
     expect(find.text('读取许可文件失败'), findsNothing);
     await closeApp(tester);
   });
