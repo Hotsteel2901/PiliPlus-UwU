@@ -108,7 +108,7 @@ class LoginAccount extends Account {
   late final Map<String, String> grpcHeaders = GrpcHeaders.newHeaders(this);
 
   @override
-  late final String csrf =
+  String get csrf =>
       cookieJar.domainCookies['bilibili.com']!['/']!['bili_jct']!.cookie.value;
 
   bool _hasDelete = false;
@@ -116,7 +116,9 @@ class LoginAccount extends Account {
   @override
   Future<void> delete() {
     _hasDelete = true;
-    return Future.wait([cookieJar.deleteAll(), _box.delete(_midStr)]);
+    // deleteAll can clear the cookies before the lazy ID is first read.
+    final key = _midStr;
+    return Future.wait([cookieJar.deleteAll(), _box.delete(key)]);
   }
 
   @override
@@ -167,6 +169,7 @@ class LoginAccount extends Account {
   static int get _nowInSeconds => DateTime.now().millisecondsSinceEpoch ~/ 1000;
 
   Future<void> refreshTokenIfNeeded([_]) async {
+    if (_hasDelete) return;
     try {
       var expiresIn = _expiresIn;
       if (kDebugMode) {
@@ -174,13 +177,14 @@ class LoginAccount extends Account {
       }
       if (expiresIn == null) {
         final oauthInfo = await RefreshHttp.oauthInfo(this);
+        if (_hasDelete) return;
         if (oauthInfo case Success(:final response)) {
           _expiresIn = expiresIn =
               _nowInSeconds + (response['expires_in'] as int);
           await onChange();
         }
       }
-      if (expiresIn == null) return;
+      if (_hasDelete || expiresIn == null) return;
 
       final expiresInDays =
           (expiresIn - _nowInSeconds) / Duration.secondsPerDay;
@@ -189,6 +193,7 @@ class LoginAccount extends Account {
       }
       if (expiresInDays < 5) {
         final refreshToken = await RefreshHttp.refreshToken(this);
+        if (_hasDelete) return;
 
         if (refreshToken case Success(:final response)) {
           if (response['status'] != 0) return;
@@ -203,7 +208,7 @@ class LoginAccount extends Account {
             this,
             session: SESSDATA,
           );
-          if (confirm.isSuccess) {
+          if (!_hasDelete && confirm.isSuccess) {
             final nowInSeconds = _nowInSeconds;
 
             final token_info = response['token_info'] as Map;
@@ -215,9 +220,9 @@ class LoginAccount extends Account {
             _refresh = refresh;
             _expiresIn = nowInSeconds + expires_in;
 
-            final domainCookies = (cookieJar.domainCookies['bilibili.com'] ??= {
-              '/': {},
-            })['/']!;
+            grpcHeaders.addAll(GrpcHeaders.newHeaders(this));
+            final domainCookies =
+                (cookieJar.domainCookies['bilibili.com'] ??= {})['/'] ??= {};
 
             void onSaveCookie({required String key, required String value}) {
               domainCookies[key] = SerializableCookie(
@@ -243,7 +248,7 @@ class LoginAccount extends Account {
 
             await onChange();
 
-            if (type.contains(AccountType.main)) {
+            if (!_hasDelete && type.contains(AccountType.main)) {
               await LoginUtils.setWebCookie(this);
             }
           }
