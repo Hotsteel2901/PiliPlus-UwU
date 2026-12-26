@@ -8,14 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 
 LoginAccount _account() => LoginAccount(
-  BiliCookieJar.fromJson({
+  cookieJar: BiliCookieJar.fromJson({
     'DedeUserID': '123',
     'bili_jct': 'csrf',
   }),
-  'access-key',
-  'refresh-token',
-  null,
-  'test-device-id', // Keep the fixture independent of device preferences.
+  accessKey: 'access-key',
+  refresh: 'refresh-token',
+  buvid: 'test-device-id',
 );
 
 void main() {

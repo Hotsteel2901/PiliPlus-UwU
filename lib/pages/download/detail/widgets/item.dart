@@ -181,19 +181,23 @@ class DetailItem extends StatelessWidget {
       cacheHeight = 110;
     }
     if (coverUri.existsSync()) {
-      cover = VideoArtwork(identity: entry, child: ClipRSuperellipse(
-        borderRadius: Style.mdRadius,
-        child: Image.file(
-          coverUri,
-          width: 160,
-          height: 100,
-          fit: .cover,
-          gaplessPlayback: true,
-          cacheWidth: cacheWidth?.cacheSize(context),
-          cacheHeight: cacheHeight?.cacheSize(context),
-          colorBlendMode: NetworkImgLayer.reduce ? BlendMode.modulate : null,
-          color: NetworkImgLayer.reduce ? NetworkImgLayer.reduceLuxColor : null,
-        ),
+      cover = VideoArtwork(
+        identity: entry,
+        child: ClipRSuperellipse(
+          borderRadius: Style.mdRadius,
+          child: Image.file(
+            coverUri,
+            width: 160,
+            height: 100,
+            fit: .cover,
+            gaplessPlayback: true,
+            cacheWidth: cacheWidth?.cacheSize(context),
+            cacheHeight: cacheHeight?.cacheSize(context),
+            colorBlendMode: NetworkImgLayer.reduce ? BlendMode.modulate : null,
+            color: NetworkImgLayer.reduce
+                ? NetworkImgLayer.reduceLuxColor
+                : null,
+          ),
         ),
       );
     } else {
@@ -219,13 +223,20 @@ class DetailItem extends StatelessWidget {
             return;
           }
           if (entry.isCompleted) {
+            if (entry.audioOnly) {
+              entry.toAudioPage();
+              return;
+            }
             await PageUtils.toVideoPage(
               aid: entry.avid,
               cid: cid!,
               cover: entry.cover,
               title: entry.showTitle,
-              isVertical: entry.pageData?.isVertical ?? false,
-              extraArguments: {'sourceType': SourceType.file, 'entry': entry},
+              dimension: entry.pageData?.dimension,
+              extraArguments: {
+                'sourceType': SourceType.file,
+                'entry': entry,
+              },
             );
             if (context.mounted) {
               Timer(const Duration(milliseconds: 400), () {

@@ -33,8 +33,8 @@ def package_roots():
     sdk = result["flutter"].parents[1]
     material = result["material_ui"]
     version = json.loads((sdk / "bin/cache/flutter.version.json").read_text(encoding="utf-8"))
-    if version.get("frameworkVersion") != "3.50.3" or material.name != "material_ui-1.14.0":
-        raise SystemExit("Expected Flutter 3.50.3 and material_ui 1.14.0 from pubspec.lock.")
+    if version.get("frameworkVersion") != "3.50.4" or material.name != "material_ui-1.14.0":
+        raise SystemExit("Expected Flutter 3.50.4 and material_ui 1.14.0 from pubspec.lock.")
     return sdk, material
 
 
@@ -42,7 +42,7 @@ def platform_patches(platform: str):
     # Keep one source of truth, but never execute PowerShell or reset files.
     text = (SCRIPTS / "patch.ps1").read_text(encoding="utf-8")
     paths = dict(re.findall(r'\$(\w+)\s*=\s*"lib/scripts/([^"]+\.patch)"', text))
-    expected_counts = (26, 9) if platform == "android" else (23, 8)
+    expected_counts = (28, 11) if platform == "android" else (25, 10)
     for group, expected in zip(("patches", "patches_material"), expected_counts, strict=True):
         base = re.search(r'\$' + group + r'\s*=\s*@\(([^)]+)\)', text)
         names = re.findall(r'\$(\w+)', base[1])

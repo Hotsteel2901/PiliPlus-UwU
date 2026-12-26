@@ -2,7 +2,7 @@
 
 在根目录运行 `python3 tool/prism_coverage.py --check` 核对。所有文件路径相对于 `lib/`。
 
-命名路由 71 个，手动建栈 51 处；返回拦截 / 本地历史 13 处；视频按压接入 42 处；共享 UI、容器和转场挂点共 1685 处，分布在 321 个文件。
+命名路由 71 个，手动建栈 51 处；返回拦截 / 本地历史 13 处；视频按压接入 42 处；共享 UI、容器和转场挂点共 1687 处，分布在 321 个文件。
 
 统计扫描注释、字符串以外的显式调用，排除生成代码、SDK 脚本、共享层声明和第三方源码。一个挂点可能被数十个列表复用；同一页也可能有多个挂点。数量不等同于页面数或验证率。路由页列只计入口源文件，标为「继承 / 子组件」的页面依赖父类、子组件或根主题。所有命名路由均走 PiliRoute.generate；表中的手动构造目标是源码提示，以调用位置为准。静态覆盖不代表登录、网络、真实解码、横屏及硬件返回逐项通过。
 
@@ -89,7 +89,7 @@
 | `pages/about/view.dart:183` | PrismNoticesPage | PiliRoute |
 | `pages/common/dyn/common_dyn_page.dart:291` | PiliIconButton | PiliRoute |
 | `pages/contact/view.dart:54` | FollowSearchPage | PiliRoute |
-| `pages/download/detail/widgets/item.dart:214` | DownloadingPage | PiliRoute |
+| `pages/download/detail/widgets/item.dart:218` | DownloadingPage | PiliRoute |
 | `pages/download/download/view.dart:190` | DownloadSearchPage | PiliRoute |
 | `pages/download/download/widgets/page.dart:128` | DownloadDetailPage | PiliRoute |
 | `pages/download/download/widgets/season.dart:129` | DownloadPagePage | PiliRoute |
@@ -109,10 +109,10 @@
 | `pages/main/controller.dart:283` | Material | PiliRoute |
 | `pages/main_reply/view.dart:187` | SimpleScaffold | PiliRoute |
 | `pages/match_info/view.dart:77` | SimpleScaffold | PiliRoute |
-| `pages/member/view.dart:457` | LoginDevicesPage | PiliRoute |
-| `pages/member/view.dart:468` | LogPage | PiliRoute |
-| `pages/member/view.dart:482` | LogPage | PiliRoute |
-| `pages/member/view.dart:496` | LogPage | PiliRoute |
+| `pages/member/view.dart:460` | LoginDevicesPage | PiliRoute |
+| `pages/member/view.dart:471` | LogPage | PiliRoute |
+| `pages/member/view.dart:485` | LogPage | PiliRoute |
+| `pages/member/view.dart:499` | LogPage | PiliRoute |
 | `pages/member_home/view.dart:254` | MemberCoinArcPage | PiliRoute |
 | `pages/member_home/view.dart:264` | MemberLikeArcPage | PiliRoute |
 | `pages/member_season_series/view.dart:77` | SimpleScaffold | PiliRoute |
@@ -125,7 +125,7 @@
 | `pages/setting/models/play_settings.dart:303` | FullScreenSc | PiliRoute |
 | `pages/setting/view.dart:161` | WebDavSettingPage | PiliRoute |
 | `pages/share/view.dart:191` | ContactPage | PiliRoute |
-| `pages/video/download_panel/view.dart:610` | DownloadPage | PiliRoute |
+| `pages/video/download_panel/view.dart:649` | DownloadPage | PiliRoute |
 | `pages/video/reply_new/view.dart:287` | ReplySearchPage | PiliRoute |
 | `pages/video/reply_reply/view.dart:65` | SimpleScaffold | PiliRoute |
 | `pages/whisper/widgets/item.dart:220` | WhisperSecPage | PiliRoute |
@@ -153,7 +153,7 @@
 | `pages/later/view.dart:72` | popScope | 多选模式下仅提交才退出选择，已成功 pop 不再二次处理。 |
 | `pages/live_room/view.dart:371` | popScope | 直播锁定、小窗和全屏；正常直播页回源。 |
 | `pages/main/view.dart:291` | popScope | 非首页提交时回首个 Tab；首页或直接退出交还 Android；旧平台保留原回退。 |
-| `pages/video/view.dart:1108` | popScope | 播放器锁定、桌面小窗、全屏及方向限制优先；正常页回源卡。 |
+| `pages/video/view.dart:1105` | popScope | 播放器锁定、桌面小窗、全屏及方向限制优先；正常页回源卡。 |
 | `pages/webview/view.dart:394` | PopScope | 优先网页历史；无历史才退路由。异步历史变化需设备复核。 |
 
 另有全局导航观察器、SmartDialog 的返回策略和系统预测性手势分派，详见验收说明。
@@ -163,8 +163,8 @@
 | 源码 | 绑定身份 | 证据 |
 |---|---|---|
 | `common/widgets/video_card/video_card_h.dart:47` | `videoItem` | 真实卡片 Widget 双向验证 |
-| `common/widgets/video_card/video_card_v.dart:94` | `videoItem` | 真实卡片 Widget 双向验证 |
-| `pages/download/detail/widgets/item.dart:210` | `entry` | 共享实现；静态挂点 |
+| `common/widgets/video_card/video_card_v.dart:90` | `videoItem` | 真实卡片 Widget 双向验证 |
+| `pages/download/detail/widgets/item.dart:214` | `entry` | 共享实现；静态挂点 |
 | `pages/download/download/widgets/page.dart:121` | `pageInfo` | 共享实现；静态挂点 |
 | `pages/download/download/widgets/season.dart:122` | `seasonInfo` | 共享实现；静态挂点 |
 | `pages/dynamics/widgets/additional_panel.dart:34` | `ugc` | 共享实现；静态挂点 |
@@ -183,7 +183,7 @@
 | `pages/member_cheese/widgets/item.dart:99` | `item` | 共享实现；静态挂点 |
 | `pages/member_coin_arc/widgets/item.dart:34` | `item` | 共享实现；静态挂点 |
 | `pages/member_home/view.dart:148` | `live` | 共享实现；静态挂点 |
-| `pages/member_home/widgets/video_card_v_member_home.dart:86` | `videoItem` | 共享实现；静态挂点 |
+| `pages/member_home/widgets/video_card_v_member_home.dart:82` | `videoItem` | 共享实现；静态挂点 |
 | `pages/member_pgc/widgets/pgc_card_v_member_pgc.dart:23` | `item` | 共享实现；静态挂点 |
 | `pages/member_search/child/widgets/search_archive_grpc.dart:49` | `item` | 共享实现；静态挂点 |
 | `pages/member_season_series/widget/season_series_card.dart:28` | `item` | 共享实现；静态挂点 |
@@ -349,10 +349,10 @@ PiliActivity、PiliAlert、PiliAppBar、PiliBackOverlay、PiliButton、PiliCard�
 | `pages/live_room/contribution_rank/view.dart` | 2 | PiliPress × 1、PiliTabs × 1 |
 | `pages/live_room/controller.dart` | 5 | PiliAlert × 1、PiliButton.text × 2、PiliLocalTheme × 1、showPiliDialog × 1 |
 | `pages/live_room/medal/medal_mixin.dart` | 4 | PiliAlert × 1、PiliListTile × 1、PiliLocalTheme × 1、showPiliDialog × 1 |
-| `pages/live_room/superchat/superchat_card.dart` | 5 | PiliMenuItem × 4、showPiliMenu × 1 |
+| `pages/live_room/superchat/superchat_card.dart` | 6 | PiliMenuItem × 5、showPiliMenu × 1 |
 | `pages/live_room/view.dart` | 14 | PiliAppBar × 1、PiliButton.text × 2、PiliIconButton × 2、PiliLocalTheme × 1、PiliMenuButton × 1、PiliMenuItem × 4、PiliPress × 1、PlayerPoster × 1、showPiliSheet × 1 |
 | `pages/live_room/widgets/bottom_control.dart` | 4 | PiliMenuButton × 2、PiliMenuItem × 2 |
-| `pages/live_room/widgets/chat_panel.dart` | 9 | PiliButton.elevatedIcon × 1、PiliButton.text × 2、PiliMenuItem × 5、showPiliMenu × 1 |
+| `pages/live_room/widgets/chat_panel.dart` | 10 | PiliButton.elevatedIcon × 1、PiliButton.text × 2、PiliMenuItem × 6、showPiliMenu × 1 |
 | `pages/live_room/widgets/header_control.dart` | 7 | PiliListTile × 1、PiliMenuButton × 1、PiliMenuItem × 3、PiliPress × 1、showPiliSheet × 1 |
 | `pages/live_search/view.dart` | 6 | PiliAppBar × 1、PiliIconButton × 2、PiliTabs × 1、PiliTextField × 1、SimpleScaffold × 1 |
 | `pages/live_search/widgets/live_search_room.dart` | 2 | PiliCard × 1、VideoPress × 1 |

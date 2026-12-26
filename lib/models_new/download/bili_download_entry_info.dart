@@ -5,6 +5,7 @@ import 'package:PiliPlus/models/common/video/video_type.dart';
 import 'package:PiliPlus/models/video/play/url.dart' show Volume;
 import 'package:PiliPlus/models_new/download/download_info.dart';
 import 'package:PiliPlus/models_new/sponsor_block/segment_item.dart';
+import 'package:PiliPlus/models_new/video/video_detail/dimension.dart';
 import 'package:PiliPlus/models_new/video/video_play_info/subtitle.dart';
 import 'package:PiliPlus/models_new/video/video_play_info/view_point.dart';
 import 'package:PiliPlus/pages/audio/view.dart';
@@ -24,6 +25,7 @@ int downloadEntrySort(BiliDownloadEntryInfo a, BiliDownloadEntryInfo b) {
 class BiliDownloadEntryInfo with MultiSelectData {
   int mediaType;
   bool hasDashAudio;
+  bool audioOnly;
   bool isCompleted;
   int totalBytes;
   int downloadedBytes;
@@ -31,11 +33,11 @@ class BiliDownloadEntryInfo with MultiSelectData {
   String? typeTag;
   final String cover;
   int? videoQuality;
+  int? audioQuality;
   int preferedVideoQuality;
-
-  /// 缓存时选择的音质，null 表示跟随设置中的默认音质
   int? preferedAudioQuality;
   String qualityPithyDescription;
+  String? audioQualityPithyDescription;
   final int guessedTotalBytes;
   int totalTimeMilli;
   final int danmakuCount;
@@ -78,15 +80,23 @@ class BiliDownloadEntryInfo with MultiSelectData {
     return title;
   }
 
-  Widget get qaBadge => PBadge(
-    text: videoQuality != null
-        ? VideoQuality.safeFromCode(videoQuality!)?.shortDesc ??
-              qualityPithyDescription
-        : qualityPithyDescription,
-    right: 6.0,
-    top: 6.0,
-    type: .gray,
-  );
+  Widget get qaBadge {
+    final String badge;
+    if (audioOnly) {
+      badge = '音频';
+    } else {
+      badge = videoQuality != null
+          ? VideoQuality.safeFromCode(videoQuality!)?.shortDesc ??
+                qualityPithyDescription
+          : qualityPithyDescription;
+    }
+    return PBadge(
+      text: badge,
+      right: 6.0,
+      top: 6.0,
+      type: .gray,
+    );
+  }
 
   DownloadPageInfo toDownloadPageInfo(String pageId, {int? sortKey}) =>
       DownloadPageInfo(
@@ -99,7 +109,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
         entries: [this],
       );
 
-  void _toVideoPage() {
+  void toVideoPage() {
     if (ep case final ep?) {
       if (ep.from == VideoType.pugv.name) {
         PageUtils.viewPugv(
@@ -121,11 +131,11 @@ class BiliDownloadEntryInfo with MultiSelectData {
       epId: ep?.episodeId,
       title: title,
       cover: cover,
-      isVertical: pageData?.isVertical ?? false,
+      dimension: pageData?.dimension,
     );
   }
 
-  void _toAudioPage() {
+  void toAudioPage() {
     AudioPage.toAudioPage(offline: true, cid: cid);
   }
 
@@ -143,12 +153,12 @@ class BiliDownloadEntryInfo with MultiSelectData {
       itemBuilder: (_) => [
         PiliMenuItem(
           height: 38,
-          onTap: _toAudioPage,
+          onTap: toAudioPage,
           child: const Text('听音频', style: TextStyle(fontSize: 13)),
         ),
         PopupMenuItem(
           height: 38,
-          onTap: _toVideoPage,
+          onTap: toVideoPage,
           child: const Text('查看详情页', style: TextStyle(fontSize: 13)),
         ),
         if (PlatformUtils.isDesktop)
@@ -179,6 +189,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
   BiliDownloadEntryInfo({
     this.mediaType = 1,
     this.hasDashAudio = false,
+    this.audioOnly = false,
     required this.isCompleted,
     required this.totalBytes,
     required this.downloadedBytes,
@@ -186,9 +197,11 @@ class BiliDownloadEntryInfo with MultiSelectData {
     this.typeTag,
     required this.cover,
     this.videoQuality,
+    this.audioQuality,
     required this.preferedVideoQuality,
     this.preferedAudioQuality,
     this.qualityPithyDescription = '',
+    this.audioQualityPithyDescription,
     required this.guessedTotalBytes,
     required this.totalTimeMilli,
     required this.danmakuCount,
@@ -218,6 +231,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
   ) => BiliDownloadEntryInfo(
     mediaType: json['media_type'] as int,
     hasDashAudio: json['has_dash_audio'] as bool,
+    audioOnly: json['audio_only'] ?? false,
     isCompleted: json['is_completed'] as bool,
     totalBytes: json['total_bytes'] as int,
     downloadedBytes: json['downloaded_bytes'] as int,
@@ -225,9 +239,12 @@ class BiliDownloadEntryInfo with MultiSelectData {
     typeTag: json['type_tag'] as String?,
     cover: json['cover'] as String,
     videoQuality: json['video_quality'] as int?,
+    audioQuality: json['audio_quality'] as int?,
     preferedVideoQuality: json['prefered_video_quality'] as int,
     preferedAudioQuality: json['prefered_audio_quality'] as int?,
     qualityPithyDescription: json['quality_pithy_description'] as String,
+    audioQualityPithyDescription:
+        json['audio_quality_pithy_description'] as String?,
     guessedTotalBytes: json['guessed_total_bytes'] as int,
     totalTimeMilli: json['total_time_milli'] as int,
     danmakuCount: json['danmaku_count'] as int,
@@ -264,6 +281,7 @@ class BiliDownloadEntryInfo with MultiSelectData {
   Map<String, dynamic> toJson() => <String, dynamic>{
     'media_type': mediaType,
     'has_dash_audio': hasDashAudio,
+    'audio_only': audioOnly,
     'is_completed': isCompleted,
     'total_bytes': totalBytes,
     'downloaded_bytes': downloadedBytes,
@@ -271,9 +289,11 @@ class BiliDownloadEntryInfo with MultiSelectData {
     'type_tag': ?typeTag,
     'cover': cover,
     'video_quality': ?videoQuality,
+    'audio_quality': ?audioQuality,
     'prefered_video_quality': preferedVideoQuality,
     'prefered_audio_quality': ?preferedAudioQuality,
     'quality_pithy_description': qualityPithyDescription,
+    'audio_quality_pithy_description': ?audioQualityPithyDescription,
     'guessed_total_bytes': guessedTotalBytes,
     'total_time_milli': totalTimeMilli,
     'danmaku_count': danmakuCount,
@@ -378,7 +398,8 @@ class PageInfo {
 
   bool get isCacheWidth => width <= height;
 
-  bool get isVertical => rotate == 1 ? width > height : height > width;
+  Dimension get dimension =>
+      Dimension(rotate: rotate == 1, width: width, height: height);
 
   PageInfo({
     required this.cid,
@@ -533,6 +554,7 @@ enum DownloadStatus {
   failDownloadAudio('音频下载失败'),
   failDanmaku('获取弹幕失败'),
   failPlayUrl('获取播放地址失败'),
+  noAudioFile('无独立音频文件'),
   pause('暂停中'),
   wait('等待中'),
   ;

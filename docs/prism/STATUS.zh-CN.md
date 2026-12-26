@@ -83,7 +83,7 @@ Manifest 开启 `android:enableOnBackInvokedCallback`。GetX 默认的 Android �
 
 ## 复现
 
-使用干净、**专属**的 Flutter 3.50.3（493b58a7f990b9f69491a0116208c713946ece77，Dart 3.14.3）、Python 3.10+、Git、JDK 21、Android SDK 37、Build Tools 36/37、NDK 28.2.13676358、CMake 3.22.1。项目自身要求 Flutter SDK 和 material_ui 补丁。不要在日常 SDK 上执行上游的硬重置。以下为 Linux / Bash 示例；先准备好独立 SDK，路径可改。依赖下载需要网络。
+使用干净、**专属**的 Flutter 3.50.4（fd84ba6db81a704a5cc59ea539c3ecc244c930b3，Dart 3.14.4）、Python 3.10+、Git、JDK 21、Android SDK 37、Build Tools 36/37、NDK 28.2.13676358、CMake 3.22.1。项目自身要求 Flutter SDK 和 material_ui 补丁。不要在日常 SDK 上执行上游的硬重置。以下为 Linux / Bash 示例；先准备好独立 SDK，路径可改。依赖下载需要网络。
 
 ```bash
 export WORK="$HOME/PiliPlus-prism-toolchain"
