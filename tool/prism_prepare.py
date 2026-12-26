@@ -24,7 +24,7 @@ def package_roots():
     records = json.loads(CONFIG.read_text(encoding="utf-8"))["packages"]
     result = {}
     for record in records:
-        if record["name"] not in {"flutter", "material_ui"}:
+        if record["name"] not in {"flutter", "material_ui", "cupertino_ui"}:
             continue
         url = urlsplit(urljoin(CONFIG.as_uri(), record["rootUri"]))
         if url.scheme != "file" or url.netloc:
@@ -35,15 +35,18 @@ def package_roots():
     version = json.loads((sdk / "bin/cache/flutter.version.json").read_text(encoding="utf-8"))
     if version.get("frameworkVersion") != "3.50.4" or material.name != "material_ui-1.14.0":
         raise SystemExit("Expected Flutter 3.50.4 and material_ui 1.14.0 from pubspec.lock.")
-    return sdk, material
+    cupertino = result["cupertino_ui"]
+    if cupertino.name != "cupertino_ui-1.1.8":
+        raise SystemExit("Expected cupertino_ui 1.1.8 from pubspec.lock.")
+    return sdk, material, cupertino
 
 
 def platform_patches(platform: str):
     # Keep one source of truth, but never execute PowerShell or reset files.
     text = (SCRIPTS / "patch.ps1").read_text(encoding="utf-8")
     paths = dict(re.findall(r'\$(\w+)\s*=\s*"lib/scripts/([^"]+\.patch)"', text))
-    expected_counts = (28, 11) if platform == "android" else (25, 10)
-    for group, expected in zip(("patches", "patches_material"), expected_counts, strict=True):
+    expected_counts = (28, 11, 1) if platform == "android" else (25, 10, 1)
+    for group, expected in zip(("patches", "patches_material", "patches_cupertino"), expected_counts, strict=True):
         base = re.search(r'\$' + group + r'\s*=\s*@\(([^)]+)\)', text)
         names = re.findall(r'\$(\w+)', base[1])
         branch = re.search(r'"' + re.escape(platform) + r'"\s*\{([^}]*)\}', text[base.end():])

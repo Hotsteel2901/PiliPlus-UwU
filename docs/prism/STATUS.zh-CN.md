@@ -1,6 +1,8 @@
 # PiliPlus-UwU · Prism UI 接入与验证
 
-本次从 [PiliPlus-UwU 150e83b](https://github.com/Hotsteel2901/PiliPlus-UwU/commit/150e83bbd3775acd1d40f4346c2be8e266839e61) 合并 [PiliPlus 72422c2](https://github.com/bggRGjQaUbCoE/PiliPlus/commit/72422c23d816e7d0b227f43f8917b04a1e2c2dd2) 的 34 个提交。保留视频按压、封面转场、预测性返回、自定义导航顺序和角标，并接入上游拆分后的音频控制器与新版视频、直播布局。
+从 [PiliPlus-UwU 1a27f52](https://github.com/Hotsteel2901/PiliPlus-UwU/commit/1a27f52efac75314d83c0da22b2d06aa7f26f4d2) 合并 [PiliPlus 8800b6e](https://github.com/bggRGjQaUbCoE/PiliPlus/commit/8800b6e05ae68101b538487fe441999dc9878062) 的 22 个提交。保留 Prism UI 0.2.0、UP 主头像跳转和桌面端适配，接入上游的音频下载、合集分 P 缓存和账号自动刷新。
+
+上次从 [PiliPlus-UwU 150e83b](https://github.com/Hotsteel2901/PiliPlus-UwU/commit/150e83bbd3775acd1d40f4346c2be8e266839e61) 合并 [PiliPlus 72422c2](https://github.com/bggRGjQaUbCoE/PiliPlus/commit/72422c23d816e7d0b227f43f8917b04a1e2c2dd2) 的 34 个提交。保留视频按压、封面转场、预测性返回、自定义导航顺序和角标，并接入上游拆分后的音频控制器与新版视频、直播布局。
 
 ## 设置 → Prism UI
 
@@ -53,7 +55,7 @@ Manifest 开启 `android:enableOnBackInvokedCallback`。GetX 默认的 Android �
 
 参考：[Android 预测性返回](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)、[Flutter 迁移说明](https://docs.flutter.dev/release/breaking-changes/android-predictive-back)、[Flutter 官方转场 API](https://api.flutter.dev/flutter/material/PredictiveBackPageTransitionsBuilder-class.html)。实现按本工程锁定版 SDK 的 WidgetsBinding 和 TransitionRoute 代码核对。
 
-## 本次验证
+## 上次验证（1a27f52）
 
 - 常规 Flutter 测试共 694 项通过（应用测试 77 项 + Prism UI 测试 617 项），另有 6 项要求着色器支持的玻璃测试跳过。
 - 使用 Impeller 复跑，66 项应用测试和 32 项玻璃宿主测试通过，包括上述 6 项。仅跳过常规引擎已覆盖的无着色器分支。
@@ -98,7 +100,7 @@ python3 tool/prism_prepare.py
 bash tool/prism_verify.sh
 ```
 
-`prism_prepare.py` 默认只读。写入必须显式指定同时包含 SDK 和包缓存的隔离目录。它读取上游 `lib/scripts/patch.ps1` 的 Android（默认，Flutter 26 项、material_ui 9 项）或桌面端（`--platform linux|windows|macos`，Flutter 23 项、material_ui 8 项）清单，不运行 PowerShell，不重置或提交。`prism_verify.sh` 运行矩阵校验、设备解析器自检、非致命 info 分析、应用与 Prism 测试；省略最后的构建参数则只验证，传入 `--linux` 可验证 Linux 补丁并构建 Linux 调试包。在支持 Impeller 的测试宿主运行 `PILI_IMPELLER=1 bash tool/prism_verify.sh` 还会用该渲染器复跑迁移与 Prism 全套测试。
+`prism_prepare.py` 默认只读。写入必须显式指定同时包含 SDK 和包缓存的隔离目录。它读取上游 `lib/scripts/patch.ps1` 的 Android（默认，Flutter 28 项、material_ui 11 项、cupertino_ui 1 项）或桌面端（`--platform linux|windows|macos`，Flutter 25 项、material_ui 10 项、cupertino_ui 1 项）清单，不运行 PowerShell，不重置或提交。`prism_verify.sh` 运行矩阵校验、设备解析器自检、非致命 info 分析、应用与 Prism 测试；省略最后的构建参数则只验证，传入 `--linux` 可验证 Linux 补丁并构建 Linux 调试包。在支持 Impeller 的测试宿主运行 `PILI_IMPELLER=1 bash tool/prism_verify.sh` 还会用该渲染器复跑迁移与 Prism 全套测试。
 
 以下 Android 构建参数沿用上次记录，本次未生成 APK。资源紧张时可选用 `tool/prism_low_memory.init.gradle`，**仅供独立的 ARM64 调试构建**。测试环境采用项目指定的 AGP 9.1.0 / Kotlin 2.4.0 对齐插件构建脚本，JNI 和 app 只编 arm64-v8a。Gradle 9.5.0 使用同版本本地 bin 分发包，仓库 wrapper 保持官方 all URL。下例需使用全新的、独立的 GRADLE_USER_HOME；不适用于多架构构建，切换架构另用干净目录。Jetifier 仅略过不含 Java 字节码的 ARM64 Flutter 调试引擎 JAR。
 
