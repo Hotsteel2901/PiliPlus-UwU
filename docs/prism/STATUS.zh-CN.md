@@ -55,6 +55,13 @@ Manifest 开启 `android:enableOnBackInvokedCallback`。GetX 默认的 Android �
 
 参考：[Android 预测性返回](https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture)、[Flutter 迁移说明](https://docs.flutter.dev/release/breaking-changes/android-predictive-back)、[Flutter 官方转场 API](https://api.flutter.dev/flutter/material/PredictiveBackPageTransitionsBuilder-class.html)。实现按本工程锁定版 SDK 的 WidgetsBinding 和 TransitionRoute 代码核对。
 
+## 本次验证（上游 8800b6e）
+
+- 在 Linux 上使用 Flutter 3.50.4，静态分析没有错误或警告，另有 60 条信息级提示。Android 补丁 40 项，Linux、Windows、macOS 补丁各 36 项，均已校验。
+- 常规测试中 Prism UI 通过 617 项，跳过 6 项需要着色器支持的测试。应用测试发现首次读取账号 ID 前注销会崩溃，修复后复跑全部 94 项应用测试通过。
+- Impeller 复跑应用 Prism 测试和液态玻璃宿主测试，80 项通过，覆盖上述 6 项。跳过 1 项已由常规渲染器验证的回退测试。
+- 账号刷新使用模拟响应。未验证真机登录、封面裁剪上传或实际下载。
+
 ## 上次验证（1a27f52）
 
 - 常规 Flutter 测试共 694 项通过（应用测试 77 项 + Prism UI 测试 617 项），另有 6 项要求着色器支持的玻璃测试跳过。
