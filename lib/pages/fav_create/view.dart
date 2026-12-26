@@ -41,6 +41,9 @@ class _CreateFavPageState extends State<CreateFavPage> {
   bool _isPublic = false;
   late final _imagePicker = ImagePicker();
   String? _errMsg;
+  bool _loading = false;
+  bool _saving = false;
+  bool _picking = false;
 
   late ColorScheme colorScheme;
 
@@ -62,8 +65,12 @@ class _CreateFavPageState extends State<CreateFavPage> {
   }
 
   void _getFolderInfo() {
-    _errMsg = null;
+    if (_loading) return;
+    _loading = true;
+    if (_errMsg != null) setState(() => _errMsg = null);
     FavHttp.favFolderInfo(mediaId: _mediaId).then((res) {
+      if (!mounted) return;
+      _loading = false;
       if (res case Success(:final response)) {
         _titleController.text = response.title;
         _introController.text = response.intro ?? '';
@@ -90,45 +97,54 @@ class _CreateFavPageState extends State<CreateFavPage> {
         title: _mediaId != null ? const Text('编辑') : const Text('创建'),
         actions: [
           PiliButton.text(
-            onPressed: () {
-              if (_titleController.text.isEmpty) {
-                SmartDialog.showToast('名称不能为空');
-                return;
-              }
-              FavHttp.addOrEditFolder(
-                isAdd: _mediaId == null,
-                mediaId: _mediaId,
-                title: _titleController.text,
-                privacy: _isPublic ? 0 : 1,
-                cover: _cover ?? '',
-                intro: _introController.text,
-              ).then((res) {
-                if (res case Success(:final response)) {
-                  SmartDialog.showToast('${_mediaId != null ? '编辑' : '创建'}成功');
-                  if (mounted) {
-                    Get.back(result: response);
-                  }
-                } else {
-                  res.toast();
-                }
-              });
-            },
+            onPressed: _loading || _errMsg != null || _saving || _picking
+                ? null
+                : _save,
             child: const Text('完成'),
           ),
           const SizedBox(width: 16),
         ],
       ),
-      body: _mediaId != null
-          ? _titleController.text.isNotEmpty
-                ? _buildBody()
-                : _errMsg?.isNotEmpty == true
-                ? scrollErrorWidget(errMsg: _errMsg, onReload: _getFolderInfo)
-                : m3eLoading
+      body: _loading
+          ? m3eLoading
+          : _errMsg != null
+          ? scrollErrorWidget(errMsg: _errMsg, onReload: _getFolderInfo)
           : _buildBody(),
     );
   }
 
-  Future<void> _pickImg(BuildContext context) async {
+  Future<void> _save() async {
+    if (_saving || _picking) return;
+    if (_titleController.text.trim().isEmpty) {
+      SmartDialog.showToast('名称不能为空');
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final res = await FavHttp.addOrEditFolder(
+        isAdd: _mediaId == null,
+        mediaId: _mediaId,
+        title: _titleController.text,
+        privacy: _isPublic ? 0 : 1,
+        cover: _cover ?? '',
+        intro: _introController.text,
+      );
+      if (!mounted || ModalRoute.of(context)?.isCurrent == false) return;
+      if (res case Success(:final response)) {
+        SmartDialog.showToast('${_mediaId != null ? '编辑' : '创建'}成功');
+        Get.back(result: response);
+      } else {
+        res.toast();
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _pickImg() async {
+    if (!mounted || _picking || _saving) return;
+    setState(() => _picking = true);
+    final temporaryFiles = <String>{};
     try {
       final pickedFile = await _imagePicker.pickImage(
         source: ImageSource.gallery,
@@ -138,6 +154,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
       if (pickedFile != null && mounted) {
         String imgPath = pickedFile.path;
         if (PlatformUtils.isMobile) {
+          temporaryFiles.add(imgPath);
           final croppedFile = await ImageCropper.platform.cropImage(
             sourcePath: imgPath,
             uiSettings: [
@@ -160,31 +177,30 @@ class _CreateFavPageState extends State<CreateFavPage> {
               ),
             ],
           );
-          if (croppedFile != null) {
-            File(imgPath).tryDel();
-            imgPath = croppedFile.path;
-          }
+          if (croppedFile == null) return;
+          imgPath = croppedFile.path;
+          temporaryFiles.add(imgPath);
+          if (!mounted) return;
         }
-        MsgHttp.uploadImage(
+        final res = await MsgHttp.uploadImage(
           path: imgPath,
           bucket: 'medialist',
           dir: 'cover',
-        ).then((res) {
-          if (context.mounted) {
-            if (res case Success(:final response)) {
-              _cover = response['location'];
-              context.refresh();
-            } else {
-              res.toast();
-            }
-          }
-          if (PlatformUtils.isMobile) {
-            File(imgPath).tryDel();
-          }
-        });
+        );
+        if (!mounted) return;
+        if (res case Success(:final response)) {
+          _cover = response['location'];
+        } else {
+          res.toast();
+        }
       }
     } catch (e) {
-      SmartDialog.showToast(e.toString());
+      if (mounted) SmartDialog.showToast(e.toString());
+    } finally {
+      if (mounted) setState(() => _picking = false);
+      for (final path in temporaryFiles) {
+        File(path).tryDel();
+      }
     }
   }
 
@@ -201,7 +217,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
             DialogOption(
               onPressed: () {
                 Get.back();
-                _pickImg(context);
+                _pickImg();
               },
               child: const Text('替换封面'),
             ),
@@ -217,7 +233,7 @@ class _CreateFavPageState extends State<CreateFavPage> {
         ),
       );
     } else {
-      _pickImg(context);
+      _pickImg();
     }
   }
 

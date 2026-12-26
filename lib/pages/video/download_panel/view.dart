@@ -18,6 +18,7 @@ import 'package:PiliPlus/models_new/video/video_detail/episode.dart' as ugc;
 import 'package:PiliPlus/models_new/video/video_detail/page.dart';
 import 'package:PiliPlus/pages/download/download/view.dart';
 import 'package:PiliPlus/pages/video/controller.dart';
+import 'package:PiliPlus/pages/video/download_panel/parts.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
 import 'package:PiliPlus/pages/video/introduction/ugc/widgets/page.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
@@ -86,8 +87,13 @@ class _DownloadPanelState extends State<DownloadPanel> {
   @override
   void initState() {
     super.initState();
-    if (widget.index != -1) {
+    if (widget.index >= 0 && widget.index < widget.episodes.length) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted ||
+            widget.index < 0 ||
+            widget.index >= widget.episodes.length) {
+          return;
+        }
         _listController.jumpToItem(
           index: widget.index,
           scrollController: widget.scrollController,
@@ -268,7 +274,8 @@ class _DownloadPanelState extends State<DownloadPanel> {
                   final episode = episodes[index];
                   final isCurr = index == widget.index;
                   final hasParts =
-                      episode is ugc.EpisodeItem && episode.pages!.length > 1;
+                      episode is ugc.EpisodeItem &&
+                      episode.downloadParts.length > 1;
                   return Builder(
                     builder: (context) {
                       Widget child = _buildItem(
@@ -326,6 +333,17 @@ class _DownloadPanelState extends State<DownloadPanel> {
     bool isDownloadAll = false,
     ugc.EpisodeItem? parent,
   }) {
+    if (episode is ugc.EpisodeItem) {
+      return episode.enqueueParts(
+        all: isDownloadAll,
+        cached: cidSet,
+        enqueue: (part) => _onDownload(
+          indexInSeason: indexInSeason,
+          episode: part,
+          parent: episode,
+        ),
+      );
+    }
     final cid = episode.cid;
     // on download
     if (cid == null) {
@@ -340,23 +358,6 @@ class _DownloadPanelState extends State<DownloadPanel> {
       return false;
     }
 
-    if (episode is ugc.EpisodeItem) {
-      final pages = episode.pages!;
-      if (pages.length > 1) {
-        if (isDownloadAll) {
-          for (int i = 0; i < pages.length; i++) {
-            _onDownload(
-              indexInSeason: indexInSeason,
-              episode: pages[i],
-              parent: episode,
-            );
-          }
-          return true;
-        }
-        return false;
-      }
-    }
-
     try {
       switch (episode) {
         case Part part:
@@ -364,17 +365,6 @@ class _DownloadPanelState extends State<DownloadPanel> {
             page: part,
             videoDetail: parent == null ? widget.videoDetail : null,
             videoArc: parent,
-            videoQuality: _quality,
-            audioQuality: _audioQuality,
-            seasonInfo: widget.videoDetail?.seasonInfo(indexInSeason),
-            audioOnly: _audioOnly,
-          );
-          break;
-        case ugc.EpisodeItem episode:
-          _downloadService.downloadVideo(
-            page: episode.pages!.first,
-            videoDetail: null,
-            videoArc: episode,
             videoQuality: _quality,
             audioQuality: _audioQuality,
             seasonInfo: widget.videoDetail?.seasonInfo(indexInSeason),
@@ -429,8 +419,8 @@ class _DownloadPanelState extends State<DownloadPanel> {
         isCacheWidth = part.dimension?.isCacheWidth;
         break;
       case ugc.EpisodeItem item:
-        cid = item.cid;
-        title = item.title!;
+        cid = item.downloadParts.firstOrNull?.cid ?? item.cid;
+        title = item.title ?? '';
         if (item.arc case final arc?) {
           cover = arc.pic;
           duration = arc.duration;
@@ -470,13 +460,12 @@ class _DownloadPanelState extends State<DownloadPanel> {
           child: PiliPress(
             onTap: () async {
               bool isDownloadAll = false;
-              if (episode is ugc.EpisodeItem) {
-                if (episode.pages!.length > 1) {
-                  isDownloadAll = await showConfirmDialog(
-                    context: parentContext,
-                    title: const Text('确定缓存全部分 P？'),
-                  );
-                }
+              if (hasParts) {
+                isDownloadAll = await showConfirmDialog(
+                  context: parentContext,
+                  title: const Text('确定缓存全部分 P？'),
+                );
+                if (!isDownloadAll) return;
               }
               if (!parentContext.mounted) return;
               if (_onDownload(

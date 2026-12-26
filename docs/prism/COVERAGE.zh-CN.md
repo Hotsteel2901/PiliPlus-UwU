@@ -125,7 +125,7 @@
 | `pages/setting/models/play_settings.dart:303` | FullScreenSc | PiliRoute |
 | `pages/setting/view.dart:161` | WebDavSettingPage | PiliRoute |
 | `pages/share/view.dart:191` | ContactPage | PiliRoute |
-| `pages/video/download_panel/view.dart:649` | DownloadPage | PiliRoute |
+| `pages/video/download_panel/view.dart:638` | DownloadPage | PiliRoute |
 | `pages/video/reply_new/view.dart:287` | ReplySearchPage | PiliRoute |
 | `pages/video/reply_reply/view.dart:65` | SimpleScaffold | PiliRoute |
 | `pages/whisper/widgets/item.dart:220` | WhisperSecPage | PiliRoute |
